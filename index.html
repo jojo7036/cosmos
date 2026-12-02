@@ -270,7 +270,7 @@ body.mob #zoomG{gap:8px}body.mob #zoomG button{min-width:44px;min-height:44px;fo
   </ul>
 </section>
 
-<script>var APPV='17',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='18',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -418,23 +418,35 @@ if(uT==2)col*=.62+.38*pow(mu,.45);
 float rim=pow(1.-mu,3.);float wrap=smoothstep(-.08,.35,dot(n,L));vec3 c=col*(.035+wrap)+spec+uAtm*rim*(.15+lam);
 if(uT==0){vec3 t=tx(uv).rgb;float land=1.-smoothstep(.08,.22,t.b-t.r);float city=smoothstep(.5,.72,fbm(p*160.))*smoothstep(.4,.55,fbm(p*18.+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));float night=1.-smoothstep(-.12,.05,dot(n,L));c+=night*(t*.22+vec3(1.,.72,.38)*city*1.6);}
 o=vec4(c,1.);}`);
-const P_BH=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);c.xy+=aQ*uS;gl_Position=uP*c;}`,
-NOISE+`in vec2 vQ;uniform float uT,uA,uR,uW;uniform vec3 uN;out vec4 o;
-vec3 dsk(float r,float ph,float vz){if(r<2.9||r>21.5)return vec3(0.);float w=ph-uT*.5*pow(3./r,1.5);vec2 cw=vec2(cos(w),sin(w));
- float s=.3+.9*fbm(vec3(cw*1.3,r*5.))+.7*fbm(vec3(cw*2.6,r*24.));s=pow(max(s,0.),1.7);
- float spk=smoothstep(.62,.9,fbm(vec3(cw*16.,r*7.)))*1.6;
- float I=pow(3./r,1.05)*smoothstep(2.9,3.5,r)*(1.-smoothstep(11.,21.5,r));float b=.38*sqrt(3./r);float D=min(2.,pow(1./max(.55,1.-b*vz),1.3));
- float L=I*(s+spk)*D;vec3 c=mix(vec3(.14,.4,.95),vec3(.82,.94,1.),clamp(L*.8-.05,0.,1.));return c*L*2.3;}
-void main(){vec2 p=vQ*uR;float b=length(p);vec3 n=normalize(uN);if(abs(n.z)<.05)n.z=n.z<0.?-.05:.05;n=normalize(n);
+const P_BH=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;out vec3 vP;flat out vec3 vC;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);vC=c.xyz;c.xy+=aQ*uS;vP=c.xyz;gl_Position=uP*c;}`,
+NOISE+`in vec2 vQ;in vec3 vP;flat in vec3 vC;uniform float uT,uA,uR,uW,uS;uniform vec3 uN;out vec4 o;
+const float RIN=3.,ROUT=24.,RB=28.;
+vec4 dsk(vec3 P,vec3 n,vec3 e1,vec3 e2,vec3 rd){float r=length(P);if(r<RIN-.4||r>ROUT)return vec4(0.);
+ float ph=atan(dot(P,e2),dot(P,e1));float w=ph-uT*.35*pow(RIN/r,1.5);vec2 cw=vec2(cos(w),sin(w));
+ float s=.35+.8*fbm(vec3(cw*1.5,r*1.6))+.9*fbm(vec3(cw*3.,r*9.));s=pow(max(s,0.),1.6);
+ float fil=.6+.4*sin(r*9.+fbm(vec3(cw*2.,r*.6))*8.);fil*=.7+.3*sin(r*21.+fbm(vec3(cw*3.,r*1.5))*10.);
+ float spk=smoothstep(.6,.9,fbm(vec3(cw*12.,r*5.)))*1.2;
+ float ed=smoothstep(RIN-.4,RIN+.6,r)*(1.-smoothstep(ROUT*.35,ROUT,r));
+ float I=pow(RIN/r,.95)*ed;
+ vec3 vdir=normalize(cross(n,P));float be=.55*sqrt(.5/r);float D=1./(1.-be*dot(vdir,-rd));D=clamp(D,.55,1.9);float g=sqrt(max(1.-1./r,.05));
+ float L=I*(s*(.55+.7*fil)+spk)*pow(D,2.2)*g;
+ float t=clamp(L*.55*D,0.,1.);
+ vec3 c=mix(vec3(.55,.12,.02),vec3(1.,.5,.13),smoothstep(0.,.45,t));c=mix(c,vec3(1.,.86,.6),smoothstep(.4,1.,t));
+ float a=clamp((.15+.6*s)*ed*pow(RIN/r,.6),0.,.85);
+ return vec4(c*L*5.,a);}
+void main(){float k=uS/uR;vec3 ro=-vC/k;vec3 rd=normalize(vP);vec3 n=normalize(uN);
  vec3 e1=cross(n,vec3(0.,0.,1.));e1=length(e1)<1e-3?vec3(1.,0.,0.):normalize(e1);vec3 e2=cross(n,e1);
- float z=-(n.x*p.x+n.y*p.y)/n.z;vec3 P=vec3(p,z);float r=length(P);float ph=atan(dot(P,e2),dot(P,e1));
- float vz=dot(normalize(cross(n,P)+1e-6),vec3(0.,0.,1.));vec3 dd=dsk(r,ph,vz);vec3 fr=z>0.?dd:vec3(0.),bk=z>0.?vec3(0.):dd;
- vec2 u=p/max(b,1e-4);vec2 m=length(n.xy)>1e-3?normalize(n.xy):vec2(0.,1.);float up=dot(u,m)*(n.z>0.?1.:-1.);
- float r2=(b-2.6)*5.5+3.;vec3 U=vec3(u,0.);float vz2=dot(normalize(cross(n,U)+1e-6),vec3(0.,0.,1.));float ph2=atan(dot(U,e2),dot(U,e1))+3.1416;
- float wv=(up>0.?mix(.25,1.,pow(abs(dot(u,m)),.45)):.3*pow(abs(dot(u,m)),.8))*(1.-abs(n.z)*.6);vec3 ar=b>2.6?dsk(r2,ph2,vz2)*wv*.8:vec3(0.);
- float sh=1.-smoothstep(2.5,2.6,b);float ring=exp(-pow((b-2.64)/.022,2.))*3.+exp(-pow((b-2.7)/.28,2.))*.16;
- vec3 hz_=vec3(.25,.5,1.)*.06*exp(-b/5.);vec3 col=(bk+ar+hz_)*(1.-sh)+vec3(.8,.92,1.)*ring+fr;
- float ed=1.-smoothstep(.8,1.,length(vQ));o=vec4(col*ed*uA,sh*uA);}`);
+ float bq=dot(ro,rd),cq=dot(ro,ro)-RB*RB,hq=bq*bq-cq;vec3 col=vec3(0.);float acc=0.;float h2=1e4;
+ if(hq>0.){float t0=max(0.,-bq-sqrt(hq));vec3 x=ro+rd*t0,v=rd;vec3 hv=cross(x,v);h2=dot(hv,hv);float sd=dot(x,n);
+  for(int i=0;i<160;i++){float r=length(x);float dt=clamp(.075*r,.02,4.)*(r<4.?.6:1.);
+   float r2=r*r;vec3 acl=-1.5*h2*x/(r2*r2*r);v+=acl*dt;vec3 xn=x+v*dt;float sn=dot(xn,n);
+   if(sd*sn<0.){float f=sd/(sd-sn);vec3 P=mix(x,xn,f);vec4 dc=dsk(P,n,e1,e2,normalize(v));col+=(1.-acc)*dc.rgb;acc+=(1.-acc)*dc.a;if(acc>.985)break;}
+   x=xn;sd=sn;r=length(x);
+   if(r<1.){acc=1.;break;}
+   if(r>RB&&dot(x,v)>0.)break;}}
+ float bi=sqrt(h2);col+=vec3(1.,.55,.18)*.22*exp(-max(bi-2.6,0.)/2.2)*step(2.6,bi)*(1.-acc*.5)+vec3(1.,.86,.62)*(exp(-pow((bi-2.625)/.014,2.))*1.3+exp(-pow((bi-2.66)/.1,2.))*.22)*(1.-acc*.6);
+ col=vec3(1.)-exp(-col*1.4);
+ float ed=1.-smoothstep(.82,1.,length(vQ));o=vec4(col*ed*uA,acc*ed*uA);}`);
 const P_GLW=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);c.xy+=aQ*uS;gl_Position=uP*c;}`,
 `in vec2 vQ;uniform float uA;out vec4 o;void main(){float r=length(vQ)*16.;float I=pow(1.+r*r/9.,-1.6)*(1.-smoothstep(10.,16.,r))+.6*exp(-r*r/.3);o=vec4(vec3(1.,.78,.52)*I*uA,1.);}`);
 const P_GCD=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uMVP;uniform float uE;out vec2 vP;void main(){vP=aQ*uE;gl_Position=uMVP*vec4(vP,0.,1.);}`,
@@ -854,7 +866,7 @@ const PRE=[
  {id:'oort',n:'歐特雲',t:()=>sunO,d:3.2e16,dir:[2.2,.4],k:'s',txt:'尚未被直接觀測，冰晶雲霧為示意。內緣推估約 2,000–5,000 AU，外緣約 10 萬 AU。',cont:'日球層與整個行星系統；推估數千億到上兆顆冰質彗核，是長週期彗星的來源'},
  {id:'stars',n:'鄰近恆星',t:()=>sunO,d:2.6e17,dir:[2.2,.35],k:'m',txt:'恆星位置是真實的 3D 方向與距離。',cont:'太陽系、比鄰星與南門二 A/B、巴納德星、沃夫 359、天狼星、天苑四、南河三、牛郎星、織女星等'},
  {id:'milkyway',body:'mw',n:'銀河系',t:()=>gcO,d:1.5e21,dir:'gal',k:'s',txt:'恆星盤直徑約 10 萬光年、約 1,000–4,000 億顆恆星；太陽距銀心約 26,700 光年。中心明亮的一團是核球，擠滿老年恆星；黑洞在這個尺度下小到看不見。對著中心一直放大，或點「銀心黑洞」，可以一路拉近到黑洞。旋臂、星雲與塵埃帶為示意。太陽和其他恆星都在繞銀心公轉，所以不會掉進黑洞（見說明）。',cont:'太陽所在的獵戶臂；英仙臂、人馬–船底臂、盾牌–半人馬臂、矩尺臂；銀心黑洞人馬座 A*；150 多個球狀星團與無數星雲'},
- {id:'sgra',body:'sgra',n:'銀心黑洞',t:()=>bhO,d:RS_BH*30,dir:'bh',k:'s',sp:1,txt:'銀河系中心的超大質量黑洞人馬座 A*（模擬特寫，可拖曳轉動視角）。中間黑色的是陰影，周圍是被加熱、高速旋轉的吸積物質，細細的亮環是光子環，陰影上方的弧是盤子背面的光被重力彎過來。顏色是為了好看懂而選的，實際望遠鏡拍到的是一圈模糊的光環（見說明欄）。往外拉會依序看到 S 星、核心星團、環核盤、核球的恆星，最後回到整個銀河系。',cont:'事件視界、光子環、吸積盤；S2、S38、S55、S14、S1 等 S 星的軌道'},
+ {id:'sgra',body:'sgra',n:'銀心黑洞',t:()=>bhO,d:RS_BH*48,dir:'bh',k:'s',sp:1,txt:'銀河系中心的超大質量黑洞人馬座 A*（模擬特寫，可拖曳轉動視角）。中間黑色的是陰影，周圍是被加熱、高速旋轉的吸積物質，細細的亮環是光子環，陰影上方的大弧是盤子背面的光被重力彎過來，下方的細弧則是盤子底面的光。畫面是逐點計算光線被黑洞彎曲後算出來的，顏色和亮度是為了好看而加強，實際望遠鏡拍到的是一圈模糊的光環（見說明欄）。往外拉會依序看到 S 星、核心星團、環核盤、核球的恆星，最後回到整個銀河系。',cont:'事件視界、光子環、吸積盤；S2、S38、S55、S14、S1 等 S 星的軌道'},
  {id:'localgroup',n:'本星系群',t:()=>lgO,d:1.45e23,dir:'gal',k:'m',txt:'仙女座星系距離約 254 萬光年，以真實傾角呈現。本星系群直徑約 1,000 萬光年。',cont:'銀河系、仙女座星系 M31、三角座星系 M33、大麥哲倫雲、小麥哲倫雲，以及 80 個以上矮星系'},
  {id:'virgo',n:'本超星系團',t:()=>vsO,d:1.45e24,dir:'vs',k:'m',txt:'又稱室女座超星系團，直徑約 1.1 億光年，以室女座星系團為中心；本星系群位在它的邊緣。星系群位置為觀測值；成員星系放大到看得見的大小，群內光暈為示意。',cont:'本星系群、室女座星系團、M81 星系群、玉夫座星系群、半人馬座 A 星系群、獅子座三重星系、大熊座星系團等上百個星系群'},
  {id:'laniakea',body:'lan',n:'拉尼亞凱亞',t:()=>lanO,d:1.05e25,dir:'lan',k:'s',txt:'直徑約 5.2 億光年、約 10 萬個星系，重力中心在巨引源附近；銀河系位在邊緣（Tully 等 2014）。金色樹枝狀細線是星系流向，匯聚到巨引源；金色範圍是邊界，紅點是銀河系，外側藍線是鄰近其他超星系團的流向（示意）。',cont:'本超星系團（室女座）、長蛇–半人馬座超星系團、孔雀–印第安超星系團、南方超星系團（天爐座星系團）、巨引源（矩尺座星系團）。鄰近但不屬於：英仙–雙魚、后髮、夏普力超星系團'},
@@ -875,9 +887,9 @@ function showLock(o){cur=null;$('#backMW').hidden=o!==bhO;try{solSub(chipFor(o))
 function solSub(id){document.body.classList.toggle('solar',SOLID.has(id));document.body.classList.toggle('mwsub',id==='milkyway'||id==='sgra')}
 function chipFor(o){if(o===hstO)return'hst';if(PR[0]&&o===PR[0].o)return'voy';if(o===moonO)return'moon';if(len(sub(o.pos(),earthO.pos()))<2e9)return'moon';const sp=PRE.find(p=>p.sp&&p.t()===o);if(sp)return sp.id;const dist=len(sub(o.pos(),earthO.pos()));let best=null;for(const p of PRE){if(p.sp||p.id==='taiwan'||p.id==='earth'||p.id==='moon')continue;if(p.d>=dist&&(!best||p.d<best.d))best=p}return best?best.id:'universe'}
 function detectLevel(){if(fly)return;if(lockO){if(tgt===lockO&&logd<Math.log10(lockO.fd||lockO.R*4)+2.2){showLock(lockO);return}lockO=null}{const near=p=>{const c=p.t();return c===tgt||len(sub(c.pos(),tgt.pos()))<p.d*.6};if(tgt&&tgt.info&&tgt!==earthO&&!PRE.some(p=>!p.sp&&p.t()===tgt)&&!PRE.some(p=>near(p)&&Math.abs(Math.log10(p.d)-logd)<1.2)){showLock(tgt);return}}let best=null,bd=1e9;const cd=cur?Math.abs(Math.log10(cur.d)-logd)-(cur.sp&&cur.t()===tgt?1:0):1e9;for(const p of PRE){const dl=Math.abs(Math.log10(p.d)-logd);{const c=p.t();if(c!==tgt&&len(sub(c.pos(),tgt.pos()))>=p.d*.6)continue}if(p.sp){if(p.t()===tgt&&dl<.9&&dl<bd){bd=dl-1;best=p}continue}if(dl<bd){bd=dl;best=p}}if(best&&best!==cur&&bd<cd-.12)setLevel(best)}
-function bhDir(){const n=BHN,e=nrm(cross(n,[0,0,1]));return nrm(add(mul(n,Math.cos(81*D)),mul(e,Math.sin(81*D))))}
+function bhDir(){const n=BHN,e=nrm(cross(n,[0,0,1]));return nrm(add(mul(n,Math.cos(84.5*D)),mul(e,Math.sin(84.5*D))))}
 function dirFor(s){if(typeof s==='string'&&s.startsWith('ss:'))return sunSide(s.slice(3));if(s==='jw'){return yp((()=>{const B=ATT(sub(ST.webb,[0,0,0]),[0,0,1]);return nrm(add(add(mul(B[0],.5),mul(B[1],1)),mul(B[2],.6)))})())}if(s==='vs'){const v=nrm(CL[0].p);return yp(nrm(add(nrm(cross(v,[0,0,1])),[0,0,.45])))}if(s==='tw')return yp(twDir());if(s==='gal')return yp(galView());if(s==='bh')return yp(bhDir());if(s==='gcc'){const v=yp(mul(GR[0],-1));return[v[0]+.12,v[1]+.08]}if(s==='lan')return yp(lanView());if(s==='xdf')return yp(mul(XC,-1));if(s==='ju'||s==='sa')return sunSide(s);if(s)return s;return[yaw,pitch]}
-function go(id,instant){if(FBS)FBS.fresh=1;{const pp=PRE.find(q=>q.id===id);if(pp&&pp.photo!=null){openPhoto(pp.photo);return}}lockO=null;{const pp=PRE.find(q=>q.id===id);if(pp&&pp.body&&!instant)setTimeout(()=>openBody(pp.body,true),0);else if(VIEW)closePhoto()}const p=PRE.find(q=>q.id===id);if(!p)return;const[y1,p1]=dirFor(p.dir);flyTo(p.t(),p.d,y1,p1,instant);setLevel(p)}
+function go(id,instant){if(FBS)FBS.fresh=1;{const pp=PRE.find(q=>q.id===id);if(pp&&pp.photo!=null){openPhoto(pp.photo);return}}lockO=null;{const pp=PRE.find(q=>q.id===id);if(pp&&pp.body&&!instant)setTimeout(()=>openBody(pp.body,true),0);else if(VIEW)closePhoto()}const p=PRE.find(q=>q.id===id);if(!p)return;const[y1,p1]=dirFor(p.dir);const pd=p.id==='sgra'&&innerWidth<innerHeight?p.d*Math.min(1.8,innerHeight/innerWidth*.85):p.d;flyTo(p.t(),pd,y1,p1,instant);setLevel(p)}
 function flyTo(o,d,y1,p1,instant){if(y1===undefined){y1=yaw;p1=pitch}
  if(instant){tgt=o;logd=zt=Math.log10(d);yaw=yawT=y1;pitch=pitchT=p1;vel=[0,0];fly=null;return}vel=[0,0];
  const a=fly?fly.cur:tgt.pos(),b=o.pos(),l1=Math.log10(d),dist=len(sub(a,b));const dy=((y1-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
@@ -970,7 +982,7 @@ function render(now){
    {const ba=IMM?0:fade(d,1e16,1.2e21);if(ba>0)cloud(BUL,GR,PCM,GCP,1.8*ba,1.1,4)}
    if(ca>0){gl.useProgram(P_GCD.p);const u=P_GCD.u;gl.uniformMatrix4fv(u.uMVP,false,MVP(GCB,PCM,GCP));gl.uniform1f(u.uE,7);gl.uniform1f(u.uA,.8*ca);gl.uniform1f(u.uB,fade(d,1.5e16,2.5e18));gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
    if(dt)gl.enable(gl.DEPTH_TEST)}}
-  {const rp=rel(GCP),De=len(rp)*d;if(De<6e21){const RR=22,pxR=RR*RS_BH/De*focal,sc=1,px=pxR;if(px>1.5){
+  {const rp=rel(GCP),De=len(rp)*d;if(De<6e21){const RR=32,pxR=22*RS_BH/De*focal,sc=1,px=pxR;if(px>1.5){
    const n=BHN,vn=[V[0]*n[0]+V[4]*n[1]+V[8]*n[2],V[1]*n[0]+V[5]*n[1]+V[9]*n[2],V[2]*n[0]+V[6]*n[1]+V[10]*n[2]];const Vc=V,Pc=P,drawBH=late=>{const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);if(late){gl.bindFramebuffer(gl.FRAMEBUFFER,XRV?XRV.fb:null);if(XRV)gl.viewport(XRV.vp.x,XRV.vp.y,XRV.vp.width,XRV.vp.height);else gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.enable(gl.BLEND)}gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    gl.useProgram(P_BH.p);const u=P_BH.u;gl.uniformMatrix4fv(u.uV,false,Vc);gl.uniformMatrix4fv(u.uP,false,Pc);gl.uniform3fv(u.uC,rp);gl.uniform1f(u.uS,RR*RS_BH*sc/d);gl.uniform1f(u.uR,RR);gl.uniform1f(u.uW,late?.28:0);gl.uniform3fv(u.uN,vn);gl.uniform1f(u.uT,now/1e3);gl.uniform1f(u.uA,Math.min(1,(px-1.5)/4)*(late?.75:1));gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.blendFunc(gl.ONE,gl.ONE);if(late)gl.disable(gl.BLEND);if(dt)gl.enable(gl.DEPTH_TEST)};
    if(sc>1.5)render.bhLate=()=>drawBH(1);else drawBH(0)}}}
@@ -1198,7 +1210,7 @@ const LAYERS='<b>銀河全景（約 10 萬光年）</b>：中心明亮的一團�
 BODY.mw={n:'銀河系',en:'The Milky Way · 我們的星系',rows:[['直徑','恆星盤約 10 萬光年'],['恆星','約 1,000–4,000 億顆'],['總質量','約 1 兆倍太陽質量（大部分是暗物質）'],['中心','超大質量黑洞人馬座 A*，約 400 萬倍太陽質量'],['太陽位置','距銀心約 26,700 光年，在獵戶臂'],['太陽公轉','每秒約 230 公里，約 2.3 億年繞一圈']],secs:[['為什麼銀河系不會被黑洞吸進去？',WHY],['銀河中心','對著中心一直放大，會先穿過核球的恆星，再看到核心星團、環核盤和繞黑洞的 S 星，最後到黑洞本身。點「銀心黑洞」可以直接到，那裡有完整介紹。']],cr:'銀心距離：GRAVITY 2019；太陽公轉速度與銀河年：常用觀測值'};
 BODY.m31={n:'仙女座星系 M31',en:'Andromeda Galaxy · 離我們最近的大型螺旋星系',rows:[['距離','約 254 萬光年（我們看到的是 254 萬年前的光）'],['直徑','恆星盤約 15–22 萬光年，比銀河系大一些'],['恆星','約 1 兆顆'],['中心','超大質量黑洞，約 1 億倍太陽質量'],['傾角','77°，從地球看幾乎是側面'],['伴星系','M32、M110 等十多個矮星系'],['肉眼可見','秋季在仙女座方向，暗處可見一團模糊的光']],secs:[['它正朝我們靠近','仙女座星系以每秒約 110 公里的速度接近銀河系。舊的估計是約 45 億年後相撞；近年用蓋亞衛星與哈伯資料重算，認為未來 100 億年內真正合併的機率大約只有一半。就算相撞，恆星之間距離極遠，幾乎不會有恆星直接撞在一起。'],['本星系群的老大','本星系群有 80 個以上成員，質量主要集中在仙女座星系和銀河系兩個大星系，第三大的是三角座星系 M33。']],cr:'距離：常用觀測值；合併機率：Sawala et al. 2025'};
 BODY.m33={n:'三角座星系 M33',en:'Triangulum Galaxy · 本星系群第三大星系',rows:[['距離','約 273 萬光年'],['直徑','約 6 萬光年'],['恆星','約 400 億顆'],['特色','恆星形成很活躍，有巨大的電離氫區 NGC 604']],secs:[['和仙女座的關係','M33 很可能是仙女座星系的伴星系，兩者相距約 75 萬光年。']],cr:'常用觀測值'};
-BODY.sgra={n:'人馬座 A*',en:'Sagittarius A* · 銀河系中心的超大質量黑洞',rows:[['質量','約 400 萬倍太陽質量（GRAVITY 2019 量得約 415 萬倍）'],['事件視界','直徑約 2,400 萬公里（約 0.16 AU），比水星軌道小'],['距離','約 26,700 光年'],['第一張影像','2022 年由事件視界望遠鏡（EHT）公布'],['狀態','目前很安靜，吸入的物質很少']],secs:[['從銀河到黑洞：一層一層拉近',LAYERS],['畫面中的黑洞（模擬）','中央黑色圓形是黑洞的「陰影」：光線靠得太近就逃不出來。貼著陰影的細亮環是光子環。外圍藍白色發亮的是被加熱到極高溫的吸積盤（顏色是選來好看懂的，不是真實顏色），越靠近中心轉得越快。上方的光弧是盤子後半部的光被重力彎過來，所以從側面看也能看到盤子背面；朝我們轉過來的那一側比較亮（相對論性射束效應）。人馬座 A* 真正的吸積流很稀薄，不像這麼明亮的薄盤，盤面方向也還不確定，這裡為了容易看懂而畫成薄盤，屬示意。'],['為什麼銀河系不會被吸進去？',WHY],['繞著黑洞跑的 S 星','拉遠畫面可以看到 S2、S38、S55、S14、S1 幾顆恆星的軌道，軌道形狀依 Gillessen 等人 2017 年的觀測結果繪製，位置隨畫面的日期移動（時間加速時看得更清楚）。它們都在高速繞行，沒有一顆掉進去。']],cr:'EHT 2022；GRAVITY 2019；Gillessen et al. 2017（S 星軌道）；Schödel et al. 2014（核心星團）'};
+BODY.sgra={n:'人馬座 A*',en:'Sagittarius A* · 銀河系中心的超大質量黑洞',rows:[['質量','約 400 萬倍太陽質量（GRAVITY 2019 量得約 415 萬倍）'],['事件視界','直徑約 2,400 萬公里（約 0.16 AU），比水星軌道小'],['距離','約 26,700 光年'],['第一張影像','2022 年由事件視界望遠鏡（EHT）公布'],['狀態','目前很安靜，吸入的物質很少']],secs:[['從銀河到黑洞：一層一層拉近',LAYERS],['畫面中的黑洞（模擬）','中央黑色圓形是黑洞的「陰影」：光線靠得太近就逃不出來。貼著陰影的細亮環是光子環。外圍橘金色發亮的是被加熱到極高溫的吸積盤（顏色是選來好看懂的，不是真實顏色），越靠近中心轉得越快。上方的光弧是盤子後半部的光被重力彎過來，所以從側面看也能看到盤子背面；朝我們轉過來的那一側比較亮（相對論性射束效應）。人馬座 A* 真正的吸積流很稀薄，不像這麼明亮的薄盤，盤面方向也還不確定，這裡為了容易看懂而畫成薄盤，屬示意。'],['為什麼銀河系不會被吸進去？',WHY],['繞著黑洞跑的 S 星','拉遠畫面可以看到 S2、S38、S55、S14、S1 幾顆恆星的軌道，軌道形狀依 Gillessen 等人 2017 年的觀測結果繪製，位置隨畫面的日期移動（時間加速時看得更清楚）。它們都在高速繞行，沒有一顆掉進去。']],cr:'EHT 2022；GRAVITY 2019；Gillessen et al. 2017（S 星軌道）；Schödel et al. 2014（核心星團）'};
 BODY.gcc={n:'銀心核心',en:'Galactic Center · 銀河系中心約 50 光年',rows:[['範圍','銀心周圍約 50 光年'],['距離','約 26,700 光年'],['怎麼看到的','紅外線、無線電、X 射線；可見光被塵埃擋住'],['核心星團','約 2,500 萬倍太陽質量的恆星'],['中央黑洞','人馬座 A*，約 400 萬倍太陽質量']],secs:[['從銀河到黑洞：一層一層拉近',LAYERS],['為什麼不會被黑洞吸進去？',WHY]],cr:'Schödel et al. 2014；GRAVITY 2019；EHT 2022'};
 const GRV={sun:[274,'假設能站在太陽的「表面」（光球層）上；太陽沒有固體地面'],me:[3.70],ve:[8.87],ea:[9.81],ma:[3.72],ju:[24.79,'氣體行星沒有固體地面，這是雲頂（約 1 大氣壓處）的重力'],sa:[10.44,'氣體行星沒有固體地面，這是雲頂（約 1 大氣壓處）的重力'],ur:[8.69,'冰巨行星沒有固體地面，這是雲頂（約 1 大氣壓處）的重力'],ne:[11.15,'冰巨行星沒有固體地面，這是雲頂（約 1 大氣壓處）的重力'],pl:[.62]};
 const gX=k=>GRV[k][0]/9.81,gF=r=>r>=10?r.toFixed(1):r>=.1?r.toFixed(2):r.toFixed(3);
