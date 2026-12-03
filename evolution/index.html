@@ -267,6 +267,10 @@ h1,h2,h3{text-wrap:balance}
 @keyframes proY{0%,22%{opacity:0;transform:scale(.96);letter-spacing:.06em}55%{opacity:1;transform:scale(1);letter-spacing:0}100%{opacity:1}}
 @keyframes proS{0%,40%{opacity:0;transform:translateY(8px)}70%,100%{opacity:1;transform:none}}
 .jnow{font-style:normal;font-weight:400;font-size:.84em;color:#bcd0d6;margin-left:4px}
+.jhead{display:flex;gap:14px;align-items:flex-start}.jhead .htxt{flex:1;min-width:0}
+.jhead .jport{flex:0 0 clamp(140px,44%,250px);margin:2px 0 0}.jhead .jport img{border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.jhead .jport figcaption{font-size:11.5px;line-height:1.4;margin-top:4px}
+.jhead{position:sticky;top:0;z-index:3;background:#0f0b08;margin:0 -2px;padding:10px 2px 8px;box-shadow:0 8px 12px -8px rgba(0,0,0,.6)}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -309,11 +313,12 @@ h1,h2,h3{text-wrap:balance}
   <div class="jside" id="jside">
     <div class="jfig" id="jfig"><div id="envc" aria-hidden="true"></div><div class="envcr" id="envcr"></div><canvas id="g3" aria-label="3D"></canvas><div class="g3cap" id="g3cap"></div><div class="g3busy" id="g3busy" hidden>載入 3D 模型…</div><div class="g3hint" id="g3hint"></div><div class="g3z"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-0" aria-label="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div><button class="snav" id="s-prev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="snav r" id="s-next" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <aside class="jtext" id="jtext">
-      <div class="act" id="j-act"></div><h2 id="j-title"></h2><div class="latin" id="j-latin"></div><div class="when" id="j-when"></div>
+      <div class="jhead"><div class="htxt"><div class="act" id="j-act"></div><h2 id="j-title"></h2><div class="latin" id="j-latin"></div></div>
+      <figure class="jphoto jport" id="j-portrait" hidden><img alt=""><figcaption></figcaption></figure>
+      </div><div class="when" id="j-when"></div>
       <p class="jsw" id="j-swipe"></p>
       <section class="jfeat" id="j-featbox"><h3 id="j-hf"></h3><ul id="j-feat"></ul></section>
       <dl class="jstats" id="j-stats"></dl>
-      <figure class="jphoto jport" id="j-portrait" hidden><img alt=""><figcaption></figcaption></figure>
       <div class="jleg" id="j-leg"></div>
       <details class="jmore" id="j-more"><summary id="j-moresum"></summary>
       <h3 id="j-h1"></h3><p id="j-disc"></p>
@@ -1690,9 +1695,9 @@ const F3=(()=>{
     // rim vertices take their colour from just inside the outline, so the side view shows no pale seam
     if(false&&d[i]<3){const gx=(x<COLS?d[i+1]:0)-(x>0?d[i-1]:0),gy=(y<ROWS?d[i+W1]:0)-(y>0?d[i-W1]:0),gl=Math.hypot(gx,gy);if(gl>0){const k=(3-d[i])/gl;ux+=gx*k;uy+=gy*k}}
     uv[i*2]=ux/COLS;uv[i*2+1]=1-uy/ROWS}
-   const ind=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const a=idx(x,y),b=a+1,c2=a+W1,d2=c2+1;if(md[a]<.01&&md[b]<.01&&md[c2]<.01&&md[d2]<.01)continue;
-    if(sign>0)ind.push(a,c2,b,b,c2,d2);else ind.push(a,b,c2,b,d2,c2)}
-   const G=new T3.BufferGeometry();G.setAttribute('position',new T3.BufferAttribute(pos,3));G.setAttribute('uv',new T3.BufferAttribute(uv,2));G.setIndex(ind);G.computeVertexNormals();return G}
+   const ind=[],cur=[];const jump=(p,q)=>Math.abs(AL[p*2]-AL[q*2])>.5||Math.abs(AL[p*2+1]-AL[q*2+1])>.5;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const a=idx(x,y),b=a+1,c2=a+W1,d2=c2+1;if(md[a]<.01&&md[b]<.01&&md[c2]<.01&&md[d2]<.01)continue;const J=jump(a,b)||jump(a,c2)||jump(b,d2)||jump(c2,d2);if(J&&Math.min(m[a],m[b],m[c2],m[d2])<.5)continue;
+    const L=J?cur:ind;if(sign>0)L.push(a,c2,b,b,c2,d2);else L.push(a,b,c2,b,d2,c2)}
+   const G=new T3.BufferGeometry();G.setAttribute('position',new T3.BufferAttribute(pos,3));G.setAttribute('uv',new T3.BufferAttribute(uv,2));G.setIndex(ind.concat(cur));G.addGroup(0,ind.length,0);G.addGroup(ind.length,cur.length,1);G.computeVertexNormals();return G}
   const tex=new T3.Texture(img);tex.colorSpace=T3.SRGBColorSpace;tex.anisotropy=4;tex.needsUpdate=true;
   // softened texture for the back, with the sharp outline kept
   const bc=document.createElement('canvas');bc.width=Math.round(iw/2);bc.height=Math.round(ih/2);const bg=bc.getContext('2d');
@@ -1702,11 +1707,65 @@ const F3=(()=>{
   let foot=ROWS;outer:for(let y=ROWS;y>=0;y--)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){foot=y;break outer}
   let headY=0;outer2:for(let y=0;y<=ROWS;y++)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){headY=y;break outer2}
   let hs=0,hn=0;for(let y=headY;y<=Math.min(ROWS,headY+Math.round(ROWS*.09));y++)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){hs+=x;hn++}
-  const headX=hn?(hs/hn)*cell-Wd/2:0;
-  return CACHE[k]={front:geo(1),back:geo(-1),tex,btex,H,Wd,footY:H-foot*cell,topY:H-headY*cell,headX}}
+  const headX=hn?(hs/hn)*cell-Wd/2:0,hc=hn?hs/hn:COLS/2;
+  // ---- find each arm (a run of the silhouette separated from the torso by a gap) so it can be raised and swung
+  const hgt=foot-headY,runs=y=>{const r=[];let a=-1;for(let x=0;x<=COLS+1;x++){const on=x<=COLS&&m[idx(x,y)]>.5;if(on&&a<0)a=x;if(!on&&a>=0){r.push([a,x-1]);a=-1}}return r};
+  const AL=new Float32Array(N*2),AF=new Float32Array(N*2),ARM=[null,null];
+  [0,1].forEach(si=>{const rowsArm=new Map(),y0=Math.round(headY+.17*hgt),y1=Math.round(headY+.6*hgt);
+   for(let y=y0;y<=y1;y++){const r=runs(y);if(r.length<2)continue;const run=si===0?r[0]:r[r.length-1];const body=si===0?r[1]:r[r.length-2];
+    if((run[1]-run[0])>.13*hgt)continue;if(si===0?run[1]>hc-1:run[0]<hc+1)continue;if(body[1]-body[0]<(run[1]-run[0]))continue;rowsArm.set(y,run)}
+   // longest contiguous block of separated rows = armpit .. hand
+   let best=[0,0],cur=null;for(let y=y0;y<=y1+1;y++){if(rowsArm.has(y)){if(!cur)cur=[y,y];else cur[1]=y}else if(cur){if(cur[1]-cur[0]>best[1]-best[0])best=cur;cur=null}}
+   if(best[1]-best[0]<.07*hgt)return;
+   const ya=best[0],yh=best[1],ra=rowsArm.get(ya),xa=si===0?ra[1]+1:ra[0]-1,ys=Math.max(headY+1,Math.round(ya-.08*hgt)),ye=Math.round(ys+(yh-ys)*.47);
+   const re=rowsArm.get(Math.min(yh,Math.max(ya,ye)))||ra,cx=(re[0]+re[1])/2;
+   const rl=rowsArm.get(yh),yhe=Math.min(ROWS,Math.round(yh+.09*hgt));
+   for(let y=yh+1;y<=yhe;y++){const r=runs(y);const run=si===0?r[0]:r[r.length-1];if(!run)break;
+    // the hand: stop once the run grows into the thigh
+    const lim=si===0?[run[0],Math.min(run[1],rl[1]+2)]:[Math.max(run[0],rl[0]-2),run[1]];if(lim[1]<lim[0]||lim[1]-lim[0]>(rl[1]-rl[0])*1.6+2||Math.abs((lim[0]+lim[1])-(rl[0]+rl[1]))>(rl[1]-rl[0])*1.2+3)break;rowsArm.set(y,lim)}
+   let yend=yh;while(rowsArm.has(yend+1))yend++;
+   for(let y=Math.max(0,ys-4);y<=Math.min(ROWS,yend+1);y++)for(let x=0;x<=COLS;x++){let w=0;
+    if(y<ya){if(si===0?x<=xa:x>=xa)w=Math.min(1,Math.max(0,(y-(ys-4))/6))}
+    else{const r=rowsArm.get(Math.min(y,yend))||rowsArm.get(yend);if(r&&x>=r[0]-1&&x<=r[1]+1)w=1}
+    if(!w)continue;const i=idx(x,y);AL[i*2+si]=w;AF[i*2+si]=Math.min(1,Math.max(0,(y-ye+2)/4))}
+   const gx=x=>x*cell-Wd/2,gy=y=>H-y*cell;
+   const rh=rowsArm.get(yend);ARM[si]=[gx((ra[0]+ra[1])/2*.5+xa*.5),gy(ys),gx(cx),gy(ye),gx((rh[0]+rh[1])/2),gy(yend)]});
+  window.__arms=window.__arms||{};window.__arms[k]=ARM.map(a=>!!a).join();
+  const front=geo(1);front.setAttribute('aArm',new T3.BufferAttribute(AL,2));front.setAttribute('aFore',new T3.BufferAttribute(AF,2));
+  return CACHE[k]={front,back:geo(-1),tex,btex,H,Wd,footY:H-foot*cell,topY:H-headY*cell,headX,arms:ARM}}
 
+ function newMo(){return{v:new T3.Vector4(0,0,0,0),sl:new T3.Vector4(),sr:new T3.Vector4(),a:new T3.Vector4(),c:new T3.Vector2(),arms:[null,null],t0:0}}
+ // a continuous little routine: walk towards the viewer, look around, scratch the head, walk back, look around again
+ function routine(R,t,H){const M=R.mo,c=28,s=((t-M.t0)%c+c)%c,ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),env=(a,b,r)=>ease((s-a)/r)*(1-ease((s-(b-r))/r));
+  let walk=0,z=0,look=0,a1=0,a2=0;const D=.2*H;
+  if(s<5.5){walk=env(0,5.5,.6);z=D*ease(s/5.5)}
+  else if(s<15.5)z=D;
+  else if(s<21){walk=env(15.5,21,.6);z=D*(1-ease((s-15.5)/5.5))}
+  look=env(5.5,11,1.1)*(Math.sin((s-5.5)*1.05)*.42)+env(21.5,27.5,1.2)*Math.sin((s-21.5)*.9+1)*.38;
+  const sc=M.arms[0]||M.arms[1]?env(11,15.5,.9):0,si=M.arms[0]?0:1;
+  const P=M.pose&&M.pose[si];
+  if(sc>0&&P){a1=P[0]*sc;a2=(P[1]+Math.sin(t*9)*.12)*sc;look+=-.18*sc*(si===0?1:-1)}
+  const A=M.a;A.set(0,0,0,0);if(si===0){A.x=a1;A.y=a2}else{A.z=a1;A.w=a2}
+  M.v.set(walk,t*5.4,look,M.v.w);if(M.mc)M.mc.visible=Math.abs(a1)+Math.abs(a2)<.04;return z}
  function breathe(mat,y0=0,yh=0){mat.onBeforeCompile=sh=>{sh.uniforms.uT={value:0};sh.uniforms.uTop={value:yh||1.7};sh.uniforms.uMin={value:y0};mat.userData.sh=sh;mat.userData.fixed=!!yh;
-  sh.vertexShader='uniform float uT;uniform float uTop;uniform float uMin;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  const M=mat.userData.mo||newMo();sh.uniforms.uMo={value:M.v};sh.uniforms.uSL={value:M.sl};sh.uniforms.uSR={value:M.sr};sh.uniforms.uA={value:M.a};sh.uniforms.uC={value:M.c};
+  sh.vertexShader='uniform float uT;uniform float uTop;uniform float uMin;uniform vec4 uMo;uniform vec4 uSL;uniform vec4 uSR;uniform vec4 uA;uniform vec2 uC;attribute vec2 aArm;attribute vec2 aFore;\nvec2 rot2(vec2 p,vec2 c,float a){p-=c;return c+vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));}\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   // uMo: x=walk amount, y=walk phase, z=head turn (rad), w=foot height (geometry y); uA: upper-arm angle L, forearm angle L, upper R, forearm R
+   {float yf=(transformed.y-uMo.w)/uTop;
+    // arm swing while walking (forwards/back), then raising (gesture) about shoulder and elbow
+    float sw=sin(uMo.y)*uMo.x*.10*uTop;
+    if(aArm.x>0.){vec2 p=transformed.xy;p=mix(p,rot2(p,uSL.zw,uA.y),aFore.x);p=rot2(p,uSL.xy,uA.x*aArm.x);transformed.xy=p;
+     transformed.z+=aArm.x*(clamp((uSL.y-transformed.y)/(.35*uTop),0.,1.)*sw+.07*uTop*clamp(abs(uA.x),0.,1.));}
+    if(aArm.y>0.){vec2 p=transformed.xy;p=mix(p,rot2(p,uSR.zw,uA.w),aFore.y);p=rot2(p,uSR.xy,uA.z*aArm.y);transformed.xy=p;
+     transformed.z+=aArm.y*(-clamp((uSR.y-transformed.y)/(.35*uTop),0.,1.)*sw+.07*uTop*clamp(abs(uA.z),0.,1.));}
+    // legs: alternate steps (lift and bring forward), split at the body's centre line
+    float side=smoothstep(-.025,.025,(transformed.x-uC.x)/uTop);
+    float legW=1.-smoothstep(.12,.47,yf);
+    float lift=mix(max(0.,sin(uMo.y)),max(0.,-sin(uMo.y)),side)*uMo.x;
+    transformed.y+=lift*legW*legW*.045*uTop;transformed.z+=lift*legW*.10*uTop;
+    transformed.y+=uMo.x*abs(cos(uMo.y))*.012*uTop*smoothstep(.3,.6,yf);
+    // head turns to look around (rotation about a vertical axis through the head)
+    float hw=smoothstep(.83,.89,yf);float ca=cos(uMo.z*hw),sa=sin(uMo.z*hw);float px=transformed.x-uC.y;transformed.x=uC.y+px*ca+transformed.z*sa;transformed.z=-px*sa+transformed.z*ca;}
    float yy=(transformed.y-uMin)/uTop;
    float br=sin(uT*1.55)*.5+.5;
    float chest=smoothstep(.52,.66,yy)*(1.-smoothstep(.74,.84,yy));
@@ -1735,12 +1794,20 @@ const F3=(()=>{
   if(!CACHE[k]){if(pendingKey===k)return;pendingKey=k;const im=new Image();im.onload=()=>{prep(k,im);pendingKey=null;if(figKey(key)===k)build(key)};im.src=src;return}
   const C=CACHE[k];if(root)scene.remove(root);
   root=new T3.Group();const pivot=new T3.Group();root.add(pivot);
-  const mf=new T3.MeshLambertMaterial({map:C.tex,transparent:true,alphaTest:.03});breathe(mf);
-  const mb=new T3.MeshLambertMaterial({map:C.btex,alphaTest:.75,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});breathe(mb);mats=[mf,mb];
-  pivot.add(new T3.Mesh(C.front,mf));   // 2.5D: front relief only
+  const MO=newMo();MO.arms=C.arms||[null,null];MO.t0=performance.now()/1000;MO.v.w=C.footY;MO.c.set(C.headX,C.headX);
+  if(MO.arms[0])MO.sl.set(...MO.arms[0].slice(0,4));if(MO.arms[1])MO.sr.set(...MO.arms[1].slice(0,4));
+  // scratch pose: choose shoulder and elbow angles so the hand lands at the side of the head
+  MO.pose=[0,1].map(si=>{const A=MO.arms[si];if(!A)return null;const [sx,sy,ex,ey,hx,hy]=A,Hf=C.topY-C.footY,sg=si===0?-1:1;
+   const tx=C.headX+sg*.075*Hf,ty=C.topY-.06*Hf,Lf=Math.hypot(hx-ex,hy-ey),d0=Math.atan2(hy-ey,hx-ex);let best=null;
+   for(let k=0;k<=50;k++){const a1=sg*(-1.3-k*.04),c=Math.cos(a1),s=Math.sin(a1),e2x=sx+(ex-sx)*c-(ey-sy)*s,e2y=sy+(ex-sx)*s+(ey-sy)*c;
+    const dd=Math.hypot(tx-e2x,ty-e2y),err=Math.abs(dd-Lf)+Math.abs(a1)*.01*Hf;if(!best||err<best[0])best=[err,a1,Math.atan2(ty-e2y,tx-e2x)-d0-a1]}
+   let a2=best[2];while(a2>Math.PI)a2-=2*Math.PI;while(a2<-Math.PI)a2+=2*Math.PI;return[best[1],a2]});
+  const mf=new T3.MeshLambertMaterial({map:C.tex,transparent:true,alphaTest:.03});mf.userData.mo=MO;breathe(mf);const mc=mf.clone();mc.userData.mo=MO;breathe(mc);MO.mc=mc;
+  const mb=new T3.MeshLambertMaterial({map:C.btex,alphaTest:.75,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});breathe(mb);mats=[mf,mb,mc];
+  pivot.add(new T3.Mesh(C.front,[mf,mc]));   // 2.5D: front relief only
   pivot.position.y=-C.footY;
   if(!shadow)shadow=shadowMesh();shadow.scale.set(C.Wd*1.3,C.Wd*.6,1);shadow.position.y=.002;root.add(shadow);
-  root.userData={H:C.topY-C.footY,W:C.Wd,hx:C.headX};scene.environment=null;
+  root.userData={H:C.topY-C.footY,W:C.Wd,hx:C.headX,mo:MO};pivot.userData.base=-C.footY;root.userData.pivot=pivot;scene.environment=null;
   scene.add(root);yaw=0;yawV=0;pitch=pitchT=.06;zoomT=1;panY=0}
 
  // ---- real 3D models (.glb from an image-to-3D tool) ----
@@ -1801,6 +1868,7 @@ const F3=(()=>{
   root.rotation.y=yaw+idleSway;
   for(const m of mats){const s=m.userData.sh;if(s){s.uniforms.uT.value=t;if(!m.userData.fixed)s.uniforms.uTop.value=root.userData.H}}
   if(root.userData.rig)animRig(root.userData.rig,t);
+  if(root.userData.mo){const z=routine(root.userData,now/1000,root.userData.H);root.userData.pivot.position.z=z;if(shadow)shadow.position.z=z}
   const Hh=root.userData.H,fit=Hh*(cam.aspect<1?1.34:1.16),dist=(fit/2)/Math.tan(cam.fov*Math.PI/360)/Math.min(1,cam.aspect*2.6)*zoom;
   const focus=Math.pow(Math.max(0,Math.min(1,(1-zoom)/.83)),.7),base=cam.aspect<1?.56:.5,ty=Hh*(base+(.925-base)*focus)+panY*Hh*focus;
   const tx=(root.userData.hx||0)*focus;cam.position.set(tx,ty+Math.sin(pitch)*dist,Math.cos(pitch)*dist);cam.lookAt(tx,ty,0);
@@ -2084,7 +2152,7 @@ function figCap(E0){const c=$('g3cap');if(!c||!F3)return;const inf=F3.info(E0.hs
   else if(inf[0])t+=zh?`<br>圖示身高約 ${inf[0]} cm`:`<br>Shown at about ${inf[0]} cm`}
  t+=zh?'<br><small>膚色、毛髮為藝術推測</small>':'<br><small>Skin and hair are artistic interpretation</small>';c.innerHTML=t}
 // reconstruction photo (filled in when an image is available for this era)
-function photoFor(E0){const pt=$('j-portrait'),A=(window.ATLAS||{})[E0.key];if(A){pt.hidden=false;pt.querySelector('img').src=A;pt.querySelector('img').alt=E0[lang].name;pt.querySelector('figcaption').textContent=lang==='zh'?'外貌復原（藝術推測）：正面與側面。來源：古人類外貌復原圖鑑':'Reconstructed appearance (artistic interpretation), front and side. Source: hominin reconstruction atlas'}else pt.hidden=true;const box=$('j-photo');const P=(window.PHOTOS||{})[E0.key];if(!P){box.hidden=true;return}box.hidden=false;box.querySelector('img').src=P.src;box.querySelector('img').alt=P[lang];box.querySelector('figcaption').innerHTML=`${esc(P[lang])}<br><small>${esc(P.credit)} · <a href="${P.page}" target="_blank" rel="noopener">${esc(P.lic)}</a></small>`}
+function photoFor(E0){const pt=$('j-portrait'),A=(window.ATLAS||{})[E0.key];if(A){pt.hidden=false;pt.querySelector('img').src=A;pt.querySelector('img').alt=E0[lang].name;pt.querySelector('figcaption').textContent=lang==='zh'?'臉部復原：正面與側面（藝術推測）':'Face reconstruction, front and side (artistic interpretation)'}else pt.hidden=true;const box=$('j-photo');const P=(window.PHOTOS||{})[E0.key];if(!P){box.hidden=true;return}box.hidden=false;box.querySelector('img').src=P.src;box.querySelector('img').alt=P[lang];box.querySelector('figcaption').innerHTML=`${esc(P[lang])}<br><small>${esc(P.credit)} · <a href="${P.page}" target="_blank" rel="noopener">${esc(P.lic)}</a></small>`}
 // species row: the mouse wheel scrolls it sideways, with eased motion
 (()=>{const n=$('jnav');let tgt=null,pos=0,raf=0;n.style.scrollBehavior='auto';
  const step=()=>{const d=tgt-pos;if(Math.abs(d)<.5){n.scrollLeft=pos=tgt;tgt=null;raf=0;return}pos+=d*.18;n.scrollLeft=pos;raf=requestAnimationFrame(step)};
