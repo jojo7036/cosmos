@@ -256,6 +256,12 @@ h1,h2,h3{text-wrap:balance}
 .jmore summary::-webkit-details-marker{display:none}
 @media(max-width:760px),(orientation:portrait){.g3cap small{display:none}.g3cap{max-width:52%}}
 .musbtn.on{background:var(--accent);color:var(--aink);border-color:var(--accent)}.musbtn.on:hover{background:#f2b456}.btns .musbtn{align-self:center}
+.csteps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.cstep{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,236,210,.04);color:var(--mute);border-radius:999px;padding:5px 14px 5px 5px;font:500 14px "Noto Sans TC",sans-serif;cursor:pointer;min-height:36px}
+.cstep b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,236,210,.1);color:var(--ink);font-size:13px}
+.cstep:hover{color:var(--ink)}.cstep.on{border-color:var(--accent);color:var(--ink)}.cstep.on b{background:var(--accent);color:var(--aink)}
+.intro #stage{cursor:pointer}
+@media(max-width:760px),(orientation:portrait){.cv3 .cover{top:59vh;top:59dvh}.csteps{margin-bottom:12px}.cstep{font-size:13px;padding-right:10px}}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -318,6 +324,7 @@ h1,h2,h3{text-wrap:balance}
 </section>
 <section class="cover" id="cover">
   <div class="in">
+    <div class="csteps" id="c-steps" role="tablist"></div>
     <h2 id="c-title">人類演化之旅</h2>
     <p id="c-sub"></p>
     <div class="ctree" id="c-tree" hidden></div>
@@ -1298,19 +1305,19 @@ const ZIMG=new Image();ZIMG.src=ZAL;const ZSIMG=new Image();ZSIMG.src=ZSPR;
 function drawSpr(i,x,y,hp){const m=ZSM[i];if(!ZSIMG.complete||!m){drawTrace(i,x,y,hp,'#2a231b');return}const s=hp/ZSH;
  ctx.drawImage(ZSIMG,m[4],0,m[5],m[6],x+m[0]*s,y+m[1]*s,m[2]*s,m[3]*s)}
 function drawIntro(){
- const k=ease(introK),land=W>760&&W>H;
+ const P=introK,k=ease(Math.min(1,Math.max(0,P))),k2=ease(Math.min(1,Math.max(0,P-1))),land=W>760&&W>H,bA=1-k2;
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ece1c9');g.addColorStop(1,'#dccbab');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const top=land?H*.14:H*.05,bot=land?H*.68:H*.25,base=land?H*.6:H*.31;
  const x0=land?W*.03:W*.03,x1=land?W*.57:W*.97;
  // the original colour spread (5777 x 1584 px); silhouettes were traced from it, so they line up exactly with its figures
  const zs=Math.min((x1-x0)/5777,(base-top)*.92/869),zw=5777*zs,zx=x0+((x1-x0)-zw)/2,mh=869*zs,MX=i=>zx+SIL[i].x*zw;
- const zA=Math.max(0,1-k*3.2);   // the photo fades out as FIX starts, the silhouettes take over
+ const zA=Math.max(0,1-P*3.2);   // the photo fades out as FIX starts, the silhouettes take over
  if(zA>0&&ZIMG.complete&&ZIMG.naturalWidth){ctx.globalAlpha=zA;ctx.drawImage(ZIMG,zx,base-1299*zs,zw,1584*zs);ctx.globalAlpha=1;
   if(k<.05){ctx.fillStyle='rgba(60,48,34,.7)';ctx.font=(land?'12px':'10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';ctx.fillText(!land?(lang==='zh'?'原圖：Zallinger，《Early Man》1965':'Original: Zallinger, Early Man, 1965'):lang==='zh'?'原圖：Rudolph Zallinger〈The Road to Homo Sapiens〉，《Early Man》(Time-Life, 1965)':'Original: Rudolph Zallinger, “The Road to Homo Sapiens”, Early Man (Time-Life, 1965)',zx,base+285*zs+(land?44:36))}}
- const sA=Math.min(1,k*3.2);
+ const sA=Math.min(1,P*3.2);
  const ax0=land?W*.06:W*.06,ax1=land?W*.565:W*.94,tx=t=>ax0+(ax1-ax0)*(1-Math.sqrt(t/4e6)),rowH=(bot-top)/ROWS.length,rowY=i=>top+rowH*(i+1)-4;
  S.fog='#000000';S.dim=0;S.night=0;
- if(k>0){ctx.globalAlpha=k;ctx.strokeStyle='rgba(60,48,34,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax0,bot+8);ctx.lineTo(ax1,bot+8);ctx.stroke();ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';
+ if(k>0&&bA>.01){ctx.globalAlpha=k*bA;ctx.strokeStyle='rgba(60,48,34,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax0,bot+8);ctx.lineTo(ax1,bot+8);ctx.stroke();ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';
   const ticks=lang==='zh'?[[4e6,'400 萬年前'],[2e6,'200 萬'],[1e6,'100 萬'],[3e5,'30 萬'],[0,'今天']]:[[4e6,'4 M yrs ago'],[2e6,'2 M'],[1e6,'1 M'],[3e5,'300 k'],[0,'Today']];
   for(const [t,l] of ticks){const x=tx(t);ctx.fillRect(x,bot+4,1,8);ctx.textAlign=t===4e6?'left':t===0?'right':'center';ctx.fillText(l,x,bot+28)}
   ROWS.forEach(([sp,a,b],i)=>{const ry=rowY(i),bx=tx(a),ex=tx(b);ctx.fillStyle=i===6?'#c9801c':'rgba(201,128,28,.55)';ctx.fillRect(bx,ry-2,Math.max(4,ex-bx),4);
@@ -1318,17 +1325,20 @@ function drawIntro(){
    if(bx>ax0+(ax1-ax0)*.45){ctx.textAlign='right';ctx.fillText(sh,bx-8,ry+4)}else{ctx.textAlign='left';ctx.fillText(sh,ex+8,ry+4)}});
   ctx.textAlign='left';ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';ctx.fillText(lang==='zh'?'中新世古猿（約 2,300–700 萬年前），多為旁支：':'Miocene apes (23–7 million years ago), mostly side branches:',ax0,bot+(land?56:50));
   ctx.globalAlpha=1}
+ const lay=(k2>0&&typeof drawTreeCanvas!=='undefined')?drawTreeCanvas(ctx,W,H,land,lang,k2,Math.min(1,k2*1.25)):null;
  const apeY=bot+(land?56:50)+Math.min(land?70:34,rowH*1.6),apeS=Math.min(rowH*1.6,60)/1.2;
  MARCH.forEach(([sp,row,tt],i)=>{
   const mx=MX(i),hp0=mh;
   let fx,fy,h1,ri=ROWS.findIndex(r=>r[0]===row);
   if(row){fx=Math.max(tx(ROWS[ri][1])+8,Math.min(tx(tt),tx(ROWS[ri][2])-8));fy=rowY(ri);h1=land?Math.min(rowH*1.55,66):rowH*1.05}
   else{fx=ax0+24+i*Math.min(land?104:70,(ax1-ax0)/5.2);fy=apeY;h1=Math.min(rowH*1.8,land?72:36)}
-  const hp1=h1/Math.max(.5,SIL[i].h),xx=mx+(fx-mx)*k,ss=hp0+(hp1-hp0)*k,yy=base+(fy-base)*k-Math.abs(Math.sin(T*2.2+i*.7))*ss*.008;
+  const hp1=h1/Math.max(.5,SIL[i].h);let xx=mx+(fx-mx)*k,ss=hp0+(hp1-hp0)*k,yy=base+(fy-base)*k;
+  if(lay){const [tx2,ty2,th2]=treeSpot(i,lay),hp2=th2/Math.max(.5,SIL[i].h),q=ease(Math.min(1,Math.max(0,(P-1-i*.022)/(1-15*.022))));xx+=(tx2-xx)*q;yy+=(ty2-yy)*q;ss+=(hp2-ss)*q}
+  yy-=Math.abs(Math.sin(T*2.2+i*.7))*ss*.008;
   if(sA<=0)return;ctx.globalAlpha=sA;
   drawSpr(i,xx,yy,ss);
   ctx.globalAlpha=1;
-  if(!row&&k>.85){ctx.globalAlpha=(k-.85)/.15;ctx.fillStyle='#5a4a36';ctx.textAlign='center';ctx.font=(land?'600 13px':'600 10px')+' "Noto Sans TC",sans-serif';
+  if(!row&&k>.85&&bA>.01){ctx.globalAlpha=(k-.85)/.15*bA;ctx.fillStyle='#5a4a36';ctx.textAlign='center';ctx.font=(land?'600 13px':'600 10px')+' "Noto Sans TC",sans-serif';
    ctx.fillText((typeof TL_!=='undefined'?TL_[lang][['plio','procon','dryo','oreo','rama'][i]].replace(/[（(].*$/,'').replace(' †',''):''),xx,yy+(land?20:14));ctx.globalAlpha=1}
  });
  if(k<.05){ctx.fillStyle='rgba(60,48,34,.75)';ctx.font=(land?'600 13px':'600 10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='center';
@@ -1339,7 +1349,7 @@ function drawIntro(){
 let dragging=false,down=null;
 cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,d:drag,m:0};dragging=true;cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;down.m=Math.max(down.m,Math.abs(dx)+Math.abs(e.clientY-down.y));drag=down.d-dx/sc(.9)});
-cv.addEventListener('pointerup',e=>{dragging=false;cv.classList.remove('drag');if(down&&down.m<8)tap(e.clientX,e.clientY);down=null});
+cv.addEventListener('pointerup',e=>{dragging=false;cv.classList.remove('drag');if(down&&down.m<8){if(introOn&&!$('cover').hidden){if(coverStage<2)coverGo(coverStage+1)}else tap(e.clientX,e.clientY)}down=null});
 cv.addEventListener('pointercancel',()=>{dragging=false;down=null});
 let tipT=0;
 function tap(x,y){const tip=$('tip');for(let i=hits.length-1;i>=0;i--){const [a,b,c,d,key]=hits[i];if(x>=a&&x<=c&&y>=b&&y<=d&&NM[key]){const n=NM[key];tip.innerHTML='';const B=document.createElement('b');B.textContent=lang==='zh'?n[0]:(key==='farmer'?'People':n[1]);const I=document.createElement('i');I.textContent=n[1];const sp=document.createElement('span');sp.textContent=lang==='zh'?n[2]:n[3];tip.append(B);if(lang==='zh'||key==='farmer')tip.append(I);tip.append(sp);tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(W-r.width-12,x-r.width/2))+'px';tip.style.top=Math.max(12,y-r.height-18)+'px';clearTimeout(tipT);tipT=setTimeout(()=>tip.hidden=true,6000);return}}tip.hidden=true}
@@ -1401,13 +1411,18 @@ $('lang').onclick=()=>setLang(lang==='zh'?'en':'zh');$('c-lang').onclick=()=>set
 
 // cover / intro flow
 let coverStage=0;
-const COVER={zh:[['這張圖，你一定看過','從彎腰的古猿，一步步站直，最後變成現代人。它源自 1965 年《早期人類》一書裡，魯道夫·札林格畫的〈通往智人之路〉，原圖有 15 個角色，圖下編號 1–15 依序是：上猿、原康修爾猿、森林古猿、山猿、拉瑪古猿、非洲南方古猿、粗壯南方古猿、進步型南方古猿、直立人、早期智人、梭羅人、羅德西亞人、尼安德塔人、克羅馬儂人、現代人。書中文字其實說明演化並非直線，但這張圖太好記，反而讓大眾誤以為：人類是一條排隊前進的直線、每個物種都是下一個的祖先、演化有「變成人」的目標，甚至以為人是從今天的黑猩猩變來的。按下 FIX，讓它們回到真正的時間位置。','FIX　修正這張圖'],['其實是一叢分枝的灌木','由左到右是從古到今，每條橫線是一個物種存在的時間。巧人、鮑氏傍人和直立人曾在東非同時生活；尼安德塔人和智人在歐亞相遇、混血。前五個中新世古猿多是旁支，而且多半不是直立行走；拉瑪古猿後來被證實是紅毛猩猩的近親。粗壯南方古猿是滅絕的傍人旁支；原圖的「早期智人」其實屬於尼安德塔人支系；梭羅人是約 11 萬年前的晚期直立人，與尼安德塔人、智人同時存在。15 個角色裡，只有巧人、直立人、克羅馬儂人與現代人仍被視為通往我們的主線。人類和黑猩猩是約 600–700 萬年前分家的遠親，不是後代。','下一頁']],
- en:[['You have seen this picture','A stooped ape straightens up step by step into a modern human. It comes from Rudolph Zallinger’s “The Road to Homo Sapiens” in the 1965 book Early Man, with 15 figures; numbered 1–15 below the picture, they are: Pliopithecus, Proconsul, Dryopithecus, Oreopithecus, Ramapithecus, Australopithecus africanus, A. robustus, Advanced Australopithecine, Homo erectus, early Homo sapiens, Solo Man, Rhodesian Man, Neanderthal, Cro-Magnon and modern human. The book’s text said evolution was not a straight line, but the picture was so memorable that people took away the opposite: a single file of species, each the ancestor of the next, heading toward a goal of becoming human, even that humans came from today’s chimpanzees. Press FIX to put them back in time.','FIX this picture'],['It is really a branching bush','Oldest on the left, today on the right; each bar shows when a species lived. Homo habilis, Paranthropus and Homo erectus shared East Africa at the same time; Neanderthals and modern humans met and interbred in Eurasia. The five Miocene apes were mostly side branches; and most did not walk upright; Ramapithecus turned out to be a relative of orangutans. A. robustus is an extinct Paranthropus side branch; the original “early Homo sapiens” belongs to the Neanderthal lineage; Solo Man was a late Homo erectus about 110,000 years ago, living alongside Neanderthals and our own species. Of the 15 figures, only Homo habilis, Homo erectus, Cro-Magnon and Modern Man are still seen as on the path to us. Humans and chimpanzees are cousins who split 6 to 7 million years ago, not descendants of one another.','Next']]};
-function renderCover(){const c=COVER[lang][coverStage];(window.setTitle||((el,t)=>el.textContent=t))($('c-title'),c[0]);$('c-sub').textContent=c[1];$('start').textContent=c[2];$('c-lang').textContent=TX().other;$('c-small').textContent=TX().small;$('c-prev').hidden=coverStage!==1;if(window.renderTree)renderTree();$('c-prev').textContent=lang==='zh'?'上一頁':'Back';
+const COVER={zh:[['這張圖，你一定看過','從彎腰的古猿，一步步站直，最後變成現代人。它源自 1965 年《早期人類》一書裡，魯道夫·札林格畫的〈通往智人之路〉，原圖有 15 個角色，圖下編號 1–15 依序是：上猿、原康修爾猿、森林古猿、山猿、拉瑪古猿、非洲南方古猿、粗壯南方古猿、進步型南方古猿、直立人、早期智人、梭羅人、羅德西亞人、尼安德塔人、克羅馬儂人、現代人。書中文字其實說明演化並非直線，但這張圖太好記，反而讓大眾誤以為：人類是一條排隊前進的直線、每個物種都是下一個的祖先、演化有「變成人」的目標，甚至以為人是從今天的黑猩猩變來的。按下 FIX，讓它們回到真正的時間位置。','FIX　修正這張圖'],['其實是一叢分枝的灌木','由左到右是從古到今，每條橫線是一個物種存在的時間。巧人、鮑氏傍人和直立人曾在東非同時生活；尼安德塔人和智人在歐亞相遇、混血。前五個中新世古猿多是旁支，而且多半不是直立行走；拉瑪古猿後來被證實是紅毛猩猩的近親。粗壯南方古猿是滅絕的傍人旁支；原圖的「早期智人」其實屬於尼安德塔人支系；梭羅人是約 11 萬年前的晚期直立人，與尼安德塔人、智人同時存在。15 個角色裡，只有巧人、直立人、克羅馬儂人與現代人仍被視為通往我們的主線。點左邊的圖，牠們會再移到猿類與人類的分支圖上。','看分支圖'],['人類與猿類的分支圖','同一批角色，現在站在真正的分支圖上。前五個中新世古猿都在已滅絕的旁支上，不是我們的祖先；分叉點旁的「○○ 萬年前」，是兩群動物分家的大約時間（依化石與 DNA 估計）。人類和黑猩猩約 650 萬年前才分家，是遠親，不是後代。可以用上方的 1・2・3 來回切換對照。','開始旅程']],
+ en:[['You have seen this picture','A stooped ape straightens up step by step into a modern human. It comes from Rudolph Zallinger’s “The Road to Homo Sapiens” in the 1965 book Early Man, with 15 figures; numbered 1–15 below the picture, they are: Pliopithecus, Proconsul, Dryopithecus, Oreopithecus, Ramapithecus, Australopithecus africanus, A. robustus, Advanced Australopithecine, Homo erectus, early Homo sapiens, Solo Man, Rhodesian Man, Neanderthal, Cro-Magnon and modern human. The book’s text said evolution was not a straight line, but the picture was so memorable that people took away the opposite: a single file of species, each the ancestor of the next, heading toward a goal of becoming human, even that humans came from today’s chimpanzees. Press FIX to put them back in time.','FIX this picture'],['It is really a branching bush','Oldest on the left, today on the right; each bar shows when a species lived. Homo habilis, Paranthropus and Homo erectus shared East Africa at the same time; Neanderthals and modern humans met and interbred in Eurasia. The five Miocene apes were mostly side branches; and most did not walk upright; Ramapithecus turned out to be a relative of orangutans. A. robustus is an extinct Paranthropus side branch; the original “early Homo sapiens” belongs to the Neanderthal lineage; Solo Man was a late Homo erectus about 110,000 years ago, living alongside Neanderthals and our own species. Of the 15 figures, only Homo habilis, Homo erectus, Cro-Magnon and Modern Man are still seen as on the path to us. Tap the picture on the left and they move onto the ape and human family tree.','See the tree'],['The ape and human family tree','The same figures, now placed on the real branching tree. The five Miocene apes all sit on extinct side branches, not on our line. The label at each fork is roughly when the two groups split (from fossils and DNA). Humans and chimpanzees split about 6.5 million years ago: cousins, not descendants. Use 1 · 2 · 3 above to switch back and forth.','Begin the journey']]};
+const CSTEP={zh:['演化圖','時間灌木','分支圖'],en:['The march','Time bush','Family tree']};
+function renderSteps(){const b=$('c-steps');if(!b)return;b.innerHTML=CSTEP[lang].map((t,i)=>`<button class="cstep${i===coverStage?' on':''}" data-n="${i}" aria-current="${i===coverStage}"><b>${i+1}</b>${t}</button>`).join('')}
+function renderCover(){const c=COVER[lang][coverStage];(window.setTitle||((el,t)=>el.textContent=t))($('c-title'),c[0]);$('c-sub').textContent=c[1];$('start').textContent=c[2];$('c-lang').textContent=TX().other;$('c-small').textContent=TX().small;$('c-prev').hidden=coverStage===0;document.body.classList.toggle('cv3',coverStage===2);renderSteps();if(window.renderTree)renderTree();$('c-prev').textContent=lang==='zh'?'上一頁':'Back';
  const ul=$('c-acts');ul.innerHTML='';}
 function showCover(){document.body.classList.add('intro');coverStage=0;introOn=true;introK=0;introTgt=0;$('cover').hidden=false;renderCover()}
-$('c-prev').onclick=()=>{coverStage=0;introTgt=0;renderCover()};
-$('start').onclick=()=>{audioInit();if(coverStage===0){coverStage=1;introTgt=1;renderCover();return}
+function coverGo(n){n=Math.max(0,Math.min(2,n));coverStage=n;introTgt=n;renderCover()}
+$('c-prev').onclick=()=>coverGo(coverStage-1);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cstep');if(b)coverGo(+b.dataset.n)});
+addEventListener('keydown',e=>{if(!introOn||$('cover').hidden)return;if(e.key==='ArrowRight')coverStage<2?coverGo(coverStage+1):$('start').click();if(e.key==='ArrowLeft')coverGo(coverStage-1)});
+$('start').onclick=()=>{audioInit();if(coverStage<2){coverGo(coverStage+1);return}
  $('cover').hidden=true;document.body.classList.remove('intro');introOn=false;go(0,true);openJV()};
 // ---------- atlas pages ----------
 function openAtlas(){
@@ -1455,7 +1470,7 @@ let envT=0;function envDraw(){const c=$('envc');if(!c||!c.getContext)return;cons
 // ---------- loop ----------
 let last=performance.now();
 function frame(now){if(window.__freeze){requestAnimationFrame(frame);return}const dt=Math.min(.05,(now-last)/1000);last=now;
- if(introOn){T+=dt;introK+=(introTgt-introK)*Math.min(1,dt*1.1);if(Math.abs(introTgt-introK)<.002)introK=introTgt}
+ if(introOn){T+=dt;introK+=(introTgt-introK)*Math.min(1,dt*1.35);if(Math.abs(introTgt-introK)<.002)introK=introTgt}
  else if(!paused){T+=dt;update(dt)}
  if(!jvOpen||introOn)try{draw()}catch(err){console.error(err)}
  else try{envDraw()}catch(err){console.error(err)}
@@ -1833,13 +1848,74 @@ const RANKS={zh:[['界','動物界','Animalia',1],['門','脊索動物門','Chor
  en:[['Kingdom','Animals','Animalia',1],['Phylum','Chordates','Chordata',1],['Class','Mammals','Mammalia',1],['Order','Primates','Primates',1],['Superfamily','Apes','Hominoidea: gibbons and all great apes',0],['Family','Great apes','Hominidae: orangutans, gorillas, chimpanzees, humans',1],['Subfamily','African apes','Homininae: gorillas, chimpanzees, humans',0],['Tribe','Hominins','Hominini: the human side after the chimp split, incl. australopiths',0],['Genus','Homo','Homo',1],['Species','Modern humans','Homo sapiens',1]]};
 const TNOTE={zh:'怎麼讀：由左往右是時間，從約 3,300 萬年前到今天。每個分叉點旁的「○○ 萬年前」，是兩群動物分家的大約時間（依化石與 DNA 估計）。虛線、末端有短豎線的是已滅絕的物種。上猿、原康修爾猿、森林古猿、山猿、拉瑪古猿都在旁支上，不是人類的直系祖先；人類（橘色）約 650 萬年前才與黑猩猩分家。',
  en:'How to read it: time runs left to right, from about 33 million years ago to today. The label at each fork is roughly when the two groups split (from fossils and DNA). Dashed lines ending in a tick are extinct. Pliopithecus, Proconsul, Dryopithecus, Oreopithecus and Ramapithecus sit on side branches, not on our direct line; humans (orange) split from chimpanzees only about 6.5 million years ago.'};
-function renderTree(){const box=$('c-tree');if(!box)return;if(coverStage!==1){box.innerHTML='';box.hidden=true;return}box.hidden=false;const L=lang;
- let h=`<h3>${L==='zh'?'人類與猿類的分支':'How humans and apes branch'}</h3>`+treeSVG(L)+`<p class="tnote">${esc(TNOTE[L])}</p>`;
+function renderTree(){const box=$('c-tree');if(!box)return;if(coverStage!==2){box.innerHTML='';box.hidden=true;return}box.hidden=false;const L=lang;
+ let h='';
  h+=`<h3>${L==='zh'?'智人的生物分類（界門綱目科屬種）':'Where we sit in the classification'}</h3><ol class="ranks">`;
  RANKS[L].forEach(([r,n,lat,main])=>h+=`<li class="${main?'':'sub'}"><b>${r}</b><span>${n}</span><i>${esc(lat)}</i></li>`);
  box.innerHTML=h+'</ol>';}
 
 window.renderTree=renderTree;
+
+// ---------- cover page 3: the same figures arranged on the real ape + human branching tree (drawn on the canvas) ----------
+// hominin part of the tree (relationships among hominins are approximate and still debated)
+const HT={t:4.2,h:1,ch:[{leaf:'afar'},{t:2.8,h:1,ch:[{leaf:'para'},{t:2.5,h:1,ch:[{leaf:'habilis'},{t:2.0,h:1,ch:[{leaf:'erectus'},{t:.8,h:1,ch:[{leaf:'heid'},{t:.6,h:1,ch:[{leaf:'nean'},{leaf:'sap'}]}]}]}]}]}]};
+function fullTree(){const cp=n=>n.leaf?(n.leaf==='human'?JSON.parse(JSON.stringify(HT)):{...n}):{...n,ch:n.ch.map(cp)};return cp(TREE)}
+let TLAY=null;
+function treeLayout(W,H,land,L){
+ const key=[W,H,land,L].join();if(TLAY&&TLAY.key===key)return TLAY;
+ const T=fullTree(),leaves=[];(function walk(n){if(n.leaf)leaves.push(n);else n.ch.forEach(walk)})(T);
+ const RW=r=>r?1.6:1;   // hominin rows get more room
+ const isH=k=>ROWS.some(r=>r[0]===k);
+ const LW=L==='zh'?(land?170:92):(land?200:120);
+ const xa=land?W*.035:W*.035,xr=land?W*.585:W*.97,xb=xr-LW;          // axis from xa to xb; leaf names after xb
+ const top=land?H*.075:H*.135,bot=land?H*.84:H*.52,tot=leaves.reduce((s,l)=>s+RW(isH(l.leaf)),0),u=(bot-top)/tot;
+ const split=.36,X=t=>t>=7?xa+(33-t)/26*(xb-xa)*split:xa+(xb-xa)*(split+(1-split)*(1-Math.sqrt(t/7)));
+ let yy=top;leaves.forEach(l=>{const h=RW(isH(l.leaf))*u;l.y=yy+h*.72;l.h=h;yy+=h});
+ (function yOf(n){if(n.leaf)return n.y;n.ys=n.ch.map(yOf);n.y=(Math.min(...n.ys)+Math.max(...n.ys))/2;return n.y})(T);
+ TLAY={key,T,leaves,X,xa,xb,xr,top,bot,u,isH,LW};return TLAY}
+// where figure i (MARCH index) stands on the tree: [x, footY, height]
+function treeSpot(i,lay){const [sp,row,tt]=MARCH[i];
+ if(!row){const l=lay.leaves.find(l=>l.leaf===sp);return[lay.X(l.end)-10,l.y,lay.u*1.5]}
+ const r=ROWS.find(r=>r[0]===row),l=lay.leaves.find(l=>l.leaf===row),a=lay.X(r[1]/1e6)+9,b=lay.X(r[2]/1e6)-9;
+ return[Math.max(a,Math.min(b,lay.X(tt/1e6))),l.y,lay.u*1.6*1.3]}
+function drawTreeCanvas(ctx,W,H,land,L,alpha,grow){
+ const lay=treeLayout(W,H,land,L),{X,xa,xb,leaves}=lay,zh=L==='zh';
+ ctx.save();ctx.globalAlpha=alpha;
+ // shaded band: the human part of the tree, with time stretched
+ const bx=X(7);ctx.fillStyle='rgba(201,128,28,.08)';ctx.fillRect(bx,lay.top-6,xb-bx,lay.bot-lay.top+12);
+ ctx.fillStyle='#8a5a1c';ctx.font=(land?'600 12.5px':'600 10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';
+ const hy=lay.top+(land?10:8);
+ ctx.fillText(land?(zh?'人類這一支（700 萬年內，時間放大顯示）':'The human branch (last 7 million years, time stretched)'):(zh?'人類這一支（時間放大）':'Human branch (stretched)'),bx+6,hy);
+ // grow from left to right
+ ctx.beginPath();ctx.rect(0,0,xa+(lay.xr-xa)*grow+4,H);ctx.clip();
+ const onHP=n=>n.leaf?(n.leaf==='sap'):n.ch.some(onHP);
+ const ln=(x1,y1,x2,y2,c,w,d)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(d||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
+ const OR='#c9801c',BR='#7a6448',LT='#a08a6a',fs=land?13:10.5;
+ (function draw(n,px){
+  if(n.leaf){const hm=lay.isH(n.leaf),hp=n.leaf==='sap';let ex;
+   if(hm){const r=ROWS.find(r=>r[0]===n.leaf),a=X(r[1]/1e6);ex=X(r[2]/1e6);ln(px,n.y,a,n.y,LT,1.5,[3,3]);ln(a,n.y,ex,n.y,hp?OR:'rgba(201,128,28,.6)',land?5:4)}
+   else{ex=X(n.end);const ext=n.end>0;ln(px,n.y,ex,n.y,ext?LT:BR,ext?1.6:2.2,ext?[5,3]:null)}
+   const ext=hm?ex<xb-2:n.end>0;if(ext)ln(ex,n.y-5,ex,n.y+5,LT,2);
+   const nm=hm?ROWS.find(r=>r[0]===n.leaf)[zh?3:4]:TL_[L][n.leaf].replace(/（位置有爭議）| \(placement debated\)/,'');
+   const nm2=land?nm:nm.replace(/（[^）]*）|\s*\([^)]*\)/g,'');
+   ctx.fillStyle=hp?'#a55f0c':ext?'#6e5a40':'#2a231b';ctx.font=(hp?'700 ':ext?'':'600 ')+fs+'px "Noto Sans TC",sans-serif';ctx.textAlign='left';
+   ctx.fillText(nm2,xb+(land?8:5),n.y+fs*.35);
+   if(!ext&&!hm||hp)ln(ex,n.y,xb+4,n.y,'rgba(122,100,72,.25)',1,[2,3]);return}
+  const nx=X(n.t),hp=onHP(n);
+  if(px!==null)ln(px,n.y,nx,n.y,hp?OR:BR,hp?3:2);
+  ln(nx,Math.min(...n.ys),nx,Math.max(...n.ys),n.h?LT:BR,n.h?1.5:2,n.h?[3,3]:null);
+  ctx.fillStyle=hp?OR:BR;ctx.beginPath();ctx.arc(nx,n.y,land?3.5:2.6,0,7);ctx.fill();
+  if(!n.h&&(land?[32,25,21,17,14,9,6.5]:[25,14,6.5]).includes(n.t)){const lb=zh?`${(n.t*100).toLocaleString('en-US')} 萬年前`:`${n.t} Ma`;
+   ctx.font=(land?'12px':'10px')+' "Noto Sans TC",sans-serif';const rt=n.t===32||nx-ctx.measureText(lb).width-8<0,lx=rt?nx+5:nx-5,ly=rt?n.y+(land?17:13):n.y-6;ctx.textAlign=rt?'left':'right';ctx.lineWidth=3.5;ctx.strokeStyle='#e8dcc1';ctx.strokeText(lb,lx,ly);ctx.fillStyle='#5a4a36';ctx.fillText(lb,lx,ly)}
+  n.ch.forEach(c=>draw(c,nx))})(lay.T,null);
+ // time axis
+ const ay=lay.bot+(land?22:14);ln(xa,ay,xb,ay,'rgba(60,48,34,.5)',1);
+ ctx.fillStyle='#5a4a36';ctx.font=(land?'12px':'10px')+' "Noto Sans TC",sans-serif';
+ let tk=zh?[[30,'3000 萬'],[20,'2000 萬'],[10,'1000 萬'],[4,'400 萬'],[1,'100 萬'],[0,'今天']]:[[30,'30 Ma'],[20,'20 Ma'],[10,'10 Ma'],[4,'4 Ma'],[1,'1 Ma'],[0,'today']];if(!land)tk=tk.filter(x=>x[0]!==20);
+ for(const [t,l] of tk){const x=X(t);ctx.fillRect(x,ay,1,5);ctx.textAlign=t===0?'right':'center';ctx.fillText(l,x,ay+(land?18:14))}
+ ctx.textAlign='left';const cap=zh?['時間（年前）：越往右越接近今天。','虛線末端有短豎線＝已滅絕；人類這一支內部的親緣關係仍有爭議。']:['Time (years ago), today at right.','Dashed lines ending in a tick are extinct; links among hominins are still debated.'];
+ if(land)ctx.fillText(cap.join(' '),xa,ay+38);else{ctx.fillText(cap[0],xa,ay+28);ctx.fillText(cap[1],xa,ay+42)}
+ ctx.restore();return lay}
 // ---------- journey view: one fixed world map + 3D figure in front + text column ----------
 // dated sites [zh, en] keyed by GEO site English name
 const SD={'Laetoli':['約 366 萬年前','3.66 Ma'],'Hadar (Lucy)':['約 320 萬年前','3.2 Ma'],'Olduvai Gorge':['約 180 萬年前','1.8 Ma'],'Koobi Fora':['約 190 萬年前','1.9 Ma'],
@@ -1951,7 +2027,7 @@ function placeLabels(){const m=$('jmap'),W0=m.clientWidth,H0=m.clientHeight,ls=[
   l.style.transform=`translate(${best.l}px,${best.t}px)`}}
 function closeJV(){$('jv').hidden=true;jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
 function nextPage(){if(cur<ERAS.length-1)go(cur+1)}
-function prevPage(){if(cur>0){go(cur-1);return}$('jv').hidden=true;jvOpen=false;if(F3)F3.stop();showCover();coverStage=1;introTgt=1;introK=1;renderCover()}
+function prevPage(){if(cur>0){go(cur-1);return}$('jv').hidden=true;jvOpen=false;if(F3)F3.stop();showCover();coverStage=2;introTgt=2;introK=2;renderCover()}
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
 $('j-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 addEventListener('resize',()=>{if(jvOpen)layoutJV()});
