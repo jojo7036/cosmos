@@ -1336,7 +1336,8 @@ function drawSpr(i,x,y,hp){const m=ZSM[i];if(!ZSIMG.complete||!m){drawTrace(i,x,
 function drawIntro(){
  const P=introK,k=ease(Math.min(1,Math.max(0,P))),k2=ease(Math.min(1,Math.max(0,P-1))),land=W>760&&W>H,bA=1-k2;
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ece1c9');g.addColorStop(1,'#dccbab');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const top=land?H*.14:H*.05,bot=land?H*.68:H*.25,base=land?H*.6:H*.31;
+ const cvT=land?H:Math.min(H*.39,($('cover')&&!$('cover').hidden?$('cover').getBoundingClientRect().top:H*.39)||H*.39);
+ const top=land?H*.14:Math.max(22,H*.03),bot=land?H*.68:Math.max(top+120,cvT-118),base=land?H*.6:H*.31;
  const x0=land?W*.03:W*.03,x1=land?W*.57:W*.97;
  // the original colour spread (5777 x 1584 px); silhouettes were traced from it, so they line up exactly with its figures
  const zs=Math.min((x1-x0)/5777,(base-top)*.92/869),zw=5777*zs,zx=x0+((x1-x0)-zw)/2,mh=869*zs,MX=i=>zx+SIL[i].x*zw;
@@ -1351,11 +1352,11 @@ function drawIntro(){
   for(const [t,l] of ticks){const x=tx(t);ctx.fillRect(x,bot+4,1,8);ctx.textAlign=t===4e6?'left':t===0?'right':'center';ctx.fillText(l,x,bot+28)}
   ROWS.forEach(([sp,a,b],i)=>{const ry=rowY(i),bx=tx(a),ex=tx(b);ctx.fillStyle=i===6?'#c9801c':'rgba(201,128,28,.55)';ctx.fillRect(bx,ry-2,Math.max(4,ex-bx),4);
    ctx.fillStyle='#2a231b';ctx.font='500 13px "Noto Sans TC",sans-serif';const sh=ROWS[i][lang==='zh'?3:4];
-   if(bx>ax0+(ax1-ax0)*.45){ctx.textAlign='right';ctx.fillText(sh,bx-8,ry+4)}else{ctx.textAlign='left';ctx.fillText(sh,ex+8,ry+4)}});
+   if(bx>ax0+(ax1-ax0)*.45||(!land&&ry<130&&ex+8+ctx.measureText(sh).width>W-70)){ctx.textAlign='right';ctx.fillText(sh,bx-8,ry+4)}else{ctx.textAlign='left';ctx.fillText(sh,ex+8,ry+4)}});
   ctx.textAlign='left';ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';ctx.fillText(lang==='zh'?'中新世古猿（約 2,300–700 萬年前），多為旁支：':'Miocene apes (23–7 million years ago), mostly side branches:',ax0,bot+(land?56:50));
   ctx.globalAlpha=1}
  const lay=(k2>0&&typeof drawTreeCanvas!=='undefined')?drawTreeCanvas(ctx,W,H,land,lang,k2,Math.min(1,k2*1.25)):null;
- const apeY=bot+(land?56:50)+Math.min(land?70:34,rowH*1.6),apeS=Math.min(rowH*1.6,60)/1.2;
+ const apeY=Math.min(bot+(land?56:50)+Math.min(land?70:34,rowH*1.6),land?1e9:cvT-20),apeS=Math.min(rowH*1.6,60)/1.2;
  MARCH.forEach(([sp,row,tt],i)=>{
   const mx=MX(i),hp0=mh;
   let fx,fy,h1,ri=ROWS.findIndex(r=>r[0]===row);
@@ -2032,14 +2033,16 @@ const ECO=(()=>{let cvs=null,ctx=null,host=null,sc=null,key=null,img=null,raf=0,
  function getImg(k){if(IMG[k])return IMG[k];const im=new Image();im.decoding='async';im.src='bg/eco_'+k+'.webp';IMG[k]=im;im.onload=()=>{if(key===k)prep()};return im}
  // Motion that never warps the painting: a slow camera drift, glints on open water, drifting cloud shade,
  // distant birds crossing the sky and floating pollen/dust. The animals and plants themselves stay as painted.
- let glints=[],motes=[],hot=-1;
+ let glints=[],motes=[],hot=-1,blurC=null;
  function rnd(n){let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
  function inSpot(x,y){return sc.spots.some(S=>x>S.b[0]&&x<S.b[2]&&y>S.b[1]&&y<S.b[3])}
- function prep(){glints=[];motes=[];if(!img||!img.complete||!img.naturalWidth)return;
+ function prep(){glints=[];motes=[];blurC=null;if(!img||!img.complete||!img.naturalWidth)return;
   let n=0;for(const [x0,y0,x1,y1] of sc.water){const cnt=Math.round((x1-x0)*(y1-y0)/2600);for(let i=0;i<cnt*3&&glints.length<n+cnt;i++){const x=x0+12+rnd(++n*3.1)*(x1-x0-24),y=y0+8+rnd(n*7.7)*(y1-y0-16);if(inSpot(x,y))continue;glints.push({x,y,l:5+rnd(n*1.3)*12,f:.5+rnd(n*2.9)*.9,ph:rnd(n*5.3)*7})}n=glints.length}
   for(let i=0;i<34;i++)motes.push({x:rnd(i*9.1)*sc.w,y:rnd(i*4.7)*sc.h,r:.8+rnd(i*2.2)*1.6,v:3+rnd(i*6.6)*6,ph:rnd(i*8.8)*7})}
  function drift(t){return{s:1.04+.012*Math.sin(t*.045),dx:7*Math.sin(t*.031),dy:3.5*Math.sin(t*.039+1)}}
  function draw(g,M,t,zoomed){const im=img;if(!im||!im.complete||!im.naturalWidth)return;const W=sc.w,H=sc.h,D=drift(t);
+  if(M.fill){if(!blurC){blurC=document.createElement('canvas');blurC.width=40;blurC.height=Math.round(40*H/W);const bg=blurC.getContext('2d');bg.drawImage(im,0,0,blurC.width,blurC.height)}
+   const F=M.fill;g.setTransform(1,0,0,1,0,0);g.imageSmoothingQuality='high';g.drawImage(blurC,F.ox*M.d,F.oy*M.d,W*F.s*M.d,H*F.s*M.d);g.fillStyle='rgba(15,10,6,.28)';g.fillRect(0,0,M.cw*M.d,M.ch*M.d)}
   g.setTransform(M.s*M.d,0,0,M.s*M.d,M.ox*M.d,M.oy*M.d);g.translate(W/2+D.dx,H/2+D.dy);g.scale(D.s,D.s);g.translate(-W/2,-H/2);
   g.drawImage(im,0,0);
   // drifting cloud shade: a broad soft shadow crossing the land very slowly
@@ -2065,7 +2068,12 @@ const ECO=(()=>{let cvs=null,ctx=null,host=null,sc=null,key=null,img=null,raf=0,
  function setHot(i){if(hot===i)return;hot=i;if(layer)layer.querySelectorAll('.ecos').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
  function size(){if(!cvs)return;const r=cvs.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
   if(cvs.width!==Math.round(W*d)||cvs.height!==Math.round(H*d)){cvs.width=Math.round(W*d);cvs.height=Math.round(H*d)}
-  const s=Math.max(W/sc.w,H/sc.h);map={s,ox:(W-sc.w*s)/2,oy:(H-sc.h*s)*.62,cw:W,ch:H,d}}
+  // frame the scene so every labelled animal and plant is fully visible (on a narrow phone the painting is not simply
+  // cropped to cover); any leftover strip is filled with a soft, blurred copy of the same painting
+  const sc0=Math.max(W/sc.w,H/sc.h);let ux0=1e9,uy0=1e9,ux1=-1e9,uy1=-1e9;for(const S of sc.spots){ux0=Math.min(ux0,S.b[0]);uy0=Math.min(uy0,S.b[1]);ux1=Math.max(ux1,S.b[2]);uy1=Math.max(uy1,S.b[3])}
+  const s=Math.min(sc0,W/((ux1-ux0)*1.06),H/((uy1-uy0)*1.06)),iw=sc.w*s,ih=sc.h*s;
+  const ox=iw<=W?(W-iw)/2:Math.min(0,Math.max(W-iw,W/2-(ux0+ux1)/2*s)),oy=ih<=H?(H-ih)*.5:Math.min(0,Math.max(H-ih,(H-ih)*.62));
+  map={s,ox,oy,cw:W,ch:H,d,fill:s<sc0-1e-6?{s:sc0,ox:(W-sc.w*sc0)/2,oy:(H-sc.h*sc0)/2}:null}}
  function place(){}
  function loop(now){raf=0;if(!sc)return;if(!document.hidden&&now-last>32){last=now;size();ctx.setTransform(1,0,0,1,0,0);draw(ctx,map,now/1000);place();if(zoomBox)drawZoom(now/1000)}raf=requestAnimationFrame(loop)}
  function spotsHTML(){const zh=lang==='zh';return `<span class="ecolt">${zh?'同期動植物':'Living with them'}</span>`+sc.spots.map((S,i)=>`<button class="ecos" data-i="${i}" aria-label="${esc(zh?S.zh:S.en)}">${esc(zh?S.zh:S.en)}</button>`).join('')}
@@ -2132,8 +2140,8 @@ function jmapHTML(E0){
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmtRange(a,b){const f=v=>lang==='zh'?(v>=1e4?fmtW(v)+' 萬':v.toLocaleString('en-US')):(v>=1e6?(v/1e6)+' Ma':(v/1e3)+' ka');return b===0?(lang==='zh'?`${f(a)} 年前至今`:`${f(a)}–today`):(lang==='zh'?`${f(a)}–${f(b)} 年前`:`${f(a)}–${f(b)}`)}
-const JUI={zh:{disc:'發現與出土',life:'當時的生活',eco:'同時代的動植物',note:'你知道嗎',scene:'進入生態場景',next:'下一頁',prev:'上一頁',drag:'雙指或滾輪縮放・雙擊看臉／全身・點背景動物放大',swipe:'右滑下一頁・左滑上一頁',leg:[['rng','這個物種的大致範圍'],['oth','同時期的其他人族'],['main','本頁主要地點'],['site','其他重要地點']],photo:'真實復原像'},
- en:{disc:'Discovery',life:'Life at the time',eco:'Animals and plants',note:'Did you know',scene:'Enter the living scene',next:'Next',prev:'Back',drag:'Pinch or scroll to zoom · double-tap for face / full body · tap an animal to enlarge',swipe:'Swipe right for next · left to go back',leg:[['rng','Approximate range'],['oth','Other humans alive then'],['main','Key site'],['site','Other sites']],photo:'Reconstruction'}};
+const JUI={zh:{disc:'發現與出土',life:'當時的生活',eco:'同時代的動植物',note:'你知道嗎',scene:'進入生態場景',next:'下一頁',prev:'上一頁',drag:'雙指或滾輪縮放・雙擊看臉／全身・點背景動物放大',swipe:'手指往左滑：下一頁・往右滑：上一頁',leg:[['rng','這個物種的大致範圍'],['oth','同時期的其他人族'],['main','本頁主要地點'],['site','其他重要地點']],photo:'真實復原像'},
+ en:{disc:'Discovery',life:'Life at the time',eco:'Animals and plants',note:'Did you know',scene:'Enter the living scene',next:'Next',prev:'Back',drag:'Pinch or scroll to zoom · double-tap for face / full body · tap an animal to enlarge',swipe:'Swipe left for next · right to go back',leg:[['rng','Approximate range'],['oth','Other humans alive then'],['main','Key site'],['site','Other sites']],photo:'Reconstruction'}};
 // headings: only break between words, never inside a noun
 const SEG=(()=>{try{return new Intl.Segmenter('zh-Hant',{granularity:'word'})}catch(e){return null}})();
 function setTitle(el,text){el.textContent='';const add=t=>{const sp=document.createElement('span');sp.className='nw';sp.textContent=t;el.append(sp)};
@@ -2207,8 +2215,8 @@ function prevPage(){if(cur>0){go(cur-1);return}$('jv').hidden=true;jvOpen=false;
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
 $('j-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 addEventListener('resize',()=>{if(jvOpen)layoutJV()});
-// swipe: finger moving right = next page, moving left = previous page (as requested)
-let swT=0;function swipe(dx,dy){if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4)return;const n=performance.now();if(n-swT<600)return;swT=n;if(dx>0)nextPage();else prevPage()}
+// swipe: finger moving right-to-left = next page (like turning a page), left-to-right = previous page
+let swT=0;function swipe(dx,dy){if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4)return;const n=performance.now();if(n-swT<600)return;swT=n;if(dx<0)nextPage();else prevPage()}
 (()=>{let s=null;const jv=$('jv');
  jv.addEventListener('pointerdown',e=>{if(e.target.id==='g3'||e.pointerType==='mouse'||e.target.closest('#jnav,#jside'))return;s=[e.clientX,e.clientY]});
  jv.addEventListener('pointerup',e=>{if(!s)return;swipe(e.clientX-s[0],e.clientY-s[1]);s=null});
