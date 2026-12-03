@@ -271,6 +271,20 @@ h1,h2,h3{text-wrap:balance}
 .jhead .jport{flex:0 0 clamp(140px,44%,250px);margin:2px 0 0}.jhead .jport img{border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
 .jhead .jport figcaption{font-size:11.5px;line-height:1.4;margin-top:4px}
 .jhead{position:sticky;top:0;z-index:3;background:#0f0b08;margin:0 -2px;padding:10px 2px 8px;box-shadow:0 8px 12px -8px rgba(0,0,0,.6)}
+#envc.eco{filter:saturate(1.04) brightness(1.03)}#envc.eco{background-size:cover;background-position:center 62%}
+.ecoc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ecol{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ecos{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.55);background:rgba(20,14,8,.5);color:#fff;font:500 12px "Noto Sans TC",sans-serif;padding:3px 9px 3px 5px;border-radius:999px;cursor:zoom-in;backdrop-filter:blur(3px);text-shadow:0 1px 2px #000;opacity:.88}
+.ecos:hover,.ecos:focus-visible{opacity:1;background:rgba(233,162,59,.85);color:#1b1207;text-shadow:none}
+.ecos i{width:8px;height:8px;border-radius:50%;background:#ffd28a;box-shadow:0 0 0 3px rgba(255,210,138,.35);animation:ecop 2.4s ease-in-out infinite}
+@keyframes ecop{50%{box-shadow:0 0 0 6px rgba(255,210,138,0)}}
+.ecoz{position:absolute;inset:0;z-index:8;background:rgba(8,6,4,.6);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .35s}.ecoz.on{opacity:1}
+.ecozin{position:relative;width:min(92%,760px);background:#14100c;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.6);transform:scale(.96);transition:transform .35s}.ecoz.on .ecozin{transform:none}
+.ecozin canvas{display:block;width:100%;aspect-ratio:16/10;max-height:60vh}
+.ecozt{padding:12px 16px 14px}.ecozt b{font:700 18px "Noto Serif TC",serif;color:var(--accent)}.ecozt i{margin-left:8px;color:var(--mute);font-size:13px}.ecozt p{margin:6px 0 4px;font-size:14.5px;line-height:1.6}.ecozt small{color:var(--mute);font-size:11.5px}
+.ecox{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:760px),(orientation:portrait){.ecos{font-size:10.5px;padding:2px 7px 2px 4px}.ecozin canvas{aspect-ratio:4/3}}
+.ecol{transition:opacity .3s}.ecohide .ecol{opacity:0}.ecohide .ecos{pointer-events:none}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -1695,9 +1709,9 @@ const F3=(()=>{
     // rim vertices take their colour from just inside the outline, so the side view shows no pale seam
     if(false&&d[i]<3){const gx=(x<COLS?d[i+1]:0)-(x>0?d[i-1]:0),gy=(y<ROWS?d[i+W1]:0)-(y>0?d[i-W1]:0),gl=Math.hypot(gx,gy);if(gl>0){const k=(3-d[i])/gl;ux+=gx*k;uy+=gy*k}}
     uv[i*2]=ux/COLS;uv[i*2+1]=1-uy/ROWS}
-   const ind=[],cur=[];const jump=(p,q)=>Math.abs(AL[p*2]-AL[q*2])>.5||Math.abs(AL[p*2+1]-AL[q*2+1])>.5;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const a=idx(x,y),b=a+1,c2=a+W1,d2=c2+1;if(md[a]<.01&&md[b]<.01&&md[c2]<.01&&md[d2]<.01)continue;const J=jump(a,b)||jump(a,c2)||jump(b,d2)||jump(c2,d2);if(J&&Math.min(m[a],m[b],m[c2],m[d2])<.5)continue;
-    const L=J?cur:ind;if(sign>0)L.push(a,c2,b,b,c2,d2);else L.push(a,b,c2,b,d2,c2)}
-   const G=new T3.BufferGeometry();G.setAttribute('position',new T3.BufferAttribute(pos,3));G.setAttribute('uv',new T3.BufferAttribute(uv,2));G.setIndex(ind.concat(cur));G.addGroup(0,ind.length,0);G.addGroup(ind.length,cur.length,1);G.computeVertexNormals();return G}
+   const ind=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const a=idx(x,y),b=a+1,c2=a+W1,d2=c2+1;if(md[a]<.01&&md[b]<.01&&md[c2]<.01&&md[d2]<.01)continue;
+    if(sign>0)ind.push(a,c2,b,b,c2,d2);else ind.push(a,b,c2,b,d2,c2)}
+   const G=new T3.BufferGeometry();G.setAttribute('position',new T3.BufferAttribute(pos,3));G.setAttribute('uv',new T3.BufferAttribute(uv,2));G.setIndex(ind);G.computeVertexNormals();return G}
   const tex=new T3.Texture(img);tex.colorSpace=T3.SRGBColorSpace;tex.anisotropy=4;tex.needsUpdate=true;
   // softened texture for the back, with the sharp outline kept
   const bc=document.createElement('canvas');bc.width=Math.round(iw/2);bc.height=Math.round(ih/2);const bg=bc.getContext('2d');
@@ -1707,65 +1721,14 @@ const F3=(()=>{
   let foot=ROWS;outer:for(let y=ROWS;y>=0;y--)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){foot=y;break outer}
   let headY=0;outer2:for(let y=0;y<=ROWS;y++)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){headY=y;break outer2}
   let hs=0,hn=0;for(let y=headY;y<=Math.min(ROWS,headY+Math.round(ROWS*.09));y++)for(let x=0;x<=COLS;x++)if(m[idx(x,y)]>.5){hs+=x;hn++}
-  const headX=hn?(hs/hn)*cell-Wd/2:0,hc=hn?hs/hn:COLS/2;
-  // ---- find each arm (a run of the silhouette separated from the torso by a gap) so it can be raised and swung
-  const hgt=foot-headY,runs=y=>{const r=[];let a=-1;for(let x=0;x<=COLS+1;x++){const on=x<=COLS&&m[idx(x,y)]>.5;if(on&&a<0)a=x;if(!on&&a>=0){r.push([a,x-1]);a=-1}}return r};
-  const AL=new Float32Array(N*2),AF=new Float32Array(N*2),ARM=[null,null];
-  [0,1].forEach(si=>{const rowsArm=new Map(),y0=Math.round(headY+.17*hgt),y1=Math.round(headY+.6*hgt);
-   for(let y=y0;y<=y1;y++){const r=runs(y);if(r.length<2)continue;const run=si===0?r[0]:r[r.length-1];const body=si===0?r[1]:r[r.length-2];
-    if((run[1]-run[0])>.13*hgt)continue;if(si===0?run[1]>hc-1:run[0]<hc+1)continue;if(body[1]-body[0]<(run[1]-run[0]))continue;rowsArm.set(y,run)}
-   // longest contiguous block of separated rows = armpit .. hand
-   let best=[0,0],cur=null;for(let y=y0;y<=y1+1;y++){if(rowsArm.has(y)){if(!cur)cur=[y,y];else cur[1]=y}else if(cur){if(cur[1]-cur[0]>best[1]-best[0])best=cur;cur=null}}
-   if(best[1]-best[0]<.07*hgt)return;
-   const ya=best[0],yh=best[1],ra=rowsArm.get(ya),xa=si===0?ra[1]+1:ra[0]-1,ys=Math.max(headY+1,Math.round(ya-.08*hgt)),ye=Math.round(ys+(yh-ys)*.47);
-   const re=rowsArm.get(Math.min(yh,Math.max(ya,ye)))||ra,cx=(re[0]+re[1])/2;
-   const rl=rowsArm.get(yh),yhe=Math.min(ROWS,Math.round(yh+.09*hgt));
-   for(let y=yh+1;y<=yhe;y++){const r=runs(y);const run=si===0?r[0]:r[r.length-1];if(!run)break;
-    // the hand: stop once the run grows into the thigh
-    const lim=si===0?[run[0],Math.min(run[1],rl[1]+2)]:[Math.max(run[0],rl[0]-2),run[1]];if(lim[1]<lim[0]||lim[1]-lim[0]>(rl[1]-rl[0])*1.6+2||Math.abs((lim[0]+lim[1])-(rl[0]+rl[1]))>(rl[1]-rl[0])*1.2+3)break;rowsArm.set(y,lim)}
-   let yend=yh;while(rowsArm.has(yend+1))yend++;
-   for(let y=Math.max(0,ys-4);y<=Math.min(ROWS,yend+1);y++)for(let x=0;x<=COLS;x++){let w=0;
-    if(y<ya){if(si===0?x<=xa:x>=xa)w=Math.min(1,Math.max(0,(y-(ys-4))/6))}
-    else{const r=rowsArm.get(Math.min(y,yend))||rowsArm.get(yend);if(r&&x>=r[0]-1&&x<=r[1]+1)w=1}
-    if(!w)continue;const i=idx(x,y);AL[i*2+si]=w;AF[i*2+si]=Math.min(1,Math.max(0,(y-ye+2)/4))}
-   const gx=x=>x*cell-Wd/2,gy=y=>H-y*cell;
-   const rh=rowsArm.get(yend);ARM[si]=[gx((ra[0]+ra[1])/2*.5+xa*.5),gy(ys),gx(cx),gy(ye),gx((rh[0]+rh[1])/2),gy(yend)]});
-  window.__arms=window.__arms||{};window.__arms[k]=ARM.map(a=>!!a).join();
-  const front=geo(1);front.setAttribute('aArm',new T3.BufferAttribute(AL,2));front.setAttribute('aFore',new T3.BufferAttribute(AF,2));
-  return CACHE[k]={front,back:geo(-1),tex,btex,H,Wd,footY:H-foot*cell,topY:H-headY*cell,headX,arms:ARM}}
+  const headX=hn?(hs/hn)*cell-Wd/2:0;
+  return CACHE[k]={front:geo(1),back:geo(-1),tex,btex,H,Wd,footY:H-foot*cell,topY:H-headY*cell,headX}}
 
- function newMo(){return{v:new T3.Vector4(0,0,0,0),sl:new T3.Vector4(),sr:new T3.Vector4(),a:new T3.Vector4(),c:new T3.Vector2(),arms:[null,null],t0:0}}
- // a continuous little routine: walk towards the viewer, look around, scratch the head, walk back, look around again
- function routine(R,t,H){const M=R.mo,c=28,s=((t-M.t0)%c+c)%c,ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x),env=(a,b,r)=>ease((s-a)/r)*(1-ease((s-(b-r))/r));
-  let walk=0,z=0,look=0,a1=0,a2=0;const D=.2*H;
-  if(s<5.5){walk=env(0,5.5,.6);z=D*ease(s/5.5)}
-  else if(s<15.5)z=D;
-  else if(s<21){walk=env(15.5,21,.6);z=D*(1-ease((s-15.5)/5.5))}
-  look=env(5.5,11,1.1)*(Math.sin((s-5.5)*1.05)*.42)+env(21.5,27.5,1.2)*Math.sin((s-21.5)*.9+1)*.38;
-  const sc=M.arms[0]||M.arms[1]?env(11,15.5,.9):0,si=M.arms[0]?0:1;
-  const P=M.pose&&M.pose[si];
-  if(sc>0&&P){a1=P[0]*sc;a2=(P[1]+Math.sin(t*9)*.12)*sc;look+=-.18*sc*(si===0?1:-1)}
-  const A=M.a;A.set(0,0,0,0);if(si===0){A.x=a1;A.y=a2}else{A.z=a1;A.w=a2}
-  M.v.set(walk,t*5.4,look,M.v.w);if(M.mc)M.mc.visible=Math.abs(a1)+Math.abs(a2)<.04;return z}
+ // idle routine (no limb deformation, so nothing tears): the body slowly turns to look one way, back, the other way, with pauses
+ function idleYaw(t){const c=22,s=((t%c)+c)%c,e=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  return .2*(e((s-3)/2.2)-e((s-8)/2.2))-.2*(e((s-13)/2.2)-e((s-18)/2.2))}
  function breathe(mat,y0=0,yh=0){mat.onBeforeCompile=sh=>{sh.uniforms.uT={value:0};sh.uniforms.uTop={value:yh||1.7};sh.uniforms.uMin={value:y0};mat.userData.sh=sh;mat.userData.fixed=!!yh;
-  const M=mat.userData.mo||newMo();sh.uniforms.uMo={value:M.v};sh.uniforms.uSL={value:M.sl};sh.uniforms.uSR={value:M.sr};sh.uniforms.uA={value:M.a};sh.uniforms.uC={value:M.c};
-  sh.vertexShader='uniform float uT;uniform float uTop;uniform float uMin;uniform vec4 uMo;uniform vec4 uSL;uniform vec4 uSR;uniform vec4 uA;uniform vec2 uC;attribute vec2 aArm;attribute vec2 aFore;\nvec2 rot2(vec2 p,vec2 c,float a){p-=c;return c+vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a));}\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   // uMo: x=walk amount, y=walk phase, z=head turn (rad), w=foot height (geometry y); uA: upper-arm angle L, forearm angle L, upper R, forearm R
-   {float yf=(transformed.y-uMo.w)/uTop;
-    // arm swing while walking (forwards/back), then raising (gesture) about shoulder and elbow
-    float sw=sin(uMo.y)*uMo.x*.10*uTop;
-    if(aArm.x>0.){vec2 p=transformed.xy;p=mix(p,rot2(p,uSL.zw,uA.y),aFore.x);p=rot2(p,uSL.xy,uA.x*aArm.x);transformed.xy=p;
-     transformed.z+=aArm.x*(clamp((uSL.y-transformed.y)/(.35*uTop),0.,1.)*sw+.07*uTop*clamp(abs(uA.x),0.,1.));}
-    if(aArm.y>0.){vec2 p=transformed.xy;p=mix(p,rot2(p,uSR.zw,uA.w),aFore.y);p=rot2(p,uSR.xy,uA.z*aArm.y);transformed.xy=p;
-     transformed.z+=aArm.y*(-clamp((uSR.y-transformed.y)/(.35*uTop),0.,1.)*sw+.07*uTop*clamp(abs(uA.z),0.,1.));}
-    // legs: alternate steps (lift and bring forward), split at the body's centre line
-    float side=smoothstep(-.025,.025,(transformed.x-uC.x)/uTop);
-    float legW=1.-smoothstep(.12,.47,yf);
-    float lift=mix(max(0.,sin(uMo.y)),max(0.,-sin(uMo.y)),side)*uMo.x;
-    transformed.y+=lift*legW*legW*.045*uTop;transformed.z+=lift*legW*.10*uTop;
-    transformed.y+=uMo.x*abs(cos(uMo.y))*.012*uTop*smoothstep(.3,.6,yf);
-    // head turns to look around (rotation about a vertical axis through the head)
-    float hw=smoothstep(.83,.89,yf);float ca=cos(uMo.z*hw),sa=sin(uMo.z*hw);float px=transformed.x-uC.y;transformed.x=uC.y+px*ca+transformed.z*sa;transformed.z=-px*sa+transformed.z*ca;}
+  sh.vertexShader='uniform float uT;uniform float uTop;uniform float uMin;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
    float yy=(transformed.y-uMin)/uTop;
    float br=sin(uT*1.55)*.5+.5;
    float chest=smoothstep(.52,.66,yy)*(1.-smoothstep(.74,.84,yy));
@@ -1781,6 +1744,7 @@ const F3=(()=>{
    float hx=transformed.x,hy=transformed.y-ny;
    transformed.x=hx*cos(ang)-hy*sin(ang);transformed.y=ny+hx*sin(ang)+hy*cos(ang);
    transformed.y+=hd*sin(uT*.73)*.006*uTop;
+   float hl=smoothstep(.83,.9,yy)*(sin(uT*.29)*.16+sin(uT*.67)*.05);float hcx=transformed.x;transformed.x=hcx*cos(hl)+transformed.z*sin(hl);transformed.z=-hcx*sin(hl)+transformed.z*cos(hl);
    transformed.y-=(1.-smoothstep(0.,.5,yy))*0.+smoothstep(.3,1.,yy)*(sin(uT*1.24)*.5+.5)*.006*uTop;   // gentle bob
    `)}}
  let shadow=null;
@@ -1794,20 +1758,12 @@ const F3=(()=>{
   if(!CACHE[k]){if(pendingKey===k)return;pendingKey=k;const im=new Image();im.onload=()=>{prep(k,im);pendingKey=null;if(figKey(key)===k)build(key)};im.src=src;return}
   const C=CACHE[k];if(root)scene.remove(root);
   root=new T3.Group();const pivot=new T3.Group();root.add(pivot);
-  const MO=newMo();MO.arms=C.arms||[null,null];MO.t0=performance.now()/1000;MO.v.w=C.footY;MO.c.set(C.headX,C.headX);
-  if(MO.arms[0])MO.sl.set(...MO.arms[0].slice(0,4));if(MO.arms[1])MO.sr.set(...MO.arms[1].slice(0,4));
-  // scratch pose: choose shoulder and elbow angles so the hand lands at the side of the head
-  MO.pose=[0,1].map(si=>{const A=MO.arms[si];if(!A)return null;const [sx,sy,ex,ey,hx,hy]=A,Hf=C.topY-C.footY,sg=si===0?-1:1;
-   const tx=C.headX+sg*.075*Hf,ty=C.topY-.06*Hf,Lf=Math.hypot(hx-ex,hy-ey),d0=Math.atan2(hy-ey,hx-ex);let best=null;
-   for(let k=0;k<=50;k++){const a1=sg*(-1.3-k*.04),c=Math.cos(a1),s=Math.sin(a1),e2x=sx+(ex-sx)*c-(ey-sy)*s,e2y=sy+(ex-sx)*s+(ey-sy)*c;
-    const dd=Math.hypot(tx-e2x,ty-e2y),err=Math.abs(dd-Lf)+Math.abs(a1)*.01*Hf;if(!best||err<best[0])best=[err,a1,Math.atan2(ty-e2y,tx-e2x)-d0-a1]}
-   let a2=best[2];while(a2>Math.PI)a2-=2*Math.PI;while(a2<-Math.PI)a2+=2*Math.PI;return[best[1],a2]});
-  const mf=new T3.MeshLambertMaterial({map:C.tex,transparent:true,alphaTest:.03});mf.userData.mo=MO;breathe(mf);const mc=mf.clone();mc.userData.mo=MO;breathe(mc);MO.mc=mc;
-  const mb=new T3.MeshLambertMaterial({map:C.btex,alphaTest:.75,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});breathe(mb);mats=[mf,mb,mc];
-  pivot.add(new T3.Mesh(C.front,[mf,mc]));   // 2.5D: front relief only
+  const mf=new T3.MeshLambertMaterial({map:C.tex,transparent:true,alphaTest:.03});breathe(mf);
+  const mb=new T3.MeshLambertMaterial({map:C.btex,alphaTest:.75,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});breathe(mb);mats=[mf,mb];
+  pivot.add(new T3.Mesh(C.front,mf));   // 2.5D: front relief only
   pivot.position.y=-C.footY;
   if(!shadow)shadow=shadowMesh();shadow.scale.set(C.Wd*1.3,C.Wd*.6,1);shadow.position.y=.002;root.add(shadow);
-  root.userData={H:C.topY-C.footY,W:C.Wd,hx:C.headX,mo:MO};pivot.userData.base=-C.footY;root.userData.pivot=pivot;scene.environment=null;
+  root.userData={H:C.topY-C.footY,W:C.Wd,hx:C.headX};scene.environment=null;
   scene.add(root);yaw=0;yawV=0;pitch=pitchT=.06;zoomT=1;panY=0}
 
  // ---- real 3D models (.glb from an image-to-3D tool) ----
@@ -1859,7 +1815,7 @@ const F3=(()=>{
   const idle=now-lastInput>3500&&!dragging;
   if(!dragging){
    // 2.5D: the figure only tilts a little and springs back to face the viewer (slightly under-damped, so it settles naturally)
-   const ky=28,cy=7.5;yawV+=(-ky*yaw-cy*yawV)*dt;yaw+=yawV*dt;
+   const ky=28,cy=7.5;yawV+=(-ky*(yaw-idleYaw(now/1000))-cy*yawV)*dt;yaw+=yawV*dt;
    if(idle)pitchT+=(.06-pitchT)*Math.min(1,dt*1.2);   // view height drifts back to eye level
   }
   pitch+=(pitchT-pitch)*Math.min(1,dt*7);
@@ -1868,7 +1824,6 @@ const F3=(()=>{
   root.rotation.y=yaw+idleSway;
   for(const m of mats){const s=m.userData.sh;if(s){s.uniforms.uT.value=t;if(!m.userData.fixed)s.uniforms.uTop.value=root.userData.H}}
   if(root.userData.rig)animRig(root.userData.rig,t);
-  if(root.userData.mo){const z=routine(root.userData,now/1000,root.userData.H);root.userData.pivot.position.z=z;if(shadow)shadow.position.z=z}
   const Hh=root.userData.H,fit=Hh*(cam.aspect<1?1.34:1.16),dist=(fit/2)/Math.tan(cam.fov*Math.PI/360)/Math.min(1,cam.aspect*2.6)*zoom;
   const focus=Math.pow(Math.max(0,Math.min(1,(1-zoom)/.83)),.7),base=cam.aspect<1?.56:.5,ty=Hh*(base+(.925-base)*focus)+panY*Hh*focus;
   const tx=(root.userData.hx||0)*focus;cam.position.set(tx,ty+Math.sin(pitch)*dist,Math.cos(pitch)*dist);cam.lookAt(tx,ty,0);
@@ -2003,6 +1958,101 @@ function drawTreeCanvas(ctx,W,H,land,L,alpha,grow){
  ctx.textAlign='left';const cap=zh?['時間（年前）：越往右越接近今天。','虛線末端有短豎線＝已滅絕；人類這一支內部的親緣關係仍有爭議。']:['Time (years ago), today at right.','Dashed lines ending in a tick are extinct; links among hominins are still debated.'];
  if(land)ctx.fillText(cap.join(' '),xa,ay+38);else{ctx.fillText(cap[0],xa,ay+28);ctx.fillText(cap[1],xa,ay+42)}
  ctx.restore();return lay}
+// ---------- contemporaneous ecosystem scenes (living backdrops): animals and plants move, and each can be tapped to enlarge ----------
+// Coordinates are in pixels of each cleaned scene image. Motion is a gentle "cinemagraph": feathered patches of the painting
+// (heads, bodies) turn or breathe about a pivot; grass and reeds sway in strips anchored at their roots; water shimmers.
+const ECOM={"sahel": {"w": 1024, "h": 643, "tiny": "data:image/webp;base64,UklGRpgBAABXRUJQVlA4IIwBAACQCACdASowAB4APtFcpk8oJKMiKrgKAQAaCUAW9/UFYCZrVQTsBrnkfVfLSyJBlDcfPm1lBm0czgL2Y984HTOPX+tR/1wed9ZFWxSvQAD+7uRZztb7hmt1zMv8QJnQq+wpdsWmopHe8bEumhSmzorx9e4bYK6qQqs/zFYiaBySTUgLJAJlnMPvKeTYMibd2EvsuopLl3c/wvul1PcoC/Ep2gGRsWosVHcx+BJY49WlSxPthjhdblZrj22y9tXC1JfT3GzxtL+gUp+zjugxB1eg/Ab6mPN9kzAhbpqyD+wLjlHAiEu7omNTrseRDSZ33qUg0kT+u+GyhjcOB+g2+MewHtjERUjHe3OS2lNBk8glTm2QPllRXU27C13FUK4nkLBpnBuHg10LQgOUSpKx50Wyvh8fUuEQCVGuNlmtwEwgJrLpUT5rrMfsXP7o3jW8ocvpWsPJbrsUJ8Thui42fFoM05YuEKjq7urplcrFLPb6Vd5JpZbd/s2gQ2hAKuAg7e62QAwwy/G/vnCVAAA="}, "ardi": {"w": 1024, "h": 626, "tiny": "data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAABwCACdASowAB0APs1coUunpaMhsBqqqPAZiUAZoHGnyggOk+qDaWWwe+b+NJNKIuwiH4h9fX0lcR75XS/hefz1QLmcY562ZwyIv8AAAP7PwjQtPkVfHN0gq4+AlbYIwZ5zxjU0xCTP1jEMvhg4yBB5AiMpCXB4j5IJbnQO+8KSn9qMxKVovW+r8lENB7rwOpc4UF/CiJlOnU7/k5N/65WkZxh7eE4CuuLr7IS27FJlvrHlzc9VAmd76HfG01PulF51oYgKbDAIRt0oySrmHAVXxG3PeRsdrYMQd9Ciye7/uBxq5A93Ql68OM9XQg2CCC12c0fKsUnDaJWFBfyNp3o03kz1BfP3txzugXsi6bSSQl9nhSjM3OVM+iyN3b/KoLxGaRpQUSxysVgATtmSsAqtlLXCtuczkjDW5atcVRK2OiEzgIvBK32eFccwTjorwrFL0EHLY4vzAaOMHJsM7AZG95K7VUHf7nqPbOSP3Brgwp5RRtLS6AAA"}, "anam": {"w": 1024, "h": 653, "tiny": "data:image/webp;base64,UklGRqwBAABXRUJQVlA4IKABAADwCQCdASowAB8APtFYpE6oJKMiKrgMAQAaCUAX7WAfoJtZxLstygR2E5TVvN7D+z8QmvKwZj+T9i6hradrICipJk+6S19mslbGUJ0i7/nwZdGI/k50wAKAAP70WMU+38KwnvkVJFoVH5uubXwIUki6V9ZW7LJGbqxhsVjukzpg26yulqL/xChYF7kcNK72/c52n08MY+5hxPBKgbS4kd1Hl3sRY8I6xSMYEZnm9Mm2YAom9CKc+tzUR55HMUjU6MaaXCN4R7XDhk7SRCsXYG5H0U09mJWJcGyAoQtOmqaR7iwIGDikkdheapK4OfkdD9G2/eo1Y9wK5KVTcvrbT6UWwukT13IA9grT6PQuK9D9EHUJg0XohI4YDuX4/kuOjBHjqeHOOBZeMbRyO8nFO4V90m1GA2GsZrz9ykw5g0hED5mpWfmnvrwoD++ry1uiBrxJ3xYWBkHqlXXDyC7iaUsgU8peNvqqAYFJ/Iwm3bfen5K8InjPsgo3A+goHrggH38ego/QVabc7m3HOQ+5GmuUhixo9cz6uLlo78uUWvQAAA=="}, "afri": {"w": 1024, "h": 616, "tiny": "data:image/webp;base64,UklGRsABAABXRUJQVlA4ILQBAABQCQCdASowAB0APtFYo0uoJSMhsAgBABoJQBOkMHVgm2jEcz9KgnArlxXz3gGs47+Jb+XE8CepaVoba/eA1/2+1bZxJXJnb4C3J8yybWBH4jBNAAD+7ALHOIk42pbgRMwFqI0b+ZQun2BYkt2Dx6riH2qU8IhtiKbwN53CeoUHcF+f17oLbIXwQCDYjC3EGiCA82CeydtyvQcDRGPEojDhBBUYkjrtw2BkkKAnVTC/fk8L1foSmhqhkgDb6CQPystk3ZA6UMswZqre/PV8NmMkyf0Wpu9iVDwss1i13t1A6oe04SCcqnOQ83ruzlBsLFiIAiOnQncGWM8eP/RbeWeRFEAJBfV93dpljUWzNLMSe1Nq5meEBYBtqqMXDoTA3F4z//KAb+cdc6m0KWocG3Mptux7jGEuRgNYvISlXigQDFzqTZFe1jkkZbxqED52GFWL0l3r7M7MyEGekaeeiG4XpJPu8FoNXoCKyUFJ5VdKuDWGze4F60M8hA0938jQmnS1qoHZZnvduE1RXhEWdGfss1qNVnprGOWu88x92I6yVXMFjSTiBhO2kNOza8X8FbuHAAAA"}, "olduvai": {"w": 1536, "h": 880, "tiny": "data:image/webp;base64,UklGRlQBAABXRUJQVlA4IEgBAACwBwCdASowABwAPsFInkunpCKhtVv8APAYCUAVyfffoI0CP50YmbLYMck6J1qgcgB/PeBHOFpal8/rYF+NeoQpr394WiaIAP66BBahVYcukS7f2BAgrSFjvwDiQSYo2AN/L7PwfqJhvYSMIEUBvvXSZ43T3K7XXI4S2+R9qkC4mVWNCC/cTOq/U9dD7jhE1x7J8h1Wm5fh5odpCl2Pw74xajk3aYjczIZk/438DeQP98Uf7fkupLObN1Kf+gB5FIEdupy6w6ANlcR5J/sEBjw3yxbzFyuLZcXJzCXr8b9DPdQGAroUoOA3PUZxf5mLLxa5jxyWkKbBXPRYTzSff7wI8ubBFGJPop7pCHcNo+NV33Mdt2MEVxUBN57SBF9SPiRpam6FYmbcooMqr4P8B9WbIi9zmP2P3+H4mVywrx/7cS6bpDzGAAAA"}};
+const ECO_SC={
+ sahel:{zh:'同期生態復原：查德托羅斯-梅納拉，約 700 萬年前',en:'Contemporaneous ecosystem: Toros-Ménalla, Chad, ~7 Ma',
+  water:[[0,140,160,300,1.2],[0,430,560,643,1.6]],sway:[[0,150,175,300,2.2,1.1],[820,470,1024,643,2.4,1.3],[300,140,620,215,1.4,.9]],
+  parts:[{r:[205,420,72,60],p:[285,330],a:.05,f:.9},{r:[585,490,78,78],p:[650,390],a:.06,f:1.3,ph:1},{r:[835,365,46,40],p:[880,330],a:.07,f:1.1,ph:2},
+   {r:[690,165,72,80],p:[740,118],a:.035,f:.55},{r:[330,325,180,85],p:[330,460],a:.006,f:1.6,k:'br'},{r:[180,255,40,22],p:[180,275],a:1.5,f:.7,k:'bob'}],
+  spots:[{b:[120,255,500,470],zh:'炭獸類',en:'Anthracothere',lat:'Libycosaurus',dz:'河馬的遠親，半水生，在湖岸淺水覓食水草。',de:'A distant relative of hippos; semi-aquatic, grazing water plants in the shallows.'},
+   {b:[525,320,815,565],zh:'古豬',en:'Extinct pig',lat:'Nyanzachoerus',dz:'已滅絕的大型豬類，有長獠牙，會翻土找根莖。',de:'A large extinct pig with long tusks that rooted for tubers.'},
+   {b:[600,80,880,235],zh:'長直牙古象',en:'Straight-tusked proboscidean',lat:'Anancus',dz:'象牙長而直，在湖岸林地吃樹葉與嫩枝。',de:'Long straight tusks; browsed leaves and twigs in the lakeside woods.'},
+   {b:[0,480,340,643],zh:'睡蓮',en:'Water lilies',lat:'Nymphaea',dz:'淺水湖灣常見的浮葉植物，代表當時有長期的淡水。',de:'Floating-leaved plants of shallow bays, a sign of lasting fresh water.'},
+   {b:[0,150,180,330],zh:'蘆葦與香蒲',en:'Reeds and cattails',lat:'Phragmites, Typha',dz:'湖岸濕地的挺水植物，和草地、河岸林交錯。',de:'Emergent plants of the lakeshore marsh, mixed with grassland and gallery forest.'}]},
+ ardi:{zh:'同期生態復原：衣索比亞阿拉米斯，約 440 萬年前',en:'Contemporaneous ecosystem: Aramis, Ethiopia, ~4.4 Ma',
+  water:[[700,400,930,620,1.1]],sway:[[0,330,560,626,2.2,1.2],[600,0,1024,120,1.6,.8],[0,0,300,140,1.4,.7]],
+  parts:[{r:[410,300,60,85],p:[370,370],a:.05,f:.7},{r:[625,480,45,50],p:[600,430],a:.07,f:1.2,ph:1.5},{r:[630,85,75,60],p:[630,140],a:1.6,f:.9,k:'bob'},
+   {r:[945,60,42,48],p:[945,105],a:.05,f:.8,ph:2},{r:[580,200,26,20],p:[580,215],a:1.2,f:1.3,k:'bob'},{r:[330,400,140,120],p:[330,520],a:.006,f:1.4,k:'br'}],
+  spots:[{b:[550,25,710,150],zh:'古疣猴類',en:'Colobine monkeys',lat:'Colobinae (e.g. Kuseracolobus)',dz:'以樹葉為主食的猴類，在林冠間活動；阿拉米斯出土大量猴類化石。',de:'Leaf-eating monkeys of the canopy; their fossils are abundant at Aramis.'},
+   {b:[190,220,470,525],zh:'螺角羚類',en:'Spiral-horned antelopes',lat:'Tragelaphini',dz:'喜歡林地與灌叢的羚羊，與今天的捻角羚同一支系。',de:'Woodland and thicket antelopes of the same lineage as today’s kudu.'},
+   {b:[465,370,670,530],zh:'螺角羚（低頭吃草）',en:'Spiral-horned antelope, grazing',lat:'Tragelaphini',dz:'林下草本層提供食物，說明當時是較潮濕的林地。',de:'The grassy understorey fed them; Aramis was a fairly moist woodland.'},
+   {b:[680,380,940,626],zh:'季節性水道',en:'Seasonal stream',lat:'',dz:'林地中的季節性水道，旱季時會乾涸。',de:'A seasonal channel through the woodland that dried out in the dry season.'}]},
+ anam:{zh:'同期生態復原：肯亞卡納波伊，約 420 萬年前',en:'Contemporaneous ecosystem: Kanapoi, Kenya, ~4.2 Ma',
+  water:[[440,275,1024,510,1.5]],sway:[[760,470,1024,653,2.4,1.3],[0,560,300,653,2.0,1.1],[300,0,760,110,1.4,.8]],
+  parts:[{r:[245,235,32,28],p:[222,248],a:.08,f:.8},{r:[355,515,58,52],p:[330,455],a:.06,f:1.2,ph:1},{r:[735,390,48,45],p:[700,345],a:.05,f:.9,ph:2},
+   {r:[880,365,120,40],p:[880,380],a:1.4,f:.6,k:'bob'},{r:[870,510,30,32],p:[870,540],a:.06,f:1.4,ph:.5},{r:[270,450,130,110],p:[270,560],a:.007,f:1.5,k:'br'}],
+  spots:[{b:[140,205,275,290],zh:'似劍齒貓',en:'Scimitar-toothed cat',lat:'Homotherium',dz:'上犬齒扁長如彎刀的大型貓科，是當時的頂級掠食者。',de:'A large cat with flattened, scimitar-like canines; a top predator.'},
+   {b:[135,345,405,565],zh:'古豬類',en:'Extinct pigs',lat:'Suidae',dz:'翻土找根莖的大型豬類，牙齒變化常被用來推定地層年代。',de:'Large rooting pigs; changes in their teeth help date the rock layers.'},
+   {b:[520,290,780,430],zh:'河馬類',en:'Hippos',lat:'Hippopotamidae',dz:'卡納波伊當時有河流與湖泊，河馬在淺水中活動。',de:'Kanapoi had rivers and a lake; hippos lived in the shallows.'},
+   {b:[835,470,905,545],zh:'鷺',en:'Heron',lat:'Ardeidae',dz:'在河岸淺水捕魚的涉禽。',de:'A wading bird fishing along the riverbank.'}]},
+ afri:{zh:'同期生態復原：南非馬卡潘斯加特，約 300 萬年前',en:'Contemporaneous ecosystem: Makapansgat, South Africa, ~3 Ma',
+  water:[],sway:[[480,320,1024,616,2.2,1.2],[0,0,520,120,1.5,.8]],
+  parts:[{r:[135,253,34,34],p:[125,292],a:.07,f:.6},{r:[390,258,28,28],p:[365,270],a:.08,f:.9,ph:1},{r:[893,322,26,26],p:[915,292],a:.08,f:1.2,ph:2},
+   {r:[760,258,34,40],p:[760,295],a:.04,f:.8,ph:.4},{r:[320,385,55,45],p:[320,430],a:1.2,f:1.1,k:'bob'},{r:[435,510,70,55],p:[435,563],a:1.3,f:1,ph:1,k:'bob'},
+   {r:[110,330,85,100],p:[110,430],a:.007,f:1.3,k:'br'}],
+  spots:[{b:[30,225,195,430],zh:'古狒狒類',en:'Extinct baboons',lat:'Parapapio',dz:'已滅絕的狒狒，常在石灰岩丘地成群活動，化石與南方古猿一起出土。',de:'Extinct baboons living in troops on the limestone hills; found alongside australopiths.'},
+   {b:[245,228,415,318],zh:'恐貓',en:'False sabre-tooth cat',lat:'Dinofelis',dz:'犬齒略呈劍狀的大型貓科，可能捕食狒狒與南方古猿。',de:'A big cat with somewhat sabre-like canines; it may have preyed on baboons and australopiths.'},
+   {b:[720,215,1005,345],zh:'羚羊類',en:'Antelopes',lat:'Bovidae',dz:'在林地與開闊草地交界處吃草。',de:'Grazing where woodland meets open grassland.'}]},
+ olduvai:{zh:'同期生態復原：坦尚尼亞奧杜威，約 180 萬年前',en:'Contemporaneous ecosystem: Olduvai, Tanzania, ~1.8 Ma',
+  water:[[0,395,1536,555,1.6]],sway:[[0,560,560,880,2.8,1.2],[1080,380,1536,560,2.2,1.1],[0,0,620,200,1.6,.8],[1080,140,1536,300,1.4,.7]],
+  parts:[{r:[985,215,85,115],p:[955,150],a:.04,f:.5},{r:[470,475,75,62],p:[430,410],a:.05,f:.8,ph:1},{r:[680,420,140,35],p:[680,440],a:1.6,f:.55,k:'bob'},
+   {r:[600,652,110,52],p:[740,640],a:.018,f:.35,ph:2},{r:[1010,620,330,95],p:[1010,710],a:.004,f:.9,k:'br'},{r:[300,410,170,110],p:[300,530],a:.006,f:1.2,k:'br'},{r:[880,240,200,110],p:[880,330],a:.004,f:.9,k:'br'}],
+  spots:[{b:[660,80,1100,335],zh:'雷氏古象',en:'Elephas recki',lat:'Elephas recki',dz:'比現代非洲象更大的古象，奧杜威常見的大型植食動物。',de:'An extinct elephant larger than today’s African elephant, common at Olduvai.'},
+   {b:[105,300,540,530],zh:'河馬類',en:'Hippos',lat:'Hippopotamus',dz:'奧杜威當時有一座鹹水湖，周邊是淡水濕地，河馬在其中活動。',de:'Olduvai then held a saline lake ringed by freshwater wetlands where hippos lived.'},
+   {b:[510,530,1530,740],zh:'角鱷',en:'Horned crocodile',lat:'Crocodylus anthropophagus',dz:'頭上有角狀突起的大型鱷魚；奧杜威出土的人族骨骼上留有鱷魚咬痕。',de:'A large crocodile with horn-like bumps; hominin bones from Olduvai carry crocodile bite marks.'},
+   {b:[0,555,340,880],zh:'莎草濕地',en:'Sedge marsh',lat:'Cyperus',dz:'湖岸的莎草與蘆葦濕地，提供可食的根莖。',de:'Sedge and reed marsh on the lakeshore, with edible tubers.'},
+   {b:[1080,130,1536,300],zh:'棕櫚與疏林',en:'Palms and open woodland',lat:'',dz:'湖岸疏林與季節性草地交錯。',de:'Lakeside open woodland mixed with seasonal grassland.'}]}};
+const ECO_ERA={sahelanthropus:'sahel',ardipithecus:'ardi',anamensis:'anam',africanus:'afri',habilis:'olduvai',boisei:'olduvai',erectus:'olduvai'};
+const ECO=(()=>{let cvs=null,ctx=null,host=null,sc=null,key=null,img=null,raf=0,parts=[],layer=null,zoomBox=null,zc=null,zx=null,zs=null,map={s:1,ox:0,oy:0,cw:1,ch:1},last=0;
+ const IMG={};
+ function getImg(k){if(IMG[k])return IMG[k];const im=new Image();im.decoding='async';im.src='bg/eco_'+k+'.webp';IMG[k]=im;im.onload=()=>{if(key===k)prep()};return im}
+ function prep(){parts=[];if(!img||!img.complete||!img.naturalWidth)return;
+  for(const q of sc.parts){const [cx,cy,rx,ry]=q.r,W=Math.ceil(rx*2),H=Math.ceil(ry*2),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+   g.drawImage(img,cx-rx,cy-ry,W,H,0,0,W,H);g.globalCompositeOperation='destination-in';g.save();g.translate(rx,ry);g.scale(1,ry/rx);
+   const gr=g.createRadialGradient(0,0,rx*.45,0,0,rx);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-rx,-rx,rx*2,rx*2);g.restore();
+   parts.push({q,c,x:cx-rx,y:cy-ry})}}
+ function draw(g,M,t){const im=img;if(!im||!im.complete||!im.naturalWidth)return;
+  g.setTransform(M.s*M.d,0,0,M.s*M.d,M.ox*M.d,M.oy*M.d);g.drawImage(im,0,0);
+  for(const [x0,y0,x1,y1,amp] of sc.water){for(let y=y0;y<y1;y+=3){const k=Math.min(1,(y-y0)/30,(y1-y)/30),o=amp*k*Math.sin(t*1.7+y*.23)+amp*.4*k*Math.sin(t*2.9-y*.11);g.drawImage(im,x0,y,x1-x0,3,x0+o,y,x1-x0,3)}}
+  for(const [x0,y0,x1,y1,amp,f] of sc.sway){for(let y=y0;y<y1;y+=3){const k=Math.pow((y1-y)/(y1-y0),1.5),o=amp*k*(Math.sin(t*f+y*.012)+.35*Math.sin(t*f*2.3+y*.05));g.drawImage(im,x0,y,x1-x0,3,x0+o,y,x1-x0,3)}}
+  for(const P of parts){const q=P.q,ph=q.ph||0,s=Math.sin(t*q.f*2*Math.PI/3+ph)+.3*Math.sin(t*q.f*1.7+ph*2);g.save();
+   if(q.k==='bob')g.translate(0,q.a*s);
+   else if(q.k==='br'){g.translate(q.p[0],q.p[1]);const z=1+q.a*(Math.sin(t*q.f*2)*.5+.5);g.scale(1+(z-1)*.6,z);g.translate(-q.p[0],-q.p[1])}
+   else{g.translate(q.p[0],q.p[1]);g.rotate(q.a*s);g.translate(-q.p[0],-q.p[1])}
+   g.drawImage(P.c,P.x,P.y);g.restore()}}
+ function size(){if(!cvs)return;const r=cvs.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(cvs.width!==Math.round(W*d)||cvs.height!==Math.round(H*d)){cvs.width=Math.round(W*d);cvs.height=Math.round(H*d)}
+  const s=Math.max(W/sc.w,H/sc.h);map={s,ox:(W-sc.w*s)/2,oy:(H-sc.h*s)*.62,cw:W,ch:H,d}}
+ function place(){if(!layer)return;const er=host.getBoundingClientRect(),fr=layer.parentElement.getBoundingClientRect(),k=er.width/map.cw;
+  layer.querySelectorAll('.ecos').forEach(b=>{const S=sc.spots[+b.dataset.i],cx=(S.b[0]+S.b[2])/2,cy=S.b[1];
+   const x=er.left-fr.left+(map.ox+cx*map.s)*k,y=er.top-fr.top+(map.oy+cy*map.s)*k;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+   b.style.visibility=x<8||x>fr.width-8||y<20||y>fr.height-8?'hidden':''})}
+ function loop(now){raf=0;if(!sc)return;if(!document.hidden&&now-last>32){last=now;size();ctx.setTransform(1,0,0,1,0,0);draw(ctx,map,now/1000);place();if(zoomBox)drawZoom(now/1000)}raf=requestAnimationFrame(loop)}
+ function spotsHTML(){const zh=lang==='zh';return sc.spots.map((S,i)=>`<button class="ecos" data-i="${i}" aria-label="${esc(zh?S.zh:S.en)}"><i></i>${esc(zh?S.zh:S.en)}</button>`).join('')}
+ function show(k,hostEl,fig){const nk=ECO_ERA[k];if(!nk){hide();return false}
+  host=hostEl;if(!cvs){cvs=document.createElement('canvas');cvs.className='ecoc'}if(cvs.parentElement!==host)host.append(cvs);
+  if(!layer){layer=document.createElement('div');layer.className='ecol';fig.append(layer);
+   layer.addEventListener('click',e=>{const b=e.target.closest('.ecos');if(b)openZoom(+b.dataset.i)});
+   zoomBox=null}
+  key=nk;sc={...ECO_SC[nk],...ECOM[nk]};img=getImg(nk);host.classList.add('eco');host.style.backgroundImage=`url("${sc.tiny}")`;ctx=cvs.getContext('2d');
+  layer.hidden=false;layer.innerHTML=spotsHTML();closeZoom();prep();size();if(!raf)raf=requestAnimationFrame(loop);return true}
+ function hide(){sc=null;key=null;if(raf)cancelAnimationFrame(raf);raf=0;if(cvs&&cvs.parentElement)cvs.remove();if(host)host.classList.remove('eco');if(layer){layer.hidden=true;layer.innerHTML=''}closeZoom()}
+ function openZoom(i){const S=sc.spots[i],zh=lang==='zh',fig=layer.parentElement;closeZoom();
+  zoomBox=document.createElement('div');zoomBox.className='ecoz';zoomBox.innerHTML=`<div class="ecozin"><canvas></canvas><div class="ecozt"><b>${esc(zh?S.zh:S.en)}</b>${S.lat?`<i>${esc(S.lat)}</i>`:''}<p>${esc(zh?S.dz:S.de)}</p><small>${esc(zh?'同期生態復原（藝術推測）':'Ecosystem reconstruction (artistic interpretation)')}</small></div><button class="ecox" aria-label="${zh?'關閉':'Close'}">×</button></div>`;
+  fig.append(zoomBox);zc=zoomBox.querySelector('canvas');zx=zc.getContext('2d');zs=S;
+  zoomBox.addEventListener('click',e=>{if(e.target===zoomBox||e.target.closest('.ecox'))closeZoom()});
+  requestAnimationFrame(()=>zoomBox&&zoomBox.classList.add('on'))}
+ function drawZoom(t){const r=zc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=Math.max(1,Math.round(r.width)),H=Math.max(1,Math.round(r.height));
+  if(zc.width!==Math.round(W*d)||zc.height!==Math.round(H*d)){zc.width=Math.round(W*d);zc.height=Math.round(H*d)}
+  const [x0,y0,x1,y1]=zs.b,pad=.08,bw=(x1-x0)*(1+pad*2),bh=(y1-y0)*(1+pad*2),s=Math.max(W/bw,H/bh),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  zx.setTransform(1,0,0,1,0,0);zx.fillStyle='#111';zx.fillRect(0,0,zc.width,zc.height);draw(zx,{s,ox:W/2-cx*s,oy:H/2-cy*s,d},t)}
+ function closeZoom(){if(zoomBox){zoomBox.remove();zoomBox=null}}
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeZoom()});
+ return{show,hide,has:k=>!!ECO_ERA[k],relabel:()=>{if(sc&&layer)layer.innerHTML=spotsHTML()}}})();
+window.ECO=ECO;
 // ---------- journey view: one fixed world map + 3D figure in front + text column ----------
 // dated sites [zh, en] keyed by GEO site English name
 const SD={'Laetoli':['約 366 萬年前','3.66 Ma'],'Hadar (Lucy)':['約 320 萬年前','3.2 Ma'],'Olduvai Gorge':['約 180 萬年前','1.8 Ma'],'Koobi Fora':['約 190 萬年前','1.9 Ma'],
@@ -2131,7 +2181,7 @@ let swT=0;function swipe(dx,dy){if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.
 })();
 if(F3){try{F3.init($('g3'));
  // depth: the backdrop drifts against the figure's turn and zooms less than the figure
- const ev=$('envc');F3.onCam=(y,z,p)=>{ev.style.transform=`translate(${(-Math.sin(y)*18).toFixed(1)}px,${(p*30).toFixed(1)}px) scale(${(1+Math.max(0,1-z)*.12).toFixed(3)})`};
+ const ev=$('envc');F3.onCam=(y,z,p)=>{document.body.classList.toggle('ecohide',z<.8);ev.style.transform=`translate(${(-Math.sin(y)*18).toFixed(1)}px,${(p*30).toFixed(1)}px) scale(${(1+Math.max(0,1-z)*.12).toFixed(3)})`};
  $('z-in').onclick=()=>F3.zoomBy(.8);$('z-out').onclick=()=>F3.zoomBy(1.25);$('z-0').onclick=()=>F3.reset();F3.onSwipe=(dx,dy)=>{if(matchMedia('(pointer:coarse)').matches)swipe(dx,dy)}}catch(e){console.error(e)}}
 const BGC={};
 function loadBg(k){const b=(typeof BGS!=='undefined'?BGS:{})[k];if(!b||BGC[k])return;const im=new Image();BGC[k]=im;im.onload=()=>{im.done=true};im.src=b.src}
@@ -2139,6 +2189,7 @@ function preloadBg(i){[i,i+1,i-1,i+2,i-2].forEach(n=>ERAS[n]&&loadBg(ERAS[n].key
  if(!preloadBg.all){preloadBg.all=1;setTimeout(()=>ERAS.forEach(e=>loadBg(e.key)),1500)}}
 // realistic backdrop: a landscape photo of the kind of place this population lived (blurred for depth of field)
 function envBg(E0){const b=(typeof BGS!=='undefined'?BGS:{})[E0.key],el=$('envc'),cr=$('envcr');if(!el)return;
+ if(typeof ECO!=='undefined'&&ECO.show(E0.key,el,$('jfig'))){const S=ECO_SC[ECO_ERA[E0.key]];cr.textContent=(lang==='zh'?S.zh:S.en)+(lang==='zh'?'（藝術推測，點動植物可放大）':' (artistic interpretation; tap an animal or plant to enlarge)');return}
  if(!b){el.style.backgroundImage='';cr.innerHTML='';return}
  // tiny embedded preview first (instant), full photo layered on top as soon as it is in cache
  el.style.backgroundImage=BGC[E0.key]&&BGC[E0.key].done?`url("${b.src}")`:`url("${b.src}"),url("${b.tiny}")`;if(b.pos)el.style.backgroundPosition=b.pos;
