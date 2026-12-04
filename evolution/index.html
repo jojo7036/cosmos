@@ -275,7 +275,7 @@ h1,h2,h3{text-wrap:balance}
 .ecoc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ecol{position:absolute;left:10px;right:64px;bottom:36px;z-index:2;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:none;padding:2px 0}.ecol::-webkit-scrollbar{display:none}
 .ecolt{flex:none;font-size:11px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none;letter-spacing:.04em}
-.ecos{flex:none;pointer-events:auto;white-space:nowrap;border:1px solid rgba(255,255,255,.4);background:rgba(20,14,8,.55);color:#fff;font:500 12px "Noto Sans TC",sans-serif;padding:4px 10px;border-radius:999px;cursor:zoom-in;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ecos{flex:none;pointer-events:auto;white-space:nowrap;border:1px solid rgba(255,255,255,.4);background:rgba(20,14,8,.55);color:#fff;font:500 12px "Noto Sans TC",sans-serif;padding:4px 10px;border-radius:999px;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ecos:hover,.ecos:focus-visible,.ecos.on{background:rgba(233,162,59,.9);color:#1b1207;border-color:transparent}
 @keyframes ecop{50%{box-shadow:0 0 0 6px rgba(255,210,138,0)}}
 .ecoz{position:absolute;inset:0;z-index:8;background:rgba(8,6,4,.6);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .35s}.ecoz.on{opacity:1}
@@ -284,8 +284,35 @@ h1,h2,h3{text-wrap:balance}
 .ecozt{padding:12px 16px 14px}.ecozt b{font:700 18px "Noto Serif TC",serif;color:var(--accent)}.ecozt i{margin-left:8px;color:var(--mute);font-size:13px}.ecozt p{margin:6px 0 4px;font-size:14.5px;line-height:1.6}.ecozt small{color:var(--mute);font-size:11.5px}
 .ecox{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:760px),(orientation:portrait){.ecol{bottom:30px;right:52px;left:8px}.ecos{font-size:11px;padding:3px 8px}.ecolt{display:none}.ecozin canvas{aspect-ratio:4/3}}
-.ecotip{position:absolute;z-index:3;transform:translate(-50%,-100%) scale(.9);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;background:rgba(20,14,8,.78);color:#fff;border:1px solid rgba(255,214,150,.6);border-radius:12px;padding:5px 11px;font-size:13px;line-height:1.35;text-align:center;white-space:nowrap;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.ecotip.on{opacity:1;transform:translate(-50%,-100%) scale(1)}.ecotip b{display:block;font-weight:600}.ecotip span{font-size:11px;opacity:.8}
+.ecotip{position:absolute;z-index:3;width:min(290px,calc(100% - 24px));transform:translate(-50%,-100%) translateY(6px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;background:rgba(20,14,8,.86);color:#fff;border:1px solid rgba(255,214,150,.55);border-radius:12px;padding:9px 13px 10px;font-size:13.5px;line-height:1.55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.35)}.ecotip.below{transform:translate(-50%,0) translateY(-6px)}.ecotip.on{opacity:1;transform:translate(-50%,-100%)}.ecotip.below.on{transform:translate(-50%,0)}.ecotip b{font:700 15px "Noto Serif TC",serif;color:#ffd28a;margin-right:6px}.ecotip i{font-family:Georgia,serif;font-size:12.5px;opacity:.85}.ecotip p{margin:4px 0 0}
 .ecol{transition:opacity .3s}.ecohide .ecol{opacity:0}.ecohide .ecos{pointer-events:none}
+
+/* text column: name, portrait and date stay fixed; the basic facts fit on one screen; the rest scrolls inside its own area.
+   A permanently reserved scrollbar gutter keeps the width identical on every page, so nothing shifts or wobbles. */
+.jhead{position:static;box-shadow:none;background:none;padding:0;margin:0}
+.jtop{position:sticky;top:0;z-index:3;background:#14100c;padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.jtop .when{margin:6px 0 0}
+@media(min-width:761px) and (orientation:landscape){
+ .jtext{display:flex;flex-direction:column;overflow:hidden;padding:0}
+ .jtop{position:static;flex:none;padding:14px 22px 10px}
+ .jbody{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;padding:4px 16px 18px 22px;scroll-behavior:auto}
+ .jbody h3{position:sticky;top:-4px;z-index:2;background:#14100c;margin:14px 0 4px;padding:4px 0}
+ .jtext h2{font-size:clamp(26px,2.3vw,34px)}
+ .jtext .when{font-size:16px}
+ .jhead .jport{flex-basis:clamp(120px,36%,200px)}
+ .jfeat li{font-size:15px;padding:4px 0 4px 20px;line-height:1.5}.jfeat li::before{top:11px;width:7px;height:7px}
+ .jstats{gap:6px 16px;margin:8px 0}.jstats dt{font-size:12px}.jstats dd{font-size:13.5px;line-height:1.45}
+ .jleg{margin:8px 0 2px;font-size:12px}
+ .jmore{margin-top:10px}
+ .jmap{max-height:min(190px,22vh);margin:0 auto}
+}
+@media(max-width:760px),(orientation:portrait){.jbody{padding:0}}
+
+/* fades between every page and view */
+.jfig,.jtext,.jmap,.cover .in,#jv{transition:opacity .45s ease}
+.fx-out{opacity:0!important;transition:opacity .3s ease!important}
+@keyframes fxin{from{opacity:0}to{opacity:1}}.fxin{animation:fxin .55s ease both}
+@media(prefers-reduced-motion:reduce){.fx-out{transition:none!important}.fxin{animation:none}}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -328,9 +355,10 @@ h1,h2,h3{text-wrap:balance}
   <div class="jside" id="jside">
     <div class="jfig" id="jfig"><div id="envc" aria-hidden="true"></div><div class="envcr" id="envcr"></div><canvas id="g3" aria-label="3D"></canvas><div class="g3cap" id="g3cap"></div><div class="g3busy" id="g3busy" hidden>載入 3D 模型…</div><div class="g3hint" id="g3hint"></div><div class="g3z"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-0" aria-label="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div><button class="snav" id="s-prev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="snav r" id="s-next" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <aside class="jtext" id="jtext">
-      <div class="jhead"><div class="htxt"><div class="act" id="j-act"></div><h2 id="j-title"></h2><div class="latin" id="j-latin"></div></div>
+      <div class="jtop" id="jtop"><div class="jhead"><div class="htxt"><div class="act" id="j-act"></div><h2 id="j-title"></h2><div class="latin" id="j-latin"></div></div>
       <figure class="jphoto jport" id="j-portrait" hidden><img alt=""><figcaption></figcaption></figure>
-      </div><div class="when" id="j-when"></div>
+      </div><div class="when" id="j-when"></div></div>
+      <div class="jbody" id="jbody">
       <p class="jsw" id="j-swipe"></p>
       <section class="jfeat" id="j-featbox"><h3 id="j-hf"></h3><ul id="j-feat"></ul></section>
       <dl class="jstats" id="j-stats"></dl>
@@ -343,6 +371,7 @@ h1,h2,h3{text-wrap:balance}
       <div class="know"><b id="j-hn"></b><span id="j-note"></span></div>
       </details>
       <button class="ghost wide" id="j-scene" hidden></button>
+      </div>
     </aside>
   </div>
   <nav class="jnavrow" id="jnav" aria-label="人種"></nav>
@@ -356,6 +385,7 @@ h1,h2,h3{text-wrap:balance}
     <ul class="acts" id="c-acts"></ul>
     <div class="btns"><button class="ghost" id="c-prev" hidden>上一頁</button><button class="go" id="start">開始旅程</button><button class="ghost" id="c-lang">English</button><button class="ib musbtn" id="c-mus" aria-pressed="false" aria-label="背景音樂" title="背景音樂"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5l11-2.2V15.8"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.8" r="2.5"/></svg></button></div>
     <p class="small" id="c-small"></p>
+    <p class="small mcred" style="opacity:.6;font-size:11.5px;margin-top:4px"></p>
   </div>
 </section>
 <script>
@@ -1428,7 +1458,7 @@ function go(i,instant){
  const fd=$('fade');busy=true;$('tip').hidden=true;
  const E0=ERAS[i];$('fy').textContent=fmtAgo(E0);$('fs').textContent=E0[lang].fade;
  if(instant){cur=i;build(i);renderHUD();busy=false;return}
- {cur=i;build(i);renderHUD();openJV();try{history.replaceState(null,'','#'+E0.key)}catch(e){}busy=false;return}
+ xfade(()=>{cur=i;build(i);renderHUD();openJV();try{history.replaceState(null,'','#'+E0.key)}catch(e){}busy=false});return
  fd.classList.add('on');
  setTimeout(()=>{cur=i;build(i);renderHUD();openJV();try{history.replaceState(null,'','#'+E0.key)}catch(e){}audioScene();
   setTimeout(()=>{fd.classList.remove('on');busy=false},1300)},750);
@@ -1438,7 +1468,7 @@ $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(introOn)return;if(e.key==='ArrowRight')jvOpen?nextPage():go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 $('pause').onclick=()=>{paused=!paused;$('pause').setAttribute('aria-pressed',paused)};
 $('info').onclick=()=>$('panel').classList.toggle('open');$('pclose').onclick=()=>$('panel').classList.remove('open');
-function setLang(l){lang=l;try{localStorage.setItem('evo-lang',l)}catch(e){}CC=new Map();const t=TX();$('lang').textContent=t.lang;$('mapb').setAttribute('aria-label',AUI[lang].map);if(jvOpen)openJV();$('snd').setAttribute('aria-label',t.snd);$('pause').setAttribute('aria-label',t.pause);$('info').setAttribute('aria-label',t.info);$('pclose').setAttribute('aria-label',t.close);renderCover();if(!introOn||1)renderHUD();$('hint').textContent=t.hint}
+function setLang(l){lang=l;if(window.MUS&&MUS.credit)setTimeout(MUS.credit,0);try{localStorage.setItem('evo-lang',l)}catch(e){}CC=new Map();const t=TX();$('lang').textContent=t.lang;$('mapb').setAttribute('aria-label',AUI[lang].map);if(jvOpen)openJV();$('snd').setAttribute('aria-label',t.snd);$('pause').setAttribute('aria-label',t.pause);$('info').setAttribute('aria-label',t.info);$('pclose').setAttribute('aria-label',t.close);renderCover();if(!introOn||1)renderHUD();$('hint').textContent=t.hint}
 $('lang').onclick=()=>setLang(lang==='zh'?'en':'zh');$('c-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 
 // cover / intro flow
@@ -1449,8 +1479,9 @@ const CSTEP={zh:['演化圖','時間灌木','分支圖'],en:['The march','Time b
 function renderSteps(){const b=$('c-steps');if(!b)return;b.innerHTML=CSTEP[lang].map((t,i)=>`<button class="cstep${i===coverStage?' on':''}" data-n="${i}" aria-current="${i===coverStage}"><b>${i+1}</b>${t}</button>`).join('')}
 function renderCover(){const c=COVER[lang][coverStage];(window.setTitle||((el,t)=>el.textContent=t))($('c-title'),c[0]);$('c-sub').textContent=c[1];$('start').textContent=c[2];$('c-lang').textContent=TX().other;$('c-small').textContent=TX().small;$('c-prev').hidden=coverStage===0;document.body.classList.toggle('cv3',coverStage===2);renderSteps();if(window.renderTree)renderTree();$('c-prev').textContent=lang==='zh'?'上一頁':'Back';
  const ul=$('c-acts');ul.innerHTML='';}
-function showCover(){if(window.MUS&&MUS.style)MUS.style('ritual');document.body.classList.add('intro');coverStage=0;introOn=true;introK=0;introTgt=0;$('cover').hidden=false;renderCover()}
-function coverGo(n){n=Math.max(0,Math.min(2,n));coverStage=n;introTgt=n;renderCover()}
+function showCover(){fxIn($('cover'));if(window.MUS&&MUS.style)MUS.style('ritual');document.body.classList.add('intro');coverStage=0;introOn=true;introK=0;introTgt=0;$('cover').hidden=false;renderCover()}
+let cgT=0;function coverGo(n){n=Math.max(0,Math.min(2,n));if(n===coverStage)return;coverStage=n;introTgt=n;const inn=document.querySelector('#cover .in');
+ if(!inn){renderCover();return}inn.classList.add('fx-out');clearTimeout(cgT);cgT=setTimeout(()=>{renderCover();$('cover').scrollTop=0;requestAnimationFrame(()=>inn.classList.remove('fx-out'))},300)}
 $('c-prev').onclick=()=>coverGo(coverStage-1);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cstep');if(b)coverGo(+b.dataset.n)});
 addEventListener('keydown',e=>{if(!introOn||$('cover').hidden)return;if(e.key==='ArrowRight')coverStage<2?coverGo(coverStage+1):$('start').click();if(e.key==='ArrowLeft')coverGo(coverStage-1)});
@@ -1856,7 +1887,7 @@ const F3=(()=>{
    if(pts.size>2)return;
    mode=zoomT<.9?'pan':'swipe';dragging=mode==='pan';pvX=pvY=0;lx=sx=e.clientX;ly=sy=e.clientY;lt=downT=performance.now();moved=0;if(dragging)cvs.style.cursor='grabbing'});
   cvs.addEventListener('pointermove',e=>{
-   if(!pts.has(e.pointerId)){if(!mode&&e.pointerType==='mouse'){const sp=onHover&&zoomT>.8&&!hitTest(e.clientX,e.clientY)?onHover(e.clientX,e.clientY):false;cvs.style.cursor=sp?'zoom-in':(zoomT<.9?'grab':'default')}return}
+   if(!pts.has(e.pointerId)){if(!mode&&e.pointerType==='mouse'){const sp=onHover&&zoomT>.8&&!hitTest(e.clientX,e.clientY)?onHover(e.clientX,e.clientY):false;cvs.style.cursor=sp?'pointer':(zoomT<.9?'grab':'default')}return}
    pts.set(e.pointerId,[e.clientX,e.clientY]);lastInput=performance.now();moved=Math.max(moved,Math.hypot(e.clientX-sx,e.clientY-sy));
    if(mode==='pinch'&&pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
     zoomT=clampZ(pin.z*pin.d/Math.max(20,d));zoom=zoomT;zoomV=0;   // follows the fingers directly, no lag
@@ -2087,16 +2118,22 @@ const ECO=(()=>{let cvs=null,ctx=null,host=null,sc=null,key=null,img=null,raf=0,
    for(const [dx,dy] of [[0,0],[3,0],[6,0],[0,3],[6,3],[0,6],[3,6],[6,6],[1,1],[5,1],[1,5],[5,5]])rg.drawImage(mk,dx,dy);
    rg.globalCompositeOperation='source-in';rg.fillStyle='rgba(255,220,150,1)';rg.fillRect(0,0,rc.width,rc.height);
    cut[i]={x:x0,y:y0,w,h,cut:cc,ring:rc}})}
- function tipShow(i,cx,cy){if(!layer)return;const fig=layer.parentElement;if(!tipEl){tipEl=document.createElement('div');tipEl.className='ecotip';fig.append(tipEl)}
-  const S=sc.spots[i],zh=lang==='zh',fr=fig.getBoundingClientRect();tipEl.innerHTML=`<b>${esc(zh?S.zh:S.en)}</b><span>${zh?'再點一下放大':'Tap again to enlarge'}</span>`;
-  tipEl.style.left=Math.max(70,Math.min(fr.width-70,cx-fr.left))+'px';tipEl.style.top=Math.max(40,cy-fr.top-14)+'px';tipEl.classList.add('on');clearTimeout(tipTimer);tipTimer=setTimeout(tipHide,3600)}
+ // the animal's own short introduction, shown next to it (no enlarging); it stays while the animal breathes
+ function spotRect(i){const er=cvs.getBoundingClientRect(),k=er.width/map.cw,D=drift(performance.now()/1000),C=cut[i],S=sc.spots[i];
+  const b=C?[C.x,C.y,C.x+C.w,C.y+C.h]:S.b,P=(x,y)=>[er.left+(map.ox+((x-sc.w/2)*D.s+sc.w/2+D.dx)*map.s)*k,er.top+(map.oy+((y-sc.h/2)*D.s+sc.h/2+D.dy)*map.s)*k];
+  const [x0,y0]=P(b[0],b[1]),[x1,y1]=P(b[2],b[3]);return{x0,y0,x1,y1}}
+ function tipShow(i){if(!layer||!sc)return;const fig=layer.parentElement;if(!tipEl){tipEl=document.createElement('div');tipEl.className='ecotip';fig.append(tipEl)}
+  const S=sc.spots[i],zh=lang==='zh',fr=fig.getBoundingClientRect(),R=spotRect(i);
+  tipEl.innerHTML=`<b>${esc(zh?S.zh:S.en)}</b>${S.lat?`<i>${esc(S.lat)}</i>`:''}<p>${esc(zh?S.dz:S.de)}</p>`;
+  tipEl.classList.remove('below');const cx=(R.x0+R.x1)/2-fr.left;tipEl.style.left=Math.max(150,Math.min(fr.width-150,cx))+'px';
+  const h=tipEl.offsetHeight||110;
+  if(R.y0-fr.top>h+56){tipEl.style.top=(R.y0-fr.top-8)+'px'}else{tipEl.classList.add('below');tipEl.style.top=Math.min(fr.height-h-44,R.y1-fr.top+8)+'px'}
+  tipEl.classList.add('on');clearTimeout(tipTimer);tipTimer=setTimeout(()=>{tipHide();if(!hoverI)setHot(-1)},9000)}
  function tipHide(){if(tipEl)tipEl.classList.remove('on')}
- // pointer type 'mouse': click opens the close-up; touch: first tap lights the animal, a second tap opens it
- function tapAt(x,y,type){const i=spotAt(x,y);if(i<0){setHot(-1);tipHide();return}
-  if(type==='mouse'||(hot===i&&performance.now()-tapAt.t<4000)){tipHide();openZoom(i);return}
-  setHot(i);tapAt.t=performance.now();const er=cvs.getBoundingClientRect(),k=er.width/map.cw,S=sc.spots[i];
-  tipShow(i,x,er.top+(map.oy+(cut[i]?cut[i].y:S.b[1])*map.s)*k)}
- tapAt.t=0;
+ let hoverI=0;
+ // click or tap an animal (or its name): it lights up along its outline, breathes, and its introduction appears beside it
+ function tapAt(x,y,type){const i=spotAt(x,y);if(i<0){setHot(-1);tipHide();return}select(i)}
+ function select(i){setHot(i);hotT=performance.now()/1000;tipShow(i)}
  function spotAt(clientX,clientY){if(!sc||!cvs)return -1;const er=cvs.getBoundingClientRect(),k=er.width/map.cw,D=drift(performance.now()/1000);
   let x=((clientX-er.left)/k-map.ox)/map.s,y=((clientY-er.top)/k-map.oy)/map.s;x=(x-sc.w/2-D.dx)/D.s+sc.w/2;y=(y-sc.h/2-D.dy)/D.s+sc.h/2;
   let best=-1,ba=1e18;sc.spots.forEach((S,i)=>{const [x0,y0,x1,y1]=S.b;if(x>x0&&x<x1&&y>y0&&y<y1){const ar=(x1-x0)*(y1-y0);if(ar<ba){ba=ar;best=i}}});return best}
@@ -2115,7 +2152,7 @@ const ECO=(()=>{let cvs=null,ctx=null,host=null,sc=null,key=null,img=null,raf=0,
  function show(k,hostEl,fig){const nk=ECO_ERA[k];if(!nk){hide();return false}
   host=hostEl;if(!cvs){cvs=document.createElement('canvas');cvs.className='ecoc'}if(cvs.parentElement!==host)host.append(cvs);
   if(!layer){layer=document.createElement('div');layer.className='ecol';fig.append(layer);
-   layer.addEventListener('click',e=>{const b=e.target.closest('.ecos');if(b)openZoom(+b.dataset.i)});
+   layer.addEventListener('click',e=>{const b=e.target.closest('.ecos');if(b)select(+b.dataset.i)});
    layer.addEventListener('pointerover',e=>{const b=e.target.closest('.ecos');setHot(b?+b.dataset.i:-1)});layer.addEventListener('pointerout',()=>setHot(-1));
    zoomBox=null}
   key=nk;sc={...ECO_SC[nk],...ECOM[nk]};img=getImg(nk);host.classList.add('eco');host.style.backgroundImage=`url("${sc.tiny}")`;ctx=cvs.getContext('2d');
@@ -2175,8 +2212,8 @@ function jmapHTML(E0){
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmtRange(a,b){const f=v=>lang==='zh'?(v>=1e4?fmtW(v)+' 萬':v.toLocaleString('en-US')):(v>=1e6?(v/1e6)+' Ma':(v/1e3)+' ka');return b===0?(lang==='zh'?`${f(a)} 年前至今`:`${f(a)}–today`):(lang==='zh'?`${f(a)}–${f(b)} 年前`:`${f(a)}–${f(b)}`)}
-const JUI={zh:{disc:'發現與出土',life:'當時的生活',eco:'同時代的動植物',note:'你知道嗎',scene:'進入生態場景',next:'下一頁',prev:'上一頁',drag:'雙指或滾輪縮放・雙擊看臉／全身・點背景動物放大',swipe:'手指往左滑：下一頁・往右滑：上一頁',leg:[['rng','這個物種的大致範圍'],['oth','同時期的其他人族'],['main','本頁主要地點'],['site','其他重要地點']],photo:'真實復原像'},
- en:{disc:'Discovery',life:'Life at the time',eco:'Animals and plants',note:'Did you know',scene:'Enter the living scene',next:'Next',prev:'Back',drag:'Pinch or scroll to zoom · double-tap for face / full body · tap an animal to enlarge',swipe:'Swipe left for next · right to go back',leg:[['rng','Approximate range'],['oth','Other humans alive then'],['main','Key site'],['site','Other sites']],photo:'Reconstruction'}};
+const JUI={zh:{disc:'發現與出土',life:'當時的生活',eco:'同時代的動植物',note:'你知道嗎',scene:'進入生態場景',next:'下一頁',prev:'上一頁',drag:'雙指或滾輪縮放・雙擊看臉／全身・點背景動物看介紹',swipe:'手指往左滑：下一頁・往右滑：上一頁',leg:[['rng','這個物種的大致範圍'],['oth','同時期的其他人族'],['main','本頁主要地點'],['site','其他重要地點']],photo:'真實復原像'},
+ en:{disc:'Discovery',life:'Life at the time',eco:'Animals and plants',note:'Did you know',scene:'Enter the living scene',next:'Next',prev:'Back',drag:'Pinch or scroll to zoom · double-tap for face / full body · tap an animal to learn more',swipe:'Swipe left for next · right to go back',leg:[['rng','Approximate range'],['oth','Other humans alive then'],['main','Key site'],['site','Other sites']],photo:'Reconstruction'}};
 // headings: only break between words, never inside a noun
 const SEG=(()=>{try{return new Intl.Segmenter('zh-Hant',{granularity:'word'})}catch(e){return null}})();
 function setTitle(el,text){el.textContent='';const add=t=>{const sp=document.createElement('span');sp.className='nw';sp.textContent=t;el.append(sp)};
@@ -2207,7 +2244,13 @@ function renderNav(){const nv=$('jnav');nv.innerHTML='';let sep=false;
   const im=document.createElement('img');im.alt='';im.src=e.ch?(e.key==='neolithic'?FARMICON:CIVICON):((window.ICONS||{})[e.key]||'');const sp=document.createElement('span');sp.textContent=e[lang].short;
   b.append(im,sp);b.onclick=()=>go(i);nv.append(b)});
  const on=nv.querySelector('.on');if(on){const l=on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2;nv.scrollTo({left:l,behavior:'auto'})}}
+// cross-fade helpers: every change of page fades out, swaps, then fades back in
+let fxT=0;function xfade(fn){const els=[$('jfig'),$('jtext'),$('jmap')];if($('jv').hidden){fn();return}
+ els.forEach(e=>e.classList.add('fx-out'));clearTimeout(fxT);fxT=setTimeout(()=>{fn();requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.classList.remove('fx-out'))))},300)}
+function fxIn(el){if(!el)return;el.classList.remove('fxin');void el.offsetWidth;el.classList.add('fxin')}
+function fxHide(el,then){el.classList.add('fx-out');setTimeout(()=>{el.hidden=true;el.classList.remove('fx-out');if(then)then()},320)}
 function openJV(){
+ if($('jv').hidden)fxIn($('jv'));
  const E0=ERAS[cur],L=E0[lang],t=TX(),J=JUI[lang];
  const {html}=jmapHTML(E0);$('jmap').innerHTML=html;
  $('j-act').textContent=t.act(cur+1)+(lang==='zh'?'　':' · ')+(E0.ch?t.tabs[1]:t.tabs[0]);
@@ -2226,7 +2269,7 @@ function openJV(){
  $('j-scene').textContent=J.scene;
  $('g3hint').textContent=J.drag;$('j-swipe').textContent=J.swipe;
  $('jv').hidden=false;jvOpen=true;photoFor(E0);renderTL();renderNav();$('s-next').disabled=cur>=ERAS.length-1;
- $('jtext').scrollTop=0;$('jside').scrollTop=0;
+ $('jtext').scrollTop=0;$('jside').scrollTop=0;$('jbody').scrollTop=0;
  if(F3){if(F3.key!==E0.hs)F3.build(E0.hs);layoutJV();F3.start()}else layoutJV();
  figCap(E0);envBg(E0);
 }
@@ -2244,9 +2287,9 @@ function placeLabels(){const m=$('jmap'),W0=m.clientWidth,H0=m.clientHeight,ls=[
    if(!placed.some(p=>r.l<p.r+2&&r.r>p.l-2&&r.t<p.b+1&&r.b>p.t-1)){best=r;break}}
   if(!best){let [px,py]=C[l.dataset.p];px=Math.max(0,Math.min(W0-w,px));py=Math.max(0,Math.min(H0-h,py));best={l:px,t:py,r:px+w,b:py+h};l.classList.add('faint')}else placed.push(best);
   l.style.transform=`translate(${best.l}px,${best.t}px)`}}
-function closeJV(){$('jv').hidden=true;if(window.MUS&&MUS.style)MUS.style(ERAS[cur].key);jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
+function closeJV(){fxHide($('jv'));if(window.MUS&&MUS.style)MUS.style(ERAS[cur].key);jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
 function nextPage(){if(cur<ERAS.length-1)go(cur+1)}
-function prevPage(){if(cur>0){go(cur-1);return}$('jv').hidden=true;jvOpen=false;if(F3)F3.stop();showCover();coverStage=2;introTgt=2;introK=2;renderCover()}
+function prevPage(){if(cur>0){go(cur-1);return}jvOpen=false;fxHide($('jv'),()=>{if(F3)F3.stop()});showCover();coverStage=2;introTgt=2;introK=2;renderCover()}
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
 $('j-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 addEventListener('resize',()=>{if(jvOpen)layoutJV()});
@@ -2270,7 +2313,7 @@ function preloadBg(i){[i,i+1,i-1,i+2,i-2].forEach(n=>ERAS[n]&&loadBg(ERAS[n].key
  if(!preloadBg.all){preloadBg.all=1;setTimeout(()=>ERAS.forEach(e=>loadBg(e.key)),1500)}}
 // realistic backdrop: a landscape photo of the kind of place this population lived (blurred for depth of field)
 function envBg(E0){if(window.MUS&&MUS.style)MUS.style(E0.key);const b=(typeof BGS!=='undefined'?BGS:{})[E0.key],el=$('envc'),cr=$('envcr');if(!el)return;
- if(typeof ECO!=='undefined'&&ECO.show(E0.key,el,$('jfig'))){const S=ECO_SC[ECO_ERA[E0.key]];cr.textContent=(lang==='zh'?S.zh:S.en)+(lang==='zh'?'（藝術推測，點動植物可放大）':' (artistic interpretation; tap an animal or plant to enlarge)');return}
+ if(typeof ECO!=='undefined'&&ECO.show(E0.key,el,$('jfig'))){const S=ECO_SC[ECO_ERA[E0.key]];cr.textContent=(lang==='zh'?S.zh:S.en)+(lang==='zh'?'（藝術推測，點動植物看介紹）':' (artistic interpretation; tap an animal or plant to learn more)');return}
  if(!b){el.style.backgroundImage='';cr.innerHTML='';return}
  // tiny embedded preview first (instant), full photo layered on top as soon as it is in cache
  el.style.backgroundImage=BGC[E0.key]&&BGC[E0.key].done?`url("${b.src}")`:`url("${b.src}"),url("${b.tiny}")`;if(b.pos)el.style.backgroundPosition=b.pos;
@@ -2297,144 +2340,46 @@ build(0);setLang(lang);
 if(hi>=0){$('cover').hidden=true;document.body.classList.remove('intro');introOn=false;go(hi,true);openJV()}else showCover();
 requestAnimationFrame(frame);
 window.__F3=F3;
-// ---------- background music: original generative pieces (Web Audio, no files), one style per era / culture ----------
-// Each style has its own tempo, rhythm patterns and instruments, inspired by the region's traditional sound world:
-// East-African 12/8 polyrhythm with kalimba, Ice-Age frame drums and bone flute, Mesopotamian / Egyptian maqsum with lyre,
-// oud and ney, Indus tanpura drone with tabla and a plucked raga line, Shang bronze bells and guqin, Andean quena and bombo,
-// Olmec slit drum, rattles and clay flute. Starts on the first tap/click unless the viewer turned it off.
+// ---------- background music: Scott Buckley's royalty-free orchestral / piano pieces (CC BY 4.0, via Wikimedia Commons) ----------
+// The cover plays "The Distant Sun"; the journey plays a calm playlist. Tracks cross-fade into each other, and the music
+// fades in and out when switched. Starts on the first tap/click (browsers require a gesture) unless the viewer turned it off.
 const MUS=(()=>{
- let ac=null,out,rev,dry,on=false,timer=null,seed=11,cur='ritual',next='ritual',step=0,nextT=0,bar=0,melNote=null;
- const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
- const pick=a=>a[Math.floor(rnd()*a.length)];
- const mtof=m=>440*Math.pow(2,(m-69)/12);
- function impulse(sec){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,n,ac.sampleRate);
-  for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}return b}
- let NOISE=null;
- function build(){ac=new(window.AudioContext||window.webkitAudioContext)();
-  out=ac.createGain();out.gain.value=0;const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3.5;comp.attack.value=.004;comp.release.value=.2;
-  out.connect(comp);comp.connect(ac.destination);
-  rev=ac.createConvolver();rev.buffer=impulse(2.6);const wet=ac.createGain();wet.gain.value=.42;rev.connect(wet);wet.connect(out);
-  dry=ac.createGain();dry.gain.value=.85;dry.connect(out);
-  NOISE=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- function send(node,w,pan){let n=node;if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;node.connect(p);n=p}
-  n.connect(dry);const g=ac.createGain();g.gain.value=w;n.connect(g);g.connect(rev)}
- const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0004,t+a+dec)};
- function noise(t,dur,type,f,q,vel,pan,rv){const s=ac.createBufferSource();s.buffer=NOISE;s.loop=true;const bf=ac.createBiquadFilter();bf.type=type;bf.frequency.value=f;bf.Q.value=q;
-  const g=ac.createGain();env(g,t,.002,vel,dur);s.connect(bf);bf.connect(g);send(g,rv||.15,pan);s.start(t,rnd()*.5);s.stop(t+dur+.05)}
- function tone(t,f0,f1,dur,vel,type,pan,rv){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur*.6);
-  env(g,t,.003,vel,dur);o.connect(g);send(g,rv||.12,pan);o.start(t);o.stop(t+dur+.05)}
- // ---- percussion voices ----
- const P={
-  bass:(t,v)=>tone(t,110,48,.5,v*.9),                                   // djembe bass / bombo / big drum
-  frame:(t,v)=>{tone(t,95,62,.7,v*.8);noise(t,.12,'lowpass',500,1,v*.18)}, // frame drum
-  slap:(t,v,p)=>{noise(t,.08,'bandpass',2400,1.2,v*.55,p);tone(t,330,240,.09,v*.25,'triangle',p)},
-  tonedr:(t,v,p)=>{tone(t,220,170,.22,v*.55,'sine',p);noise(t,.03,'bandpass',1200,2,v*.15,p)},
-  shaker:(t,v)=>noise(t,.05,'highpass',6500,.7,v*.22,.3),
-  clap:(t,v)=>noise(t,.09,'bandpass',1500,1.1,v*.45,-.2,.3),
-  stick:(t,v,p)=>tone(t,1900,1800,.04,v*.25,'square',p||.25,.2),         // clap sticks / stones
-  bell:(t,v)=>{tone(t,1320,1310,.22,v*.22,'square',-.35,.2);tone(t,2640,2620,.12,v*.08,'sine',-.35)}, // agogo-like iron bell
-  doum:(t,v)=>{tone(t,120,70,.45,v*.9);noise(t,.04,'lowpass',400,1,v*.2)},           // darbuka low
-  tek:(t,v)=>{noise(t,.05,'bandpass',3400,1.5,v*.5,.15);tone(t,700,650,.04,v*.12,'triangle',.15)},
-  riq:(t,v)=>{noise(t,.14,'bandpass',8000,2,v*.18,-.3,.25)},
-  ge:(t,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(75,t);o.frequency.linearRampToValueAtTime(105,t+.25);env(g,t,.004,v*.8,.5);o.connect(g);send(g,.12);o.start(t);o.stop(t+.6)}, // tabla bayan
-  na:(t,v)=>{tone(t,560,540,.28,v*.35,'sine',.2);tone(t,1130,1100,.12,v*.12,'sine',.2);noise(t,.02,'bandpass',3000,3,v*.15,.2)}, // tabla dayan
-  slit:(t,v,p,hi)=>{tone(t,hi?392:294,hi?390:292,.18,v*.5,'sine',p||0,.2);noise(t,.02,'bandpass',900,3,v*.15,p)},   // slit drum
-  rattle:(t,v)=>noise(t,.11,'bandpass',5200,.8,v*.25,.35,.25),
-  gong:(t,v)=>{[[1,1],[1.48,.5],[2.1,.35],[2.9,.2]].forEach(([h,w])=>tone(t,98*h,97*h,3.2,v*.18*w,'sine',0,.5))},
-  clapper:(t,v)=>noise(t,.03,'bandpass',2600,4,v*.5,-.25,.2)};
- // ---- pitched voices ----
- function pluck(t,m,vel,dec,pan,bright){const f=mtof(m),g=ac.createGain();env(g,t,.004,vel,dec||1.6);
-  [[1,1],[2.76,.18],[5.4,.06]].forEach(([h,w])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*h;og.gain.setValueAtTime(w,t);if(h>1)og.gain.exponentialRampToValueAtTime(.0005,t+.4);o.connect(og);og.connect(g);o.start(t);o.stop(t+(dec||1.6)+.1)});
-  send(g,.35,pan||0)}
- function string(t,m,vel,dec,pan,slide){const f=mtof(m),o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';
-  o.frequency.setValueAtTime(slide?f*Math.pow(2,-1/12):f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f,t+.09);
-  lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(f*7,t);lp.frequency.exponentialRampToValueAtTime(f*1.3,t+(dec||.9)*.6);env(g,t,.003,vel,dec||.9);
-  o.connect(lp);lp.connect(g);send(g,.3,pan||0);o.start(t);o.stop(t+(dec||.9)+.1)}
- function bellv(t,m,vel,pan){const f=mtof(m),g=ac.createGain();env(g,t,.002,vel,2.8);
-  [[1,1],[2.4,.4],[3.9,.25],[5.1,.12]].forEach(([h,w])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*h;og.gain.setValueAtTime(w,t);og.gain.exponentialRampToValueAtTime(.0005,t+(h>1?1.2:2.8));o.connect(og);og.connect(g);o.start(t);o.stop(t+3)});
-  send(g,.45,pan||0)}
- function marimba(t,m,vel,pan){const f=mtof(m),g=ac.createGain();env(g,t,.002,vel,.5);[[1,1],[4,.25]].forEach(([h,w])=>{const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*h;og.gain.value=w;o.connect(og);og.connect(g);o.start(t);o.stop(t+.6)});send(g,.25,pan||0)}
- function flute(t,m,dur,vel,pan,breath){const f=mtof(m),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();
-  o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lf.frequency.value=5.2;lg.gain.value=f*.006;lf.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
-  const g2=ac.createGain();g2.gain.value=.3;o2.connect(g2);g2.connect(g);o.connect(g);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.07);g.gain.setValueAtTime(vel*.85,t+Math.max(.08,dur-.12));g.gain.linearRampToValueAtTime(0,t+dur+.05);
-  send(g,.5,pan||0);[o,o2,lf].forEach(x=>{x.start(t);x.stop(t+dur+.1)});
-  noise(t,Math.min(.25,dur),'bandpass',f*2,1.5,vel*(breath||.25),pan,.4)}
- function drone(t,notes,dur,vel,type){notes.forEach((m,i)=>{const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type=type||'sawtooth';o.frequency.value=mtof(m);o.detune.value=(i%2?5:-5);
-  lp.type='lowpass';lp.frequency.value=520+i*90;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+1.2);g.gain.setValueAtTime(vel,t+dur-.6);g.gain.linearRampToValueAtTime(0,t+dur+.8);
-  o.connect(lp);lp.connect(g);send(g,.6,(i-1)*.3);o.start(t);o.stop(t+dur+1)})}
- // ---- styles: bpm, steps per bar (16 = 4/4 in 16ths, 12 = 12/8), drum patterns, drone and melody ----
- // pattern chars: x = accent, o = normal, . = rest (D/T for darbuka doum/tek written as x/o in their own tracks)
- const ST={
-  ritual:{bpm:80,n:16,dr:[['frame','x.......o..o....'],['bass','x.......x.......',.6],['shaker','o.o.o.o.o.o.o.o.',.6],['stick','....o.......o...']],
-   drone:[38,45,50],mel:{v:'flute',sc:[62,65,67,69,72,74,77],rh:['x.......x...x...','x...x.......x...','x.....x.x.......'],rest:.35}},
-  savanna:{bpm:104,n:12,dr:[['bass','x.....x..o..'],['slap','..o..x....o.'],['tonedr','...o.....o.o',.8],['shaker','xooxooxooxoo',.7],['bell','x.x.xx.x.x.x']],
-   osti:{v:'kalimba',seq:[60,67,64,69,67,64,60,67,64,72,69,67],every:1,vel:.06},mel:{v:'kalimba',sc:[72,74,76,79,81,84],rh:['x..x..x.....','x.....x..x..'],rest:.45}},
-  ice:{bpm:74,n:16,dr:[['frame','x...o...x..oo...'],['stick','..o...o...o...o.',.8],['bass','x...............',.5]],
-   drone:[36,43],mel:{v:'flute',sc:[62,64,65,67,69,72,74],rh:['x.......x.......','x...x...x.......'],rest:.3}},
-  cave:{bpm:92,n:16,dr:[['frame','x..o..o.x..o..o.'],['clap','....x.......x...',.7],['stick','o.o.o.o.o.o.o.o.',.5],['bass','x.......x.......',.7]],
-   drone:[38,45],mel:{v:'flute',sc:[62,65,67,69,72,74,77,79],rh:['x...x.x.x.......','x.x...x...x.x...','x.......x.x.x...'],rest:.25}},
-  island:{bpm:96,n:16,dr:[['slit','x.o..x.o..x.o...'],['slithi','..o...o...o...o.',.7],['rattle','o.o.o.o.o.o.o.o.',.5],['gong','x...............',.0,2]],
-   osti:{v:'bell',seq:[62,64,67,69,72,69,67,64],every:2,vel:.05},mel:{v:'bell',sc:[74,76,79,81,84,86],rh:['x...x...x.x.....','x.x...x.....x...'],rest:.4}},
-  neolithic:{bpm:88,n:16,dr:[['frame','x..o....x..o.o..'],['bass','x.......x.......',.6],['shaker','.o.o.o.o.o.o.o.o',.6],['clap','....o.......o...',.6]],
-   drone:[38,45],mel:{v:'lyre',sc:[62,64,65,67,69,70,72,74],rh:['x.o.x.o.x...o...','x...o.o.x.o.....'],rest:.25}},
-  meso:{bpm:96,n:16,dr:[['doum','x.......x.......'],['tek','..o...o...x.o...'],['riq','o.o.o.o.o.o.o.o.',.5]],
-   drone:[38,45],mel:{v:'lyre',sc:[62,63,65,67,69,70,72,74],rh:['x.o.x...o.o.x...','x...x.o.o...x.o.'],rest:.2}},
-  egypt:{bpm:100,n:16,dr:[['doum','x.....x.x.......'],['tek','..o.......o.o.o.'],['riq','o.o.x.o.o.o.x.o.',.55],['clap','....x.......x...',.4]],
-   drone:[38,45],mel:{v:'oud',sc:[62,63,66,67,69,70,72,74,75],rh:['x.o.o.x.o.o.x...','x...x.o.x.o.o...'],rest:.15},mel2:{v:'ney',sc:[74,75,78,79,81,82,84],rest:.6}},
-  indus:{bpm:84,n:16,dr:[['ge','x.......x...o...'],['na','.oo.xoo..oo.xoo.'],['shaker','o...o...o...o...',.4]],
-   drone:[36,43,48],droneType:'sawtooth',mel:{v:'sitar',sc:[60,61,64,65,67,68,71,72,73,76],rh:['x.o.o.x...x.o...','x...o.o.x.o.o.o.'],rest:.2}},
-  china:{bpm:70,n:16,dr:[['bass','x.......o.......'],['clapper','..o.......o.o...'],['gong','x...............',0,4]],
-   osti:{v:'bell',seq:[62,69,67,74],every:2,vel:.085},mel:{v:'guqin',sc:[62,64,67,69,71,74,76,79],rh:['x...x.....x.x...','x.....x.x...x...'],rest:.25}},
-  andes:{bpm:104,n:16,dr:[['bass','x..o..x.x.......'],['shaker','o.oxo.oxo.oxo.ox',.55],['stick','....x.......x...',.5]],
-   drone:[45,52],mel:{v:'quena',sc:[69,72,74,76,79,81,84],rh:['x.o.x...x.o.x...','x...x.o.o.x.....','x.o.o.x.x.......'],rest:.15}},
-  olmec:{bpm:92,n:16,dr:[['slit','x..x..x.....x...'],['slithi','..o....o.o....o.',.8],['rattle','o.oxo.oxo.oxo.ox',.5],['bass','x.......x.......',.55]],
-   mel:{v:'clay',sc:[64,67,69,71,74,76,79],rh:['x...x.o.x.......','x.o.....x...x...'],rest:.25},conch:4}};
- const ERA={sahelanthropus:'savanna',ardipithecus:'savanna',anamensis:'savanna',afarensis:'savanna',africanus:'savanna',boisei:'savanna',habilis:'savanna',erectus:'savanna',naledi:'savanna',
-  heidelbergensis:'ice',neanderthal:'ice',denisovans:'ice',floresiensis:'island',luzonensis:'island',sapiens:'cave',neolithic:'neolithic',gobek:'neolithic',
-  uruk:'meso',sumer:'meso',egypt:'egypt',indus:'indus',shang:'china',caral:'andes',andes:'andes',olmec:'olmec'};
- function voice(name,t,m,dur,vel,pan){switch(name){
-  case'kalimba':return pluck(t,m,vel,1.4,pan);
-  case'bell':return bellv(t,m,vel*.8,pan);
-  case'flute':return flute(t,m,dur,vel*1.1,pan,.3);
-  case'ney':return flute(t,m,dur,vel*.9,pan,.6);
-  case'quena':return flute(t,m,dur,vel*1.15,pan,.4);
-  case'clay':return flute(t,m-12,dur,vel*1.2,pan,.2);
-  case'lyre':return string(t,m,vel*.9,1.1,pan);
-  case'oud':return string(t,m-12,vel,.7,pan,rnd()<.3);
-  case'sitar':return string(t,m,vel*.85,1.3,pan,rnd()<.5);
-  case'guqin':return string(t,m-12,vel,1.8,pan,rnd()<.4);
-  case'marimba':return marimba(t,m,vel,pan)}}
- function schedStep(t,s,S,sd){
-  const st=s%S.n;
-  if(st===0){bar++;
-   if(S.drone&&bar%2===1)drone(t,S.drone,sd*S.n*2,.03,S.droneType);
-   if(S.conch&&bar%S.conch===1){const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(mtof(52),t);o.frequency.linearRampToValueAtTime(mtof(54),t+1.6);lp.type='lowpass';lp.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.5);g.gain.linearRampToValueAtTime(0,t+2.2);o.connect(lp);lp.connect(g);send(g,.7,-.2);o.start(t);o.stop(t+2.4)}
-   S._rh=rnd()<S.mel.rest?null:pick(S.mel.rh);S._sec=bar%8>=4}
-  for(const [ins,pat,vm,every] of S.dr){if(every>1&&(bar-1)%every!==0)continue;
-   const c=pat[st%pat.length];if(c==='.')continue;const v=(c==='x'?1:.6)*(vm||1)*(.9+rnd()*.2);
-   if(ins==='slithi')P.slit(t,v,.2,true);else if(P[ins])P[ins](t,v)}
-  if(S.osti&&(bar-1)%S.osti.every===0){const q=S.osti.seq,div=S.n===12?1:2;if(st%div===0){const i=st/div;if(i<q.length)voice(S.osti.v,t,q[i],sd*div,S.osti.vel,-.2)}}
-  if(S._rh){const c=S._rh[st];if(c&&c!=='.'){let L=S._rh.length,j=st+1;while(j<L&&S._rh[j]==='.')j++;const dur=(j-st)*sd*.95;
-   const sc=S.mel.sc;let i=melNote==null?Math.floor(sc.length/2):sc.indexOf(melNote);if(i<0)i=Math.floor(sc.length/2);i=Math.max(0,Math.min(sc.length-1,i+pick([-2,-1,-1,0,1,1,2])));melNote=sc[i];
-   voice(S.mel.v,t+(rnd()-.5)*.01,melNote,dur,(c==='x'?.09:.065),.15);
-   if(S.mel2&&S._sec&&c==='x'&&rnd()<.5)voice(S.mel2.v,t,pick(S.mel2.sc),dur*1.6,.05,-.3)}}}
- function tick(){if(!ac||!on)return;while(nextT<ac.currentTime+.35){let S=ST[cur];
-   if(step%S.n===0&&next!==cur){cur=next;S=ST[cur];step=0;melNote=null}
-   const sd=60/S.bpm/(S.n===12?3:4),sw=S.n===16&&step%2===1?sd*.08:0;schedStep(nextT+sw,step,S,sd);nextT+=sd;step++}}
- function style(k){const s=ST[k]?k:(ERA[k]||'ritual');next=s}
+ const LIST={cover:['music/sun.mp3'],journey:['music/home.mp3','music/solace.mp3','music/celestial.mp3','music/sun.mp3']};
+ const VOL=.55,XF=4;   // overall level, cross-fade seconds
+ let ac=null,master=null,on=false,group='cover',idx={cover:0,journey:0},cur=null,timer=null;
+ const CREDIT={zh:'配樂：Scott Buckley〈The Distant Sun〉〈Echoes Of Home〉〈Solace〉〈Celestial〉，CC BY 4.0，取自 Wikimedia Commons',
+  en:'Music: Scott Buckley, "The Distant Sun", "Echoes Of Home", "Solace", "Celestial" (CC BY 4.0, via Wikimedia Commons)'};
+ function ensure(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}catch(e){ac=null}}
+ function voice(src){const a=new Audio();a.src=src;a.preload='auto';a.crossOrigin='anonymous';const v={a,g:null};
+  if(ac){try{const s=ac.createMediaElementSource(a);v.g=ac.createGain();v.g.gain.value=0;s.connect(v.g);v.g.connect(master)}catch(e){v.g=null}}
+  if(!v.g)a.volume=0;return v}
+ function ramp(v,to,sec){if(v.g){const t=ac.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(to,t+sec)}
+  else{const from=v.a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/(sec*1000));v.a.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(st)};st()}}
+ function play(src){const old=cur;const v=voice(src);cur=v;v.a.addEventListener('ended',()=>{if(cur===v)advance()});v.a.play().catch(()=>{});ramp(v,1,XF);
+  if(old){ramp(old,0,XF);setTimeout(()=>{old.a.pause();old.a.src=''},XF*1000+200)}}
+ function advance(){const L=LIST[group];idx[group]=(idx[group]+1)%L.length;play(L[idx[group]])}
+ // start the next track a little before this one ends, so they overlap instead of leaving a gap
+ function tick(){if(!on||!cur)return;const a=cur.a;if(a.duration&&a.currentTime>a.duration-XF-.3&&!cur.next){cur.next=1;advance()}}
+ function style(k){const g=(k==='ritual'||k==='cover')?'cover':'journey';if(g===group)return;group=g;if(on)play(LIST[group][idx[group]])}
  function set(v,save){on=v;if(save)try{localStorage.setItem('evo-music',v?'on':'off')}catch(e){}
   document.querySelectorAll('.musbtn').forEach(b=>{b.setAttribute('aria-pressed',String(v));b.classList.toggle('on',v)});
-  if(v){try{if(!ac)build();ac.resume();const t=ac.currentTime;if(nextT<t){nextT=t+.12;step=0}out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.75,t+2);
-    if(!timer)timer=setInterval(tick,90);tick()}catch(e){on=false}}
-  else if(ac){const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.8)}}
+  ensure();if(ac&&ac.state==='suspended')ac.resume();
+  if(v){if(!cur)play(LIST[group][idx[group]]);else cur.a.play().catch(()=>{});
+   if(ac){const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(VOL,t+2.5)}
+   else if(cur&&!cur.g)ramp(cur,VOL,2.5);
+   if(!timer)timer=setInterval(tick,500)}
+  else{if(ac){const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1.2)}else if(cur)ramp(cur,0,1.2);
+   const c=cur;setTimeout(()=>{if(!on&&c)c.a.pause()},1300)}}
  function pref(){try{return localStorage.getItem('evo-music')}catch(e){return null}}
  const EV=['pointerdown','keydown','touchend'];
  function first(e){if(e.target&&e.target.closest&&e.target.closest('.musbtn'))return;EV.forEach(t=>removeEventListener(t,first,true));if(pref()!=='off'&&!on)set(true)}
  EV.forEach(t=>addEventListener(t,first,true));
- document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+ document.addEventListener('visibilitychange',()=>{if(!cur)return;if(document.hidden)cur.a.pause();else if(on)cur.a.play().catch(()=>{})});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.musbtn');if(!b)return;e.preventDefault();set(!on,true)});
- return{set,style,get on(){return on},get current(){return next},get ctx(){return ac},get node(){return out}};
+ function credit(){const t=CREDIT[typeof lang!=='undefined'&&lang==='en'?'en':'zh'];document.querySelectorAll('.mcred').forEach(e=>e.textContent=t);document.querySelectorAll('.musbtn').forEach(b=>b.title=t)}
+ setTimeout(credit,0);
+ {const c=document.getElementById('cover');if(c&&c.hidden)group='journey'}   // opened straight onto a page (link with #key)
+ return{set,style,credit,get on(){return on},get playing(){return cur?{src:cur.a.src,t:cur.a.currentTime,paused:cur.a.paused}:null}};
 })();
 window.MUS=MUS;
 }</script>
