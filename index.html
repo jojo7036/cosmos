@@ -271,7 +271,7 @@ body.mob #zoomG{gap:8px}body.mob #zoomG button{min-width:44px;min-height:44px;fo
   </ul>
 </section>
 
-<script>var APPV='21',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='22',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -1224,7 +1224,7 @@ const fmtN=n=>n>=1e8?trim(n/1e8)+' 億':n>=1e4?trim(n/1e4)+' 萬':n<1?String(+n.
 function fmtD(m){const a=Math.abs(m);if(a<1e3)return Math.round(a)+' 公尺';if(a<1e10)return fmtN(a/1e3)+' 公里';if(a<3e15)return fmtN(a/AU)+' AU';return fmtN(a/LY)+' 光年'}
 function fmtT(s){if(s<60)return s.toFixed(s<1?3:1)+' 秒';if(s<3600)return(s/60).toFixed(1)+' 分鐘';if(s<172800)return(s/3600).toFixed(2)+' 小時';if(s<YR)return(s/86400).toFixed(1)+' 天';return fmtN(s/YR)+' 年'}
 let sel=null;
-function hud(){const d=10**logd;detectLevel();$('#read').textContent=`鏡頭距${tgt.n.replace(/（.*）/,'')} ${fmtD(d)} · 10^${logd.toFixed(1)} 公尺 · 光需 ${fmtT(d/C)}`;
+function hud(){const d=10**logd;detectLevel();const rdN=(()=>{if(!tgt.vis||tgt===earthO||tgt===sunO||d<=tgt.vis[1]*3)return tgt.n;const p=tgt.pos();if(len(sub(p,ST.ea))<2e9)return '地球';if(len(p)<2e14)return '太陽';return tgt.n})();$('#read').textContent=`鏡頭距${rdN.replace(/（.*）/,'')} ${fmtD(d)} · 10^${logd.toFixed(1)} 公尺 · 光需 ${fmtT(d/C)}`;
  $('#date').textContent=new Date(sim).toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
  const left=TL-Date.now();if(left>0){const s=left/1e3|0;$('#v1T').textContent=`還有 ${s/86400|0} 天 ${String((s%86400)/3600|0).padStart(2,'0')}:${String((s%3600)/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}else $('#v1T').textContent='已跨越 1 光日';
  if(sel&&$('#info').classList.contains('open')){const dist=len(sub(sel.pos(),ST.ea));$('#iLive').textContent=sel.ring?`距太陽 ${sel.ring[0]}–${sel.ring[1]} AU · 陽光約需 ${fmtT(sel.ring[0]*AU/C)}–${fmtT(sel.ring[1]*AU/C)}`:sel===earthO?'所有距離從這裡量起':`距地球 ${fmtD(dist)} · 光行時間 ${fmtT(dist/C)}`}}
