@@ -47,7 +47,7 @@ button.on{background:rgba(236,240,247,.92);color:#0b1020;border-color:rgba(236,2
 #chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;scroll-behavior:smooth}
 #chips::-webkit-scrollbar{display:none}@media(min-width:700px) and (min-height:600px){#chips{flex-wrap:wrap;overflow:visible;justify-content:center;gap:5px}#chips button{font-size:13px;padding:5px 10px}}
 #chips button{white-space:nowrap;flex:none;font-size:14px;transition:background .25s,color .25s}
-.cg button.sub{margin-left:-3px;border-left:2px solid rgba(255,207,133,.55)}#backMW{margin-left:8px;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,207,133,.16);color:#ffd9a0;border:1px solid rgba(255,207,133,.45);cursor:pointer;white-space:nowrap}#backMW[hidden]{display:none}#fold{white-space:nowrap}
+.cg button.sub{margin-left:-3px;border-left:2px solid rgba(255,207,133,.55)}#backMW{margin-left:8px;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,207,133,.16);color:#ffd9a0;border:1px solid rgba(255,207,133,.45);cursor:pointer;white-space:nowrap}#backMW[hidden],#diveB[hidden]{display:none}#diveB{margin-left:6px;font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,120,40,.22);color:#ffd2a8;border:1px solid rgba(255,150,80,.6);cursor:pointer;white-space:nowrap;font-weight:600}body.vr #diveB{display:none}#dive{display:none}body.diving #dive{display:block}body.diving #top,body.diving #side,body.diving #bot,body.diving #dock,body.diving #cred,body.diving #pv,body.diving .sheet,body.diving #sct,body.diving #szs,body.diving #zoomG,body.diving #dwT,body.diving #tcap,body.diving #ov{display:none!important}#dvC{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);width:min(640px,calc(100% - 32px));text-align:center;font-size:17px;line-height:1.6;color:#f3efe8;text-shadow:0 1px 10px #000,0 0 3px #000;z-index:8;pointer-events:none}#dvR{position:fixed;left:16px;top:max(14px,env(safe-area-inset-top));font-size:13px;color:#ffd9a0;font-variant-numeric:tabular-nums;z-index:8;text-shadow:0 1px 6px #000;pointer-events:none;max-width:calc(100% - 120px)}#dvX{position:fixed;right:14px;top:max(10px,env(safe-area-inset-top));z-index:9;font-size:14px;padding:0 14px;background:rgba(8,11,19,.55)}#dvEnd{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:10px;z-index:9}#dvEnd[hidden]{display:none}#dvEnd{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px)}#dvNasa{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:#ffd9a0;text-decoration:none;font-size:15px}#dvN{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:11px;color:rgba(233,237,245,.5);white-space:nowrap;z-index:8;pointer-events:none}@media(max-width:600px){#dvC{font-size:15px;bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}#dvN{font-size:10px;white-space:normal;width:calc(100% - 24px);text-align:center}}#fold{white-space:nowrap}
 #sumD[hidden],#dkClk[hidden]{display:none}body.sumon #dockB{display:none}#sumD h2{margin:12px 0 10px;text-align:center;font-size:22px;letter-spacing:.06em;color:#fff}#sumBk{font-size:13px;padding:5px 12px;border-radius:999px;min-height:32px}#sumD .sumL button.on{background:rgba(255,207,133,.12)}#sumD .sumL .a{font-size:15px}#sumD .sumL .b{font-size:19px}#sumD .sumL button{gap:10px;padding:7px 4px}body.dkB #sumD h2{font-size:18px;margin:6px 0}body.dkB #sumD .sumL button{padding:4px 2px}#tele{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#tele h3{margin:0 0 8px;font-size:13px;color:var(--dim);font-weight:500;letter-spacing:.04em}#teleB{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#teleB button{font-size:13px;padding:5px 10px}#teleB button.on{background:var(--acc,#7cc7ff);color:#0b1220}#tele #v1{width:100%;display:block}#dkClk{margin:0 0 10px}#dkClk #clock{width:100%}#chips .pl,#chips .mws{display:none}body.solar #chips .pl,body.mwsub #chips .mws{display:inline-block}body.sumon #dock{z-index:60;background:rgba(8,11,19,.94)}body.sumon #tele{display:none}#chips,#chips .cg{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center}#chips{overflow-x:auto!important;overflow-y:hidden;max-width:100%;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}#chips .cg{gap:4px!important;padding-right:28px}#chips button{min-height:30px!important;padding:3px 10px!important;font-size:13px!important;border-radius:999px}#chipW{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;justify-content:center}#chipW #chips{flex:0 1 auto;min-width:0;margin:0}.cgt{flex:none;min-height:30px;padding:3px 12px;font-size:13px;border-radius:999px;background:rgba(40,30,12,.9);color:#ffd9a0;border:1px solid rgba(255,207,133,.5);font-weight:700;cursor:pointer;white-space:nowrap}.cgt span{font-size:10px;opacity:.8}.cgt.on{background:#f2c77e;color:#1a1206}@media(min-width:700px) and (min-height:600px){#chips button{min-height:34px;padding:4px 10px}#chips .cg{gap:4px}}
 .sumC{position:relative;max-width:560px;width:100%;padding:26px 22px 18px;border-radius:20px;background:radial-gradient(circle at 50% 45%,rgba(255,190,110,.10),rgba(8,10,18,.92) 62%);border:1px solid rgba(255,207,133,.25);box-shadow:0 0 80px rgba(255,170,80,.12)}
 .sumC h2{margin:0 0 14px;text-align:center;font-size:28px;letter-spacing:.06em;color:#fff}
@@ -167,7 +167,7 @@ body.mob #zoomG{gap:8px}body.mob #zoomG button{min-width:44px;min-height:44px;fo
 
 <div id="top" class="glass">
   <h1><span>地球視角 · 3D 宇宙尺度漫遊</span><button id="fold" aria-label="收合或展開說明欄">收合</button></h1>
-  <div id="lvl"><b id="lvName">—</b><span id="lvBd" class="bd c">—</span><button id="backMW" hidden>← 回到銀河系</button></div>
+  <div id="lvl"><b id="lvName">—</b><span id="lvBd" class="bd c">—</span><button id="backMW" hidden>← 回到銀河系</button><button id="diveB" hidden>墜入黑洞 ▶</button></div>
   <div id="read">—</div>
   <p id="blurb"></p>
   <p id="cont"></p>
@@ -206,6 +206,7 @@ body.mob #zoomG{gap:8px}body.mob #zoomG button{min-width:44px;min-height:44px;fo
 </div>
 
 <div id="dwT"></div>
+<div id="dive" aria-live="polite"><div id="dvR"></div><button id="dvX" class="glass">✕ 離開</button><div id="dvC"></div><div id="dvEnd" hidden><button id="dvAg" class="glass">↺ 再看一次</button><button id="dvOut" class="glass on">回到黑洞外</button><a id="dvNasa" class="glass" href="https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_BH_Plunge_Rectilinear_2160x1080_30.mp4" target="_blank" rel="noopener">看 NASA 原始影片 ↗</a></div><div id="dvN">即時計算的模擬（光線依廣義相對論彎曲）；主題參考 NASA Goddard Space Flight Center 2024 年「墜入黑洞」視覺化</div></div>
 <div id="cred">行星貼圖來源：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>；使用授權：<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>；原圖檔未修改，畫面中另加光照與動態效果。銀河系示意圖：NASA/JPL-Caltech/R. Hurt (SSC/Caltech)。</div>
 <div id="szs" class="glass"><div class="st">真實大小比例（直徑）· 太陽是地球的 109 倍、木星的 9.7 倍</div><canvas id="szc"></canvas></div>
 <div id="tcap"><div class="a" id="tcN"></div><div class="b" id="tcS"></div></div>
@@ -270,7 +271,7 @@ body.mob #zoomG{gap:8px}body.mob #zoomG button{min-width:44px;min-height:44px;fo
   </ul>
 </section>
 
-<script>var APPV='20',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='21',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -418,35 +419,47 @@ if(uT==2)col*=.62+.38*pow(mu,.45);
 float rim=pow(1.-mu,3.);float wrap=smoothstep(-.08,.35,dot(n,L));vec3 c=col*(.035+wrap)+spec+uAtm*rim*(.15+lam);
 if(uT==0){vec3 t=tx(uv).rgb;float land=1.-smoothstep(.08,.22,t.b-t.r);float city=smoothstep(.5,.72,fbm(p*160.))*smoothstep(.4,.55,fbm(p*18.+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));float night=1.-smoothstep(-.12,.05,dot(n,L));c+=night*(t*.22+vec3(1.,.72,.38)*city*1.6);}
 o=vec4(c,1.);}`);
-const P_BH=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;out vec3 vP;flat out vec3 vC;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);vC=c.xyz;c.xy+=aQ*uS;vP=c.xyz;gl_Position=uP*c;}`,
-NOISE+`in vec2 vQ;in vec3 vP;flat in vec3 vC;uniform float uT,uA,uR,uW,uS;uniform vec3 uN;out vec4 o;
-const float RIN=3.,ROUT=24.,RB=28.;
-vec4 dsk(vec3 P,vec3 n,vec3 e1,vec3 e2,vec3 rd){float r=length(P);if(r<RIN-.4||r>ROUT)return vec4(0.);
- float ph=atan(dot(P,e2),dot(P,e1));float w=ph-uT*.35*pow(RIN/r,1.5);vec2 cw=vec2(cos(w),sin(w));
+const BHCORE=NOISE+`const float RIN=3.,ROUT=24.,RB=28.;uniform float uT;vec3 gN,gE1,gE2;
+void setN(vec3 n){gN=normalize(n);gE1=cross(gN,vec3(0.,0.,1.));gE1=length(gE1)<1e-3?vec3(1.,0.,0.):normalize(gE1);gE2=cross(gN,gE1);}
+vec4 dsk(vec3 P,vec3 rd){float r=length(P);if(r<RIN-.4||r>ROUT)return vec4(0.);
+ float ph=atan(dot(P,gE2),dot(P,gE1));float w=ph-uT*.35*pow(RIN/r,1.5);vec2 cw=vec2(cos(w),sin(w));
  float s=.35+.8*fbm(vec3(cw*1.5,r*1.6))+.9*fbm(vec3(cw*3.,r*9.));s=pow(max(s,0.),1.6);
  float fil=.6+.4*sin(r*9.+fbm(vec3(cw*2.,r*.6))*8.);fil*=.7+.3*sin(r*21.+fbm(vec3(cw*3.,r*1.5))*10.);
  float spk=smoothstep(.6,.9,fbm(vec3(cw*12.,r*5.)))*1.2;
  float ed=smoothstep(RIN-.4,RIN+.6,r)*(1.-smoothstep(ROUT*.35,ROUT,r));
  float I=pow(RIN/r,.95)*ed;
- vec3 vdir=normalize(cross(n,P));float be=.55*sqrt(.5/r);float D=1./(1.-be*dot(vdir,-rd));D=clamp(D,.55,1.9);float g=sqrt(max(1.-1./r,.05));
+ vec3 vdir=normalize(cross(gN,P));float be=.55*sqrt(.5/r);float D=1./(1.-be*dot(vdir,-rd));D=clamp(D,.55,1.9);float g=sqrt(max(1.-1./r,.05));
  float L=I*(s*(.55+.7*fil)+spk)*pow(D,2.2)*g;
  float t=clamp(L*.55*D,0.,1.);
  vec3 c=mix(vec3(.55,.12,.02),vec3(1.,.5,.13),smoothstep(0.,.45,t));c=mix(c,vec3(1.,.86,.6),smoothstep(.4,1.,t));
  float a=clamp((.15+.6*s)*ed*pow(RIN/r,.6),0.,.85);
  return vec4(c*L*5.,a);}
-void main(){float k=uS/uR;vec3 ro=-vC/k;vec3 rd=normalize(vP);vec3 n=normalize(uN);
- vec3 e1=cross(n,vec3(0.,0.,1.));e1=length(e1)<1e-3?vec3(1.,0.,0.):normalize(e1);vec3 e2=cross(n,e1);
- float bq=dot(ro,rd),cq=dot(ro,ro)-RB*RB,hq=bq*bq-cq;vec3 col=vec3(0.);float acc=0.;float h2=1e4;
- if(hq>0.){float t0=max(0.,-bq-sqrt(hq));vec3 x=ro+rd*t0,v=rd;vec3 hv=cross(x,v);h2=dot(hv,hv);float sd=dot(x,n);
-  for(int i=0;i<160;i++){float r=length(x);float dt=clamp(.075*r,.02,4.)*(r<4.?.6:1.);
-   float r2=r*r;vec3 acl=-1.5*h2*x/(r2*r2*r);v+=acl*dt;vec3 xn=x+v*dt;float sn=dot(xn,n);
-   if(sd*sn<0.){float f=sd/(sd-sn);vec3 P=mix(x,xn,f);vec4 dc=dsk(P,n,e1,e2,normalize(v));col+=(1.-acc)*dc.rgb;acc+=(1.-acc)*dc.a;if(acc>.985)break;}
-   x=xn;sd=sn;r=length(x);
-   if(r<1.){acc=1.;break;}
-   if(r>RB&&dot(x,v)>0.)break;}}
- float bi=sqrt(h2);col+=vec3(1.,.55,.18)*.22*exp(-max(bi-2.6,0.)/2.2)*step(2.6,bi)*(1.-acc*.5)+vec3(1.,.86,.62)*(exp(-pow((bi-2.625)/.014,2.))*1.3+exp(-pow((bi-2.66)/.1,2.))*.22)*(1.-acc*.6);
- col=vec3(1.)-exp(-col*1.4);
- float ed=1.-smoothstep(.82,1.,length(vQ));o=vec4(col*ed*uA,acc*ed*uA);}`);
+vec4 trace(vec3 x,vec3 v,float RBX,out vec3 vo,out float bi){vec3 hv=cross(x,v);float h2=dot(hv,hv);bi=sqrt(h2);float sd=dot(x,gN);vec3 col=vec3(0.);float acc=0.;
+ for(int i=0;i<220;i++){float r=length(x);float dt=clamp(.075*r,.02,40.)*(r<4.?.6:1.);
+  float r2=r*r;v+=-1.5*h2*x/(r2*r2*r)*dt;vec3 xn=x+v*dt;float sn=dot(xn,gN);
+  if(sd*sn<0.){float f=sd/(sd-sn);vec3 P=mix(x,xn,f);vec4 dc=dsk(P,normalize(v));col+=(1.-acc)*dc.rgb;acc+=(1.-acc)*dc.a;if(acc>.985)break;}
+  x=xn;sd=sn;r=length(x);
+  if(r<1.){acc=1.;break;}
+  if(r>RBX&&dot(x,v)>0.)break;}
+ vo=normalize(v);return vec4(col,acc);}
+vec3 glow(float bi,float acc){return vec3(1.,.55,.18)*.22*exp(-max(bi-2.6,0.)/2.2)*step(2.6,bi)*(1.-acc*.5)+vec3(1.,.86,.62)*(exp(-pow((bi-2.625)/.014,2.))*1.3+exp(-pow((bi-2.66)/.1,2.))*.22)*(1.-acc*.6);}`;
+const P_BH=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;out vec3 vP;flat out vec3 vC;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);vC=c.xyz;c.xy+=aQ*uS;vP=c.xyz;gl_Position=uP*c;}`,
+BHCORE+`in vec2 vQ;in vec3 vP;flat in vec3 vC;uniform float uA,uR,uW,uS;uniform vec3 uN;out vec4 o;
+void main(){float k=uS/uR;vec3 ro=-vC/k;vec3 rd=normalize(vP);setN(uN);
+ float bq=dot(ro,rd),cq=dot(ro,ro)-RB*RB,hq=bq*bq-cq;vec4 cc=vec4(0.);float bi=1e4;vec3 vo;
+ if(hq>0.){float t0=max(0.,-bq-sqrt(hq));cc=trace(ro+rd*t0,rd,RB,vo,bi);}
+ vec3 col=cc.rgb+glow(bi,cc.a);col=vec3(1.)-exp(-col*1.4);
+ float ed=1.-smoothstep(.82,1.,length(vQ));o=vec4(col*ed*uA,cc.a*ed*uA);}`);
+/* fall-into-the-black-hole flight: full screen, camera in black-hole units (Schwarzschild radius = 1), sky lensed too */
+const P_DIVE=lazy(`layout(location=0) in vec2 aQ;out vec2 vQ;void main(){vQ=aQ;gl_Position=vec4(aQ,0.,1.);}`,
+BHCORE+`in vec2 vQ;uniform vec3 uPos,uRt,uUp,uFw;uniform float uTan,uAsp,uFade;out vec4 o;
+vec3 sky(vec3 d){vec3 c=vec3(0.);for(int k=0;k<2;k++){float sc=k==0?120.:300.;vec3 p=d*sc;vec3 i=floor(p);float h=h3(i);if(h>.975){vec3 f=fract(p)-.5;c+=exp(-dot(f,f)*30.)*(h-.975)*(k==0?110.:55.)*mix(vec3(1.,.82,.62),vec3(.72,.82,1.),h3(i+3.));}}
+ float b=dot(d,normalize(vec3(.35,-.55,.76)));c+=vec3(.55,.45,.38)*.16*exp(-b*b*12.)*(.35+fbm(d*7.));return c;}
+void main(){setN(vec3(0.,0.,1.));vec3 rd=normalize(uFw+vQ.x*uTan*uAsp*uRt+vQ.y*uTan*uUp);vec3 x=uPos;float r0=length(x);vec3 col;
+ float bq=dot(x,rd),hq=bq*bq-(r0*r0-RB*RB);
+ if(r0>RB&&(hq<0.||bq>0.))col=sky(rd);
+ else{if(r0>RB)x+=rd*(-bq-sqrt(hq));vec3 vo;float bi;vec4 cc=trace(x,rd,max(RB,r0+1.),vo,bi);col=cc.rgb+(1.-cc.a)*sky(vo)+glow(bi,cc.a)*smoothstep(4.,8.,r0);}
+ col=vec3(1.)-exp(-col*1.4);o=vec4(col*(1.-uFade),1.);}`);
 const P_GLW=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uV,uP;uniform vec3 uC;uniform float uS;out vec2 vQ;void main(){vQ=aQ;vec4 c=uV*vec4(uC,1.);c.xy+=aQ*uS;gl_Position=uP*c;}`,
 `in vec2 vQ;uniform float uA;out vec4 o;void main(){float r=length(vQ)*16.;float I=pow(1.+r*r/9.,-1.6)*(1.-smoothstep(10.,16.,r))+.6*exp(-r*r/.3);o=vec4(vec3(1.,.78,.52)*I*uA,1.);}`);
 const P_GCD=lazy(`layout(location=0) in vec2 aQ;uniform mat4 uMVP;uniform float uE;out vec2 vP;void main(){vP=aQ*uE;gl_Position=uMVP*vec4(vP,0.,1.);}`,
@@ -910,10 +923,10 @@ const chips=$('#chips');chips.addEventListener('wheel',e=>{if(chips.scrollWidth>
 const SCT={moon:['地球到月球：38 萬公里','光只要 1.3 秒'],oort:['歐特雲外緣：約 1.6 光年','太陽系最外圍的冰質彗核雲（示意）'],stars:['最近的恆星：4.24 光年','光要走 4 年 3 個月'],milkyway:['銀河系：直徑 10 萬光年','1,000～4,000 億顆恆星'],localgroup:['仙女座星系：254 萬光年外','本星系群：100 多個星系・直徑約 1,000 萬光年'],virgo:['室女座超星系團','本星系群只在它的邊緣・直徑約 1.1 億光年'],laniakea:['拉尼亞凱亞超星系團','5.2 億光年・約 10 萬個星系'],universe:['可觀測宇宙：直徑 930 億光年','宇宙年齡約 138 億年']};let SCTT=0;
 function showSct(id){const t=SCT[id],e=$('#sct');if(!t||IMM){e.classList.remove('on');return}e.innerHTML=`<span class="tg">實際</span><b>${t[0]}</b><i>${t[1]}</i>`;let r=null;if(innerWidth>=700&&document.body.classList.contains('dkR')){const b=$('#dock').getBoundingClientRect();if(b.width>50)r=b}e.style.left=((r&&r.left>innerWidth*.4?r.left:innerWidth)/2)+'px';e.classList.add('on');clearTimeout(SCTT);SCTT=setTimeout(()=>e.classList.remove('on'),5200)}
 let cur=null;
-function setLevel(p){if(cur===p)return;cur=p;if(VIEW&&VIEWI<0&&VIEWK&&VIEWK!==p.body){if(p.body&&!fly)openBody(p.body,true);else if(!fly)closePhoto()}$('#lvName').textContent=p.n;$('#backMW').hidden=p.id!=='sgra';{const id=p.id;clearInterval(window.__sctW);$('#sct').classList.remove('on');window.__sctW=setInterval(()=>{if(cur&&cur.id!==id){clearInterval(window.__sctW);return}if(!fly){clearInterval(window.__sctW);showSct(id)}},200)}if(p.id==='universe'&&!window.__sumShown&&!fly){window.__sumShown=1;setTimeout(()=>{if(cur&&cur.id==='universe')openSum()},1800)}const b=$('#lvBd');b.className='bd '+p.k;b.textContent=BD[p.k];$('#blurb').textContent=p.txt;$('#cont').innerHTML='<b>包含</b>'+p.cont;
+function setLevel(p){if(cur===p)return;cur=p;if(VIEW&&VIEWI<0&&VIEWK&&VIEWK!==p.body){if(p.body&&!fly)openBody(p.body,true);else if(!fly)closePhoto()}$('#lvName').textContent=p.n;$('#backMW').hidden=$('#diveB').hidden=p.id!=='sgra';{const id=p.id;clearInterval(window.__sctW);$('#sct').classList.remove('on');window.__sctW=setInterval(()=>{if(cur&&cur.id!==id){clearInterval(window.__sctW);return}if(!fly){clearInterval(window.__sctW);showSct(id)}},200)}if(p.id==='universe'&&!window.__sumShown&&!fly){window.__sumShown=1;setTimeout(()=>{if(cur&&cur.id==='universe')openSum()},1800)}const b=$('#lvBd');b.className='bd '+p.k;b.textContent=BD[p.k];$('#blurb').textContent=p.txt;$('#cont').innerHTML='<b>包含</b>'+p.cont;
  solSub(p.id);$('#teleB').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.id===p.id));chips.querySelectorAll('button').forEach(x=>{const on=x.dataset.id===p.id;x.classList.toggle('on',on);if(on){const l=x.offsetLeft-chips.clientWidth/2+x.offsetWidth/2;chips.scrollTo({left:l,behavior:'smooth'})}})}
 let lockO=null;
-function showLock(o){cur=null;$('#backMW').hidden=o!==bhO;try{solSub(chipFor(o))}catch(e){}$('#lvName').textContent='鎖定：'+o.n;const b=$('#lvBd');b.className='bd '+o.kind;b.textContent=BD[o.kind];$('#blurb').textContent=o.info[0]||'';$('#cont').innerHTML=o.info.length>1?'<b>說明</b>'+o.info.slice(1).join('；'):'';{const id=chipFor(o);chips.querySelectorAll('button').forEach(x=>{const on=x.dataset.id===id;if(x.classList.contains('on')!==on){x.classList.toggle('on',on);if(on){const l=x.offsetLeft-chips.clientWidth/2+x.offsetWidth/2;chips.scrollTo({left:l,behavior:'smooth'})}}})}}
+function showLock(o){cur=null;$('#backMW').hidden=$('#diveB').hidden=o!==bhO;try{solSub(chipFor(o))}catch(e){}$('#lvName').textContent='鎖定：'+o.n;const b=$('#lvBd');b.className='bd '+o.kind;b.textContent=BD[o.kind];$('#blurb').textContent=o.info[0]||'';$('#cont').innerHTML=o.info.length>1?'<b>說明</b>'+o.info.slice(1).join('；'):'';{const id=chipFor(o);chips.querySelectorAll('button').forEach(x=>{const on=x.dataset.id===id;if(x.classList.contains('on')!==on){x.classList.toggle('on',on);if(on){const l=x.offsetLeft-chips.clientWidth/2+x.offsetWidth/2;chips.scrollTo({left:l,behavior:'smooth'})}}})}}
 function solSub(id){document.body.classList.toggle('solar',SOLID.has(id));document.body.classList.toggle('mwsub',id==='milkyway'||id==='sgra')}
 function chipFor(o){if(o===hstO)return'hst';if(PR[0]&&o===PR[0].o)return'voy';if(o===moonO)return'moon';if(len(sub(o.pos(),earthO.pos()))<2e9)return'moon';const sp=PRE.find(p=>p.sp&&p.t()===o);if(sp)return sp.id;const dist=len(sub(o.pos(),earthO.pos()));let best=null;for(const p of PRE){if(p.sp||p.id==='taiwan'||p.id==='earth'||p.id==='moon')continue;if(p.d>=dist&&(!best||p.d<best.d))best=p}return best?best.id:'universe'}
 function detectLevel(){if(fly)return;if(lockO){if(tgt===lockO&&logd<Math.log10(lockO.fd||lockO.R*4)+2.2){showLock(lockO);return}lockO=null}{const near=p=>{const c=p.t();return c===tgt||len(sub(c.pos(),tgt.pos()))<p.d*.6};if(tgt&&tgt.info&&tgt!==earthO&&!PRE.some(p=>!p.sp&&p.t()===tgt)&&!PRE.some(p=>near(p)&&Math.abs(Math.log10(p.d)-logd)<1.2)){showLock(tgt);return}}let best=null,bd=1e9;const cd=cur?Math.abs(Math.log10(cur.d)-logd)-(cur.sp&&cur.t()===tgt?1:0):1e9;for(const p of PRE){const dl=Math.abs(Math.log10(p.d)-logd);{const c=p.t();if(c!==tgt&&len(sub(c.pos(),tgt.pos()))>=p.d*.6)continue}if(p.sp){if(p.t()===tgt&&dl<.9&&dl<bd){bd=dl-1;best=p}continue}if(dl<bd){bd=dl;best=p}}if(best&&best!==cur&&bd<cd-.12)setLevel(best)}
@@ -1059,8 +1072,24 @@ function render(now){
  shell(ID,5e6*LY,lgO.pos(),[.6,.7,1],.1*fade(d,2e22,2e24));
  shell(ID,45.7*GLY,ST.ea,[1,1,1],.32*fade(d,1e26,1e28),1);
  gl.depthMask(true);gl.disable(gl.BLEND);
- post();if(render.bhLate){render.bhLate();render.bhLate=null}if(!XRV)labels();
+ post();if(render.bhLate){render.bhLate();render.bhLate=null}if(DIVE&&!XRV)drawDive(now);else if(!XRV)labels();
 }
+/* ---------- fall into the black hole ---------- */
+let DIVE=null;const DVK=[[0,300,22],[12,60,17],[24,14,11],[33,5.5,8],[39,2.6,6],[43,1.3,5],[45,.97,5],[47,.75,5]],DVT=47,DVX=45;
+const DVC=[[0,'開始接近人馬座 A*：約 400 萬倍太陽質量的黑洞'],[5,'越靠近，重力把光線彎得越厲害：吸積盤背面的光被彎到黑洞上方和下方'],[15,'背景的星光也被扭曲：靠近黑洞的星星會被拉成弧形，甚至出現兩個影像'],[25,'快到吸積盤內緣了，氣體在這裡以接近光速繞著黑洞轉'],[33,'越過光子環附近：光線在這裡能繞著黑洞轉圈，外面的天空被擠成越來越小的一圈'],[40,'即將穿越事件視界，從這裡開始，連光也逃不出去'],[DVX,'已在事件視界之內。外面的人永遠看不到我們越過這條線；對這麼大的黑洞，越過時潮汐力還不會把人拉長']];
+function divePose(t){t=Math.max(0,Math.min(DVT,t));let i=0;while(i<DVK.length-2&&t>DVK[i+1][0])i++;const a=DVK[i],b=DVK[i+1],f=(t-a[0])/(b[0]-a[0]),e=f*f*(3-2*f),
+ r=Math.exp(Math.log(a[1])*(1-e)+Math.log(b[1])*e),el=(a[2]*(1-e)+b[2]*e)*D,az=.5+t*.035+t*t*.0016,
+ pos=[r*Math.cos(el)*Math.cos(az),r*Math.cos(el)*Math.sin(az),r*Math.sin(el)],toC=nrm(mul(pos,-1)),tan=nrm([-Math.sin(az),Math.cos(az),0]),
+ k=Math.max(0,Math.min(1,(7-r)/5.5)),m=Math.max(0,Math.min(1,(2.3-r)/1.3)),fw=nrm(add(add(mul(toC,1-k*.8),mul(tan,k*1.05)),mul(toC,-m*1.1)));return{r,pos,fw}}
+function drawDive(now){const t=(now-DIVE.t0)/1e3,p=divePose(t),rt=nrm(cross(p.fw,[0,0,1])),up=cross(rt,p.fw);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+ gl.useProgram(P_DIVE.p);const u=P_DIVE.u;gl.uniform3fv(u.uPos,p.pos);gl.uniform3fv(u.uRt,rt);gl.uniform3fv(u.uUp,up);gl.uniform3fv(u.uFw,p.fw);gl.uniform1f(u.uTan,Math.tan(34*D));gl.uniform1f(u.uAsp,gl.drawingBufferWidth/gl.drawingBufferHeight);gl.uniform1f(u.uT,now/1e3);gl.uniform1f(u.uFade,Math.max(0,Math.min(1,(t-DVX+.6)/1.6)));
+ gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ let c='';for(const k of DVC)if(t>=k[0])c=k[1];if(c!==DIVE.c){DIVE.c=c;$('#dvC').textContent=c}
+ const km=p.r*RS_BH/1e3,rd=t>=DVX?'事件視界之內':'距黑洞中心 '+(km>=1e8?(km/1e8).toFixed(1)+' 億公里':Math.round(km/1e4).toLocaleString()+' 萬公里')+'（'+(p.r<10?p.r.toFixed(2):Math.round(p.r))+' 倍事件視界半徑）';$('#dvR').textContent=rd;
+ $('#dvEnd').hidden=t<DVT-.5}
+function startDive(){if(XRS)return;closeAll();if(VIEW)closePhoto();if(TOUR)stopTour();DIVE={t0:performance.now(),c:''};document.body.classList.add('diving');$('#dvEnd').hidden=true;if(FBS)FBS.fresh=1}
+function endDive(){DIVE=null;document.body.classList.remove('diving');if(FBS)FBS.fresh=1;go('sgra',true)}
 /* ---------- labels ---------- */
 function proj(p){const r=mul(sub(p,eye),1/dd),c=[0,1,2,3].map(i=>PV[i]*r[0]+PV[4+i]*r[1]+PV[8+i]*r[2]+PV[12+i]);if(c[3]<=1e-9)return null;return[(c[0]/c[3]*.5+.5)*W,(.5-c[1]/c[3]*.5)*H,c[3]]}
 function guides(d){const o2=oc;o2.save();const px=(p,R)=>{const s=proj(p);return s?[s,R/dd*focal/DPR/s[2]]:null};
@@ -1122,7 +1151,7 @@ $('#chipW .cgt').addEventListener('click',()=>{$('#sumD').hidden?openSum():close
 function closeSum(){document.body.classList.remove('sumon');$('#sumD').hidden=true;$('#dkT').textContent='說明';$('#chipW .cgt').classList.remove('on')}
 $('#sumD').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){$('#sumD .sumL').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));location.hash==='#'+b.dataset.go?go(b.dataset.go):location.hash=b.dataset.go;return}if(e.target.closest('#sumBk'))closeSum()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sumD').hidden)closeSum()});
-$('#sch').addEventListener('click',()=>setSch(!SCH));$('#backMW').addEventListener('click',e=>{e.stopPropagation();location.hash==='#milkyway'?go('milkyway'):location.hash='milkyway'});
+$('#sch').addEventListener('click',()=>setSch(!SCH));$('#diveB').addEventListener('click',e=>{e.stopPropagation();startDive()});$('#dvX').addEventListener('click',endDive);$('#dvOut').addEventListener('click',endDive);$('#dvAg').addEventListener('click',startDive);$('#backMW').addEventListener('click',e=>{e.stopPropagation();location.hash==='#milkyway'?go('milkyway'):location.hash='milkyway'});
 $('#dw').addEventListener('click',()=>{DWON=DWON?0:1;DWT0=performance.now();$('#dw').classList.toggle('on',!!DWON);if(DWON){showPanel({n:'旋臂怎麼形成？',en:'Density wave theory · 密度波理論',rows:[],secs:[['密度波','旋臂不是固定一群恆星組成的「手臂」。每顆恆星都沿著略呈橢圓的軌道繞銀心運行，而且越往外的軌道方向轉得越多；這些橢圓疊在一起時，某些地方軌道特別擁擠，就形成看起來像旋臂的高密度區。'],['畫面中的動畫','細線是一圈圈逐漸轉向的橢圓軌道（扁度有放大），亮點是沿軌道運行的恆星。時間換算為 1 秒約 1,000 萬年：恆星以每秒約 230 公里的速度繞行（內外圈線速度相同，所以內圈繞得快、外圈慢），太陽約 2.2 億年繞一圈；旋臂圖樣以每千秒差距每秒約 26 公里的速度整體轉動（約 2.4 億年一圈）。太陽一帶的恆星和旋臂幾乎同步，內圈恆星會追過旋臂、外圈則被旋臂追過。標「◦」的半透明亮點是太陽與銀河系內天體照同樣速度移動後的位置，原本的位置不變。'],['為什麼旋臂比較亮','氣體進入擁擠的旋臂時被壓縮，觸發大量新恆星誕生；年輕的藍色大質量恆星壽命短，還沒離開旋臂就結束了，所以旋臂特別亮、偏藍。'],['參考影片','下方影片是旋臂形成的模擬動畫（循環播放）。來源與授權見 '+'<a href="https://commons.wikimedia.org/wiki/File:Spiral_arms.ogv" target="_blank" rel="noopener">Wikimedia Commons：Spiral arms 動畫</a>'+'。']],diag:'<video src="img/spiral_arms.mp4" autoplay muted loop playsinline style="width:100%;border-radius:10px;display:block;background:#000"></video>'})}else if(VIEW&&VIEW.n==='旋臂怎麼形成？')closePhoto()});
 function drawSz(){const c=$('#szc'),r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);if(!r.width)return;c.width=r.width*dp;c.height=r.height*dp;const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);const Wd=r.width,Hd=r.height,cy=Hd*.4;g.font='11px system-ui,sans-serif';g.clearRect(0,0,Wd,Hd);
  const PLS=PL.map(p=>({n:p.n,R:p.R,c:p.c1||[.32,.52,.9],k:p.k}));const gap=6,minStep=Wd<500?24:34;let k=Math.min(Hd*.36/6.9911e7,1);
@@ -1453,7 +1482,7 @@ $('#rates').innerHTML=RATES.map((r,i)=>`<button data-r="${i}" class="${i?'':'on'
 $('#rates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r==='p'){paused=!paused;b.classList.toggle('on',paused);return}
  if(r==='n'){sim=Date.now();rate=1}else rate=RATES[+r][1];paused=false;$('#rates').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.r===String(RATES.findIndex(q=>q[1]===rate))))});
 $('#v1').addEventListener('click',()=>openInfo(PR[0].o));
-addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zt-=.3;if(e.key==='-')zt+=.3;if(e.key==='Escape'&&TOUR){stopTour();return}if(e.key==='Escape'){if($('#lb').classList.contains('open'))lbClose();else if(IMM)setImm(0);else if(VIEW)closePhoto();else closeAll()}if(VIEW&&VIEW.next&&e.key==='ArrowRight')VIEW.next();if(VIEW&&VIEW.prev&&e.key==='ArrowLeft')VIEW.prev()});
+addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zt-=.3;if(e.key==='-')zt+=.3;if(e.key==='Escape'&&TOUR){stopTour();return}if(e.key==='Escape'&&DIVE){endDive();return}if(e.key==='Escape'){if($('#lb').classList.contains('open'))lbClose();else if(IMM)setImm(0);else if(VIEW)closePhoto();else closeAll()}if(VIEW&&VIEW.next&&e.key==='ArrowRight')VIEW.next();if(VIEW&&VIEW.prev&&e.key==='ArrowLeft')VIEW.prev()});
 /* ---------- VR (WebXR) : same scene, same data; only camera/input/panels differ ---------- */
 let XRS=null,XREF=null,XRV=null,VORB=null,FBX=[],XRAUTO=true,XRCTL=[],XRHOV=null,XRHT=0,XRLAST=null,XRBTN={},XRPAN=null,XRPH=null,XRHM=0,XRHQ=null;const XRK=2.5;
 const XRSC=['taiwan','earth','moon','inner','outer','helio','oort','stars','milkyway','sgra','localgroup','virgo','laniakea','universe'];
@@ -1546,7 +1575,7 @@ async function enterVR(){if(XRS)return;try{if(gl.makeXRCompatible)await gl.makeX
   s.addEventListener('select',xrSelect);s.addEventListener('squeeze',()=>{if(VIEW)closePhoto();closeAll();XRLAST=null});
   s.addEventListener('end',()=>{XRS=null;XRV=null;FBX.forEach(freeFB);FBX=[];HOVO=null;XRHOV=null;auto=XRAUTO;document.body.classList.remove('vr');resize();if(FBS)FBS.fresh=1;requestAnimationFrame(frame)});
   s.requestAnimationFrame(frame)}catch(e){console.warn('VR',e);toast('無法進入 VR：'+(e&&e.message||e),5000)}}
-if(/[?&]xrtest/.test(location.search)){window.__enterVR=enterVR;window.__go=go;window.__xrh=()=>XRHOV&&XRHOV.n;window.__xri=()=>[XRPAN&&XRPAN.info.on,XRPAN&&XRPAN.info.open,XRPAN&&XRPAN.hud.hits.map(h=>h.id+':'+Math.round(h.y)),XRPH&&XRPH.id];window.__xrp=XRPAN?0:0;window.__xrPanels=()=>XRPAN}
+if(/[?&]xrtest/.test(location.search)){window.__enterVR=enterVR;window.__go=go;window.__dive=t=>{if(!DIVE)startDive();DIVE.t0=performance.now()-t*1e3};window.__xrh=()=>XRHOV&&XRHOV.n;window.__xri=()=>[XRPAN&&XRPAN.info.on,XRPAN&&XRPAN.info.open,XRPAN&&XRPAN.hud.hits.map(h=>h.id+':'+Math.round(h.y)),XRPH&&XRPH.id];window.__xrp=XRPAN?0:0;window.__xrPanels=()=>XRPAN}
 if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(ok=>{if(ok){const b=$('#vrB');b.hidden=false;b.addEventListener('click',enterVR)}}).catch(()=>{})}
 const Q=new URLSearchParams(location.search);
 update();go(PRE.some(p=>'#'+p.id===location.hash)?location.hash.slice(1):'earth',true);if(Q.has('dy')){yaw+=+Q.get('dy');pitch+=+(Q.get('dp')||0);yawT=yaw;pitchT=pitch}if(Q.has('ld'))logd=zt=+Q.get('ld');if(Q.has('lock')){const o=OB.find(x=>x.n===Q.get('lock'));if(o){lockO=o;flyTo(o,o.fd||o.R*4,+(Q.get('y')||.6),+(Q.get('p')||.3),true)}}if(Q.has('tour')){setTimeout(()=>{startTour();TOUR.t0-=+Q.get('tour')*TSEG*1e3},30)}if(Q.has('sch'))setTimeout(()=>{setSch(1);if(Q.get('sch')==='2')setTimeout(()=>go('milkyway'),400)},30);if(Q.has('phf')){const ph=PHO[+Q.get('phf')],[y1,p1]=yp(mul(nrm(ph.p),-1));lockO=ph.o;flyTo(ph.o,ph.half*LY*3.4*(+(Q.get('k')||1)),y1+(+(Q.get('dy2')||0)),p1,true)}if(Q.has('ph'))setTimeout(()=>{openPhoto(+Q.get('ph'));fly&&(fly.dur=1)},50);if(Q.has('imm'))setImm(1);if(Q.has('arm'))HOV={i:+Q.get('arm'),x:W*.5,y:H*.4,pin:1};if(Q.has('dbg'))setTimeout(()=>{document.body.dataset.gle=gl.getError()+'|'+DBG.join(',')},3000);if(Q.has('mt'))setTimeout(()=>{setMusic(true);setTimeout(()=>{document.body.dataset.mus=String(!!(AC&&musOn))+'|'+(AC&&AC.state)},1500)},200);document.body.dataset.ready=1;if(/github\.io$/.test(location.hostname))fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k;try{k=sessionStorage.getItem('vr')}catch(e){}if(k!==v){try{sessionStorage.setItem('vr',v)}catch(e){}location.replace(location.pathname+'?v='+v)}}}).catch(()=>{});{const t0=performance.now(),wait=()=>{const el=performance.now()-t0,nr=PROGS.filter(o=>o.ready()).length;window.__STAGE='編譯 3D 程式（'+nr+'/'+PROGS.length+'）';if(nr<PROGS.length&&el<4000&&!(el>1500&&nr===0))return setTimeout(wait,40);window.__STAGE='繪製第一個畫面';requestAnimationFrame(frame);setTimeout(()=>{LAZY.forEach(o=>o.warm())},2500);setTimeout(()=>{['mw','m31','m33','m51','atlas'].forEach(k=>TEX[k].need())},8000)};wait()}
