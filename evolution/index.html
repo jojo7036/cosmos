@@ -313,6 +313,28 @@ h1,h2,h3{text-wrap:balance}
 .fx-out{opacity:0!important;transition:opacity .3s ease!important}
 @keyframes fxin{from{opacity:0}to{opacity:1}}.fxin{animation:fxin .55s ease both}
 @media(prefers-reduced-motion:reduce){.fx-out{transition:none!important}.fxin{animation:none}}
+
+/* phone: big, clear controls directly under the figure */
+.jctl{display:none}
+@media(max-width:760px),(orientation:portrait){
+ .jfig .snav,.jfig .g3z{display:none}
+ .jside .jfig{height:max(230px,min(calc(100% - 68px),470px))}
+ .jctl{display:flex;align-items:stretch;gap:8px;padding:10px 10px;background:#1b1510;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+ .jctl button{border:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+ .jctl button:active{transform:scale(.95)}
+ .cnav{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:16px;background:rgba(255,236,210,.08);color:#f5ead8;box-shadow:inset 0 0 0 1px rgba(255,236,210,.18)}
+ .cnav svg{flex:none;width:22px;height:22px}
+ .cnav span{display:flex;flex-direction:column;min-width:0;text-align:left;line-height:1.15}
+ .cnav small{font-size:10.5px;color:#cdbfa8}.cnav b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cnav.nx{justify-content:flex-end;background:linear-gradient(135deg,#ffb347,#e8892b);color:#241708;box-shadow:0 4px 14px rgba(255,160,60,.35);animation:cpulse 2.6s ease-in-out infinite}
+ .cnav.nx span{text-align:right}.cnav.nx small{color:#5a3a12}
+ .cnav:disabled{opacity:.3;animation:none}
+ .cic{flex:none;width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px;background:rgba(127,231,220,.1);color:#bff3ec;box-shadow:inset 0 0 0 1px rgba(127,231,220,.3)}
+ .cic svg{width:24px;height:24px}.cic small{font-size:10.5px}
+ .cic.on{background:#7fe7dc;color:#0d2422}
+}
+@keyframes cpulse{0%,100%{box-shadow:0 4px 14px rgba(255,160,60,.3)}50%{box-shadow:0 4px 22px rgba(255,170,70,.6)}}
+@media(prefers-reduced-motion:reduce){.cnav.nx{animation:none}}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -354,6 +376,7 @@ h1,h2,h3{text-wrap:balance}
   <div class="jstage" id="jstage"><div class="jmap" id="jmap"></div></div>
   <div class="jside" id="jside">
     <div class="jfig" id="jfig"><div id="envc" aria-hidden="true"></div><div class="envcr" id="envcr"></div><canvas id="g3" aria-label="3D"></canvas><div class="g3cap" id="g3cap"></div><div class="g3busy" id="g3busy" hidden>載入 3D 模型…</div><div class="g3hint" id="g3hint"></div><div class="g3z"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-0" aria-label="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div><button class="snav" id="s-prev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="snav r" id="s-next" aria-label="下一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="jctl" id="jctl"><button class="cnav" id="k-prev" aria-label="上一頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span><small id="k-prevl">上一頁</small><b id="k-prevn"></b></span></button><button class="cic" id="k-face" aria-label="看臉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="7.5"/><circle cx="9.3" cy="10" r=".9" fill="currentColor"/><circle cx="14.7" cy="10" r=".9" fill="currentColor"/><path d="M9.3 14c1.6 1.3 3.8 1.3 5.4 0"/></svg><small id="k-facel">看臉</small></button><button class="cic" id="k-body" aria-label="全身"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="2.2"/><path d="M12 6.8v7.4M7 9.6h10M12 14.2l-3.2 6.4M12 14.2l3.2 6.4"/></svg><small id="k-bodyl">全身</small></button><button class="cnav nx" id="k-next" aria-label="下一頁"><span><small id="k-nextl">下一頁</small><b id="k-nextn"></b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <aside class="jtext" id="jtext">
       <div class="jtop" id="jtop"><div class="jhead"><div class="htxt"><div class="act" id="j-act"></div><h2 id="j-title"></h2><div class="latin" id="j-latin"></div></div>
       <figure class="jphoto jport" id="j-portrait" hidden><img alt=""><figcaption></figcaption></figure>
@@ -1929,7 +1952,7 @@ const F3=(()=>{
   cvs.addEventListener('wheel',e=>{e.preventDefault();lastInput=performance.now();const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomT=clampZ(zoomT*Math.exp(Math.max(-60,Math.min(60,dy))*.0024));setTA()},{passive:false});
  }
  function reset(){zoomT=1;pitchT=.06;panY=0;panX=0;pvX=pvY=0;if(cvs)setTA()}  // glide back to the front view
- return{init,build,size,hitTest,start(){if(run)return;run=true;lastFrame=performance.now();requestAnimationFrame(frame)},stop(){run=false},get key(){return key},get zoom(){return zoom},set onSwipe(f){onSwipe=f},set onCam(f){onCam=f},set onTap(f){onTap=f},set onHover(f){onHover=f},zoomBy(f){zoomT=clampZ(zoomT*f);setTA()},reset,info:k=>(typeof FIGINFO!=='undefined'?FIGINFO:{})[figKey(k)]};
+ return{init,build,size,hitTest,start(){if(run)return;run=true;lastFrame=performance.now();requestAnimationFrame(frame)},stop(){run=false},get key(){return key},get zoom(){return zoom},set onSwipe(f){onSwipe=f},set onCam(f){onCam=f},set onTap(f){onTap=f},set onHover(f){onHover=f},zoomBy(f){zoomT=clampZ(zoomT*f);setTA()},face(){zoomT=clampZ(.34);panY=0;panX=0;pvX=pvY=0;setTA()},reset,info:k=>(typeof FIGINFO!=='undefined'?FIGINFO:{})[figKey(k)]};
 })();
 window.F3=F3;
 // ---------- cover page 2: ape/human branching tree + Linnaean ranks ----------
@@ -2301,7 +2324,7 @@ function openJV(){
  const st=$('j-stats');st.innerHTML='';for(const [k,v] of (E0.ch?L.stats:[[t.species,fmtSpan(E0)],...L.stats.filter(([a])=>!(FEAT[E0.hs]&&/^(身高|Height)/.test(a)))])){const d=document.createElement('div');const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;d.append(dt,dd);st.append(d)}
  $('j-scene').textContent=J.scene;
  $('g3hint').textContent=J.drag;$('j-swipe').textContent=J.swipe;
- $('jv').hidden=false;jvOpen=true;photoFor(E0);renderTL();renderNav();$('s-next').disabled=cur>=ERAS.length-1;
+ $('jv').hidden=false;jvOpen=true;photoFor(E0);renderTL();renderNav();$('s-next').disabled=cur>=ERAS.length-1;ctlUpd();
  $('jtext').scrollTop=0;$('jside').scrollTop=0;$('jbody').scrollTop=0;
  if(F3){if(F3.key!==E0.hs)F3.build(E0.hs);layoutJV();F3.start()}else layoutJV();
  figCap(E0);envBg(E0);
@@ -2323,6 +2346,13 @@ function placeLabels(){const m=$('jmap'),W0=m.clientWidth,H0=m.clientHeight,ls=[
 function closeJV(){fxHide($('jv'));if(window.MUS&&MUS.style)MUS.style(ERAS[cur].key);jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
 function nextPage(){if(cur<ERAS.length-1)go(cur+1)}
 function prevPage(){if(cur>0){go(cur-1);return}jvOpen=false;fxHide($('jv'),()=>{if(F3)F3.stop()});showCover();coverStage=2;introTgt=2;introK=2;renderCover()}
+function ctlUpd(){const zh=lang==='zh',P=ERAS[cur-1],N=ERAS[cur+1];
+ $('k-prev').disabled=!P;$('k-next').disabled=!N;$('k-prevn').textContent=P?P[lang].short:'';$('k-nextn').textContent=N?N[lang].short:(zh?'終點':'End');
+ $('k-prevl').textContent=zh?'上一頁':'Back';$('k-nextl').textContent=zh?'下一頁':'Next';$('k-facel').textContent=zh?'看臉':'Face';$('k-bodyl').textContent=zh?'全身':'Body';
+ const z=F3&&F3.zoom<.9;$('k-face').classList.toggle('on',!!z);$('k-body').classList.toggle('on',!z)}
+$('k-prev').onclick=()=>prevPage();$('k-next').onclick=()=>nextPage();
+$('k-face').onclick=()=>{F3&&F3.face();setTimeout(ctlUpd,50)};$('k-body').onclick=()=>{F3&&F3.reset();setTimeout(ctlUpd,50)};
+setInterval(()=>{if(jvOpen&&F3)ctlUpd()},600);
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
 $('j-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 addEventListener('resize',()=>{if(jvOpen)layoutJV()});
@@ -2377,14 +2407,14 @@ if(hi>=0){$('cover').hidden=true;document.body.classList.remove('intro');introOn
 requestAnimationFrame(frame);
 window.__F3=F3;
 // ---------- background music: Scott Buckley's royalty-free orchestral / piano pieces (CC BY 4.0, via Wikimedia Commons) ----------
-// The cover plays "She Moved Mountains" (soft, low piano); the journey plays a calm playlist. Tracks cross-fade into each other, and the music
+// African-drum adventure tracks by Kevin MacLeod; the cover plays "Rite of Passage"; the journey plays a calm playlist. Tracks cross-fade into each other, and the music
 // fades in and out when switched. Starts on the first tap/click (browsers require a gesture) unless the viewer turned it off.
 const MUS=(()=>{
- const LIST={cover:['music/mountains.mp3'],journey:['music/longway.mp3','music/solace.mp3','music/reverie.mp3','music/celestial.mp3']};
+ const LIST={cover:['music/rite.mp3'],journey:['music/accralate.mp3','music/rite.mp3','music/monkoto.mp3']};
  const VOL=.55,XF=4;   // overall level, cross-fade seconds
  let ac=null,master=null,on=false,group='cover',idx={cover:0,journey:0},cur=null,timer=null;
- const CREDIT={zh:'配樂：Scott Buckley〈She Moved Mountains〉〈The Long Way Home〉〈Solace〉〈Reverie〉〈Celestial〉，CC BY 4.0，取自 Wikimedia Commons',
-  en:'Music: Scott Buckley, "She Moved Mountains", "The Long Way Home", "Solace", "Reverie", "Celestial" (CC BY 4.0, via Wikimedia Commons)'};
+ const CREDIT={zh:'配樂：Kevin MacLeod（incompetech.com）〈Rite of Passage〉〈Accralate〉〈Monkoto〉，CC BY 3.0，取自 Wikimedia Commons',
+  en:'Music: Kevin MacLeod (incompetech.com), "Rite of Passage", "Accralate", "Monkoto" (CC BY 3.0, via Wikimedia Commons)'};
  function ensure(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}catch(e){ac=null}}
  function voice(src){const a=new Audio();a.src=src;a.preload='auto';a.crossOrigin='anonymous';const v={a,g:null};
   if(ac){try{const s=ac.createMediaElementSource(a);v.g=ac.createGain();v.g.gain.value=0;s.connect(v.g);v.g.connect(master)}catch(e){v.g=null}}
