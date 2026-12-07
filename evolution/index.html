@@ -364,6 +364,31 @@ html.boot body>*:not(#cover):not(script):not(style){visibility:hidden!important}
 .lbx img{max-width:min(96vw,1100px);max-height:78vh;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#222}
 .lbx p{color:#e8dcc8;font-size:14px;margin:12px 0 0;text-align:center;max-width:720px}
 .lbx button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,236,210,.4);background:rgba(30,24,18,.9);color:#fff3dc;font-size:24px;line-height:1;cursor:pointer}
+
+/* journey: branching tree fixed on the left third (desktop); pull-up panel on phone */
+#jtree{position:fixed;left:0;top:0;bottom:0;width:33.333vw;z-index:8;display:flex;flex-direction:column;background:linear-gradient(#ece1c9,#dccbab);border-right:1px solid rgba(60,48,34,.35)}
+#jtree[hidden]{display:none}
+#jtree .jth{flex:0 0 auto;padding:14px 18px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:#2a231b}
+#jtree .jth b{font:700 17px "Noto Serif TC","Noto Sans TC",serif}
+#jtree .jth span{font-size:12.5px;color:#6e5a40}
+#jtree .jtx{display:none}
+#jtree canvas{flex:1 1 auto;width:100%;min-height:0;display:block;touch-action:manipulation}
+#jtree .jtip{position:absolute;pointer-events:none;background:#2a231b;color:#fff3dc;font-size:13px;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.jtbtn{display:none}
+@media(min-width:761px) and (orientation:landscape){
+body.treeon .jv{left:33.333vw;grid-template-columns:minmax(0,1fr) min(440px,28vw)}
+}
+@media(max-width:760px),(orientation:portrait){
+#jtree{width:auto;right:0;top:auto;height:min(88vh,720px);border-right:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);transform:translateY(102%);transition:transform .28s ease;z-index:150}
+#jtree.open{transform:none}
+#jtree .jth{padding:12px 60px 6px 16px;position:relative}
+#jtree .jtx{display:block;position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:#2a231b;color:#fff3dc;font-size:20px}
+.jtbtn{display:flex}
+#k-prev{flex:0 0 48px;justify-content:center;padding:8px 0}
+#k-prev span{display:none}
+.jctl .cic{width:52px}
+}
+@media(max-width:380px){.jctl .cic{width:44px}.jctl .cic small{font-size:9.5px}#k-prev{flex-basis:40px}#k-nextl{display:none}#k-nextn{font-size:12.5px;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.jctl .cnav.nx{padding:6px 6px 6px 8px;gap:2px}}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -1561,15 +1586,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 addEventListener('keydown',e=>{if(!introOn||$('cover').hidden)return;if(e.key==='ArrowRight')coverStage<2?coverGo(coverStage+1):$('start').click();if(e.key==='ArrowLeft')coverGo(coverStage-1)});
 $('start').onclick=()=>{audioInit();if(coverStage<2){coverGo(coverStage+1);return}
  startJourney()};
-// prologue: fade the cover to black, show a title card, open the journey underneath, then fade the card away
-let proT=[];function startJourney(){const fd=$('fade');if(fd.classList.contains('pro'))return;preloadBg(0);proT.forEach(clearTimeout);proT=[];
- const E0=ERAS[0],zh=lang==='zh';
- const proTxt=()=>{$('fy').textContent=fmtAgo(E0);$('fs').textContent=zh?'非洲中部的森林邊緣。人類的旅程，從這裡開始。':'The forest edge of central Africa. The human journey begins here.'};proTxt();
- fd.classList.add('pro');void fd.offsetWidth;fd.classList.add('on');fd.style.pointerEvents='auto';
- const done=()=>{proT.forEach(clearTimeout);proT=[];fd.classList.remove('on');fd.style.pointerEvents='';proT.push(setTimeout(()=>fd.classList.remove('pro'),1300))};
- proT.push(setTimeout(()=>{$('cover').hidden=true;document.body.classList.remove('intro');introOn=false;go(0,true);openJV();proTxt()},1250));
- proT.push(setTimeout(done,3900));
- fd.onclick=()=>{if(introOn)return;done()}}
+// no title card any more (JO): the cover fades out and page 1 opens straight away
+function startJourney(){if(!introOn)return;preloadBg(0);
+ fxHide($('cover'),()=>{document.body.classList.remove('intro');introOn=false;go(0,true);openJV()})}
 // ---------- atlas pages ----------
 function openAtlas(){
  const E0=ERAS[cur],L=E0[lang],t=TX(),A=AUI[lang],g=GEO[E0.key],X=l=>((l+180)/360*100),Y=a=>((80-a)/140*100);
@@ -2038,14 +2057,14 @@ window.renderTree=renderTree;
 const HT={t:4.2,h:1,ch:[{leaf:'afar'},{t:2.8,h:1,ch:[{leaf:'para'},{t:2.5,h:1,ch:[{leaf:'habilis'},{t:2.0,h:1,ch:[{leaf:'erectus'},{t:.8,h:1,ch:[{leaf:'heid'},{t:.6,h:1,ch:[{leaf:'nean'},{leaf:'sap'}]}]}]}]}]}]};
 function fullTree(){const cp=n=>n.leaf?(n.leaf==='human'?JSON.parse(JSON.stringify(HT)):{...n}):{...n,ch:n.ch.map(cp)};return cp(TREE)}
 let TLAY=null;
-function treeLayout(W,H,land,L){
- const key=[W,H,land,L].join();if(TLAY&&TLAY.key===key)return TLAY;
+function treeLayout(W,H,land,L,o){o=o||{};
+ const key=[W,H,land,L,o.top,o.bot,o.lw].join();if(TLAY&&TLAY.key===key)return TLAY;
  const T=fullTree(),leaves=[];(function walk(n){if(n.leaf)leaves.push(n);else n.ch.forEach(walk)})(T);
  const RW=r=>r?1.6:1;   // hominin rows get more room
  const isH=k=>ROWS.some(r=>r[0]===k);
- const LW=L==='zh'?(land?170:92):(land?200:120);
+ const LW=o.lw||(L==='zh'?(land?170:92):(land?200:120));
  const xa=land?W*.035:W*.035,xr=land?W*.585:W*.97,xb=xr-LW;          // axis from xa to xb; leaf names after xb
- const top=land?H*.075:H*.135,bot=land?H*.84:H*.52,tot=leaves.reduce((s,l)=>s+RW(isH(l.leaf)),0),u=(bot-top)/tot;
+ const top=o.top||(land?H*.075:H*.135),bot=o.bot||(land?H*.84:H*.52),tot=leaves.reduce((s,l)=>s+RW(isH(l.leaf)),0),u=(bot-top)/tot;
  const split=.36,X=t=>t>=7?xa+(33-t)/26*(xb-xa)*split:xa+(xb-xa)*(split+(1-split)*(1-Math.sqrt(t/7)));
  let yy=top;leaves.forEach(l=>{const h=RW(isH(l.leaf))*u;l.y=yy+h*.72;l.h=h;yy+=h});
  (function yOf(n){if(n.leaf)return n.y;n.ys=n.ch.map(yOf);n.y=(Math.min(...n.ys)+Math.max(...n.ys))/2;return n.y})(T);
@@ -2055,8 +2074,8 @@ function treeSpot(i,lay){const [sp,row,tt]=MARCH[i];
  if(!row){const l=lay.leaves.find(l=>l.leaf===sp);return[lay.X(l.end)-10,l.y,lay.u*1.5]}
  const r=ROWS.find(r=>r[0]===row),l=lay.leaves.find(l=>l.leaf===row),a=lay.X(r[1]/1e6)+9,b=lay.X(r[2]/1e6)-9;
  return[Math.max(a,Math.min(b,lay.X(tt/1e6))),l.y,lay.u*1.6*1.3]}
-function drawTreeCanvas(ctx,W,H,land,L,alpha,grow){
- const lay=treeLayout(W,H,land,L),{X,xa,xb,leaves}=lay,zh=L==='zh';
+function drawTreeCanvas(ctx,W,H,land,L,alpha,grow,o){
+ const lay=treeLayout(W,H,land,L,o),{X,xa,xb,leaves}=lay,zh=L==='zh';
  ctx.save();ctx.globalAlpha=alpha;
  // shaded band: the human part of the tree, with time stretched
  const bx=X(7);ctx.fillStyle='rgba(201,128,28,.08)';ctx.fillRect(bx,lay.top-6,xb-bx,lay.bot-lay.top+12);
@@ -2067,7 +2086,7 @@ function drawTreeCanvas(ctx,W,H,land,L,alpha,grow){
  ctx.beginPath();ctx.rect(0,0,xa+(lay.xr-xa)*grow+4,H);ctx.clip();
  const onHP=n=>n.leaf?(n.leaf==='sap'):n.ch.some(onHP);
  const ln=(x1,y1,x2,y2,c,w,d)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(d||[]);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
- const OR='#c9801c',BR='#7a6448',LT='#a08a6a',fs=land?13:10.5;
+ const OR='#c9801c',BR='#7a6448',LT='#a08a6a',fs=o&&o.fs||(land?13:10.5);
  (function draw(n,px){
   if(n.leaf){const hm=lay.isH(n.leaf),hp=n.leaf==='sap';let ex;
    if(hm){const r=ROWS.find(r=>r[0]===n.leaf),a=X(r[1]/1e6);ex=X(r[2]/1e6);ln(px,n.y,a,n.y,LT,1.5,[3,3]);ln(a,n.y,ex,n.y,hp?OR:'rgba(201,128,28,.6)',land?5:4)}
@@ -2359,7 +2378,7 @@ function openJV(){
  const st=$('j-stats');st.innerHTML='';for(const [k,v] of (E0.ch?L.stats:[[t.species,fmtSpan(E0)],...L.stats.filter(([a])=>!(FEAT[E0.hs]&&/^(身高|Height)/.test(a)))])){const d=document.createElement('div');const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;d.append(dt,dd);st.append(d)}
  $('j-scene').textContent=J.scene;
  $('g3hint').textContent=J.drag;$('j-swipe').textContent=J.swipe;
- $('jv').hidden=false;jvOpen=true;photoFor(E0);renderTL();renderNav();$('s-next').disabled=cur>=ERAS.length-1;ctlUpd();
+ $('jv').hidden=false;jvOpen=true;if(window.ST)window.ST.on();photoFor(E0);renderTL();renderNav();$('s-next').disabled=cur>=ERAS.length-1;ctlUpd();
  $('jtext').scrollTop=0;$('jside').scrollTop=0;$('jbody').scrollTop=0;
  if(F3){if(F3.key!==E0.hs)F3.build(E0.hs);layoutJV();F3.start()}else layoutJV();
  figCap(E0);envBg(E0);
@@ -2378,7 +2397,7 @@ function placeLabels(){const m=$('jmap'),W0=m.clientWidth,H0=m.clientHeight,ls=[
    if(!placed.some(p=>r.l<p.r+2&&r.r>p.l-2&&r.t<p.b+1&&r.b>p.t-1)){best=r;break}}
   if(!best){let [px,py]=C[l.dataset.p];px=Math.max(0,Math.min(W0-w,px));py=Math.max(0,Math.min(H0-h,py));best={l:px,t:py,r:px+w,b:py+h};l.classList.add('faint')}else placed.push(best);
   l.style.transform=`translate(${best.l}px,${best.t}px)`}}
-function closeJV(){fxHide($('jv'));if(window.MUS&&MUS.style)MUS.style(ERAS[cur].key);jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
+function closeJV(){fxHide($('jv'));if(window.ST)window.ST.off();if(window.MUS&&MUS.style)MUS.style(ERAS[cur].key);jvOpen=false;if(F3)F3.stop();const h=$('hint');h.textContent=TX().hint;h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
 function nextPage(){if(cur<ERAS.length-1)go(cur+1)}
 function prevPage(){if(cur>0){go(cur-1);return}jvOpen=false;fxHide($('jv'),()=>{if(F3)F3.stop()});showCover();coverStage=2;introTgt=2;introK=2;renderCover()}
 function ctlUpd(){const zh=lang==='zh',P=ERAS[cur-1],N=ERAS[cur+1];
@@ -2457,6 +2476,71 @@ if(hi>=0){$('cover').hidden=true;document.body.classList.remove('intro');introOn
 requestAnimationFrame(frame);
 document.documentElement.classList.remove('boot');
 window.__F3=F3;
+// ---------- journey: the cover-page-3 branching tree kept on the left third (desktop) / as a pull-up panel (phone) ----------
+// where each journey page sits on the tree: [tree row, time in Ma, vertical offset in row units]
+const STPOS={sahelanthropus:['stem',6.3,0],ardipithecus:['stem',4.4,0],anamensis:['afar',3.85,0],afarensis:['afar',3.2,0],africanus:['afar',2.6,0],
+ boisei:['para',1.6,0],habilis:['habilis',1.9,0],naledi:['habilis',.3,.8],erectus:['erectus',1.3,0],floresiensis:['erectus',.08,.45],luzonensis:['erectus',.06,.9],
+ heidelbergensis:['heid',.5,0],denisovans:['nean',.2,0],neanderthal:['nean',.06,0],sapiens:['sap',.25,0],neolithic:['sap',.004,0]};
+const STFIG={5:'africanus',6:'boisei',7:'habilis',8:'erectus',9:'neanderthal',10:'erectus',11:'heidelbergensis',12:'neanderthal',13:'sapiens',14:'modern'};
+const ST=(()=>{
+ const box=document.createElement('div');box.id='jtree';box.hidden=true;
+ box.innerHTML='<div class="jth"><b></b><span></span><button class="jtx" aria-label="close">✕</button></div><canvas></canvas><div class="jtip" hidden></div>';
+ document.body.append(box);
+ const c=box.querySelector('canvas'),g=c.getContext('2d'),tip=box.querySelector('.jtip');
+ let w=0,h=0,dpr=1,lay=null,hits=[],hov=-1,raf=0,base=null,phone=false;
+ const posOf=k=>{const E=ERAS.find(e=>e.key===k);if(!E)return null;const p=STPOS[k]||(E.ch?STPOS.neolithic:null);if(!p)return null;
+  let y;if(p[0]==='stem'){let n0=null;(function f(n){if(n.h&&n.t===4.2)n0=n;else if(n.ch)n.ch.forEach(f)})(lay.T);y=n0.y}
+  else y=lay.leaves.find(l=>l.leaf===p[0]).y;return [lay.X(p[1]),y+p[2]*lay.u]};
+ const idx=k=>ERAS.findIndex(e=>e.key===k);
+ function size(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=Math.round(r.width);h=Math.round(r.height);if(!w||!h)return false;
+  c.width=w*dpr;c.height=h*dpr;return true}
+ function drawBase(){
+  const o={top:h*.06,bot:h*.86,fs:phone?11:Math.max(11,Math.min(13,w/36)),lw:lang==='zh'?(w<420?96:118):(w<420?118:150)};
+  base=document.createElement('canvas');base.width=w*dpr;base.height=h*dpr;const b=base.getContext('2d');b.scale(dpr,dpr);
+  const gr=b.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#ece1c9');gr.addColorStop(1,'#dccbab');b.fillStyle=gr;b.fillRect(0,0,w,h);
+  lay=drawTreeCanvas(b,w,h,false,lang,1,1,o);
+  // the Zallinger figures stand on the tree exactly as on cover page 3
+  hits=[];
+  MARCH.forEach((m,i)=>{const [x,y,th]=treeSpot(i,lay),hp=th/Math.max(.5,SIL[i].h),M=ZSM[i];
+   if(ZSIMG.complete&&M){const s=hp/ZSH;b.drawImage(ZSIMG,M[4],0,M[5],M[6],x+M[0]*s,y+M[1]*s,M[2]*s,M[3]*s);
+    if(STFIG[i]!==undefined)hits.push({k:STFIG[i],x0:x+M[0]*s,y0:y+M[1]*s,x1:x+(M[0]+M[2])*s,y1:y+(M[1]+M[3])*s,fig:1})}});
+  ERAS.forEach(E=>{if(E.ch&&E.key!=='neolithic')return;const p=posOf(E.key);if(p)hits.push({k:E.key,x:p[0],y:p[1]})})}
+ function label(k){const E=ERAS[idx(k)];if(!E)return'';return E.ch&&k==='neolithic'?(lang==='zh'?'農業與文明、今天':'Farming, civilisations, today'):E[lang].short}
+ function frame(t){raf=0;if(box.hidden||!base)return;g.setTransform(1,0,0,1,0,0);g.drawImage(base,0,0);g.setTransform(dpr,0,0,dpr,0,0);
+  const E0=ERAS[cur],curK=E0.ch?'neolithic':E0.key,pl=(t||0)/1000;
+  hits.forEach((q,i)=>{if(q.fig)return;const on=q.k===curK,hv=i===hov;
+   g.beginPath();g.arc(q.x,q.y,on?6.5:hv?6:4.6,0,7);g.fillStyle=on?'#e8631a':hv?'#c9801c':'#fff7e6';g.fill();g.lineWidth=2;g.strokeStyle=on?'#fff':'#8a5a1c';g.stroke();
+   if(on){const r=9+((pl*1.2)%1)*14;g.beginPath();g.arc(q.x,q.y,r,0,7);g.strokeStyle=`rgba(232,99,26,${1-((pl*1.2)%1)})`;g.lineWidth=2.5;g.stroke()}});
+  // name tag for the current page
+  const q=hits.find(q=>!q.fig&&q.k===curK);
+  if(q){const txt=E0.ch?E0[lang].short:label(curK);g.font='700 13px "Noto Sans TC",sans-serif';const tw=g.measureText(txt).width+16,bx=Math.max(4,Math.min(w-tw-4,q.x-tw/2)),by=q.y-36>4?q.y-36:q.y+14;
+   g.fillStyle='#e8631a';g.beginPath();g.roundRect?g.roundRect(bx,by,tw,22,11):g.rect(bx,by,tw,22);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(txt,bx+8,by+15.5)}
+  raf=requestAnimationFrame(frame)}
+ function render(){if(box.hidden)return;phone=matchMedia('(max-width:760px),(orientation:portrait)').matches;
+  box.querySelector('b').textContent=lang==='zh'?'人類與猿類的分支圖':'Ape and human family tree';
+  box.querySelector('span').textContent=lang==='zh'?'點圓點或人物，切換到那一頁':'Tap a dot or a figure to open its page';
+  if(!size())return;drawBase();if(!raf)raf=requestAnimationFrame(frame)}
+ function hitAt(e){const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=-1,bd=phone?22:14;
+  hits.forEach((q,i)=>{if(q.fig)return;const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=i}});
+  if(best<0)hits.forEach((q,i)=>{if(q.fig&&best<0&&x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1)best=i});return best}
+ c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const i=hitAt(e);hov=i;c.style.cursor=i>=0?'pointer':'';
+  if(i>=0){const q=hits[i];tip.textContent=label(q.k);tip.hidden=false;const r=c.getBoundingClientRect(),br=box.getBoundingClientRect();
+   tip.style.left=Math.min(br.width-tip.offsetWidth-6,Math.max(6,e.clientX-br.left+12))+'px';tip.style.top=(e.clientY-br.top+14)+'px'}else tip.hidden=true});
+ c.addEventListener('pointerleave',()=>{hov=-1;tip.hidden=true});
+ c.addEventListener('click',e=>{const i=hitAt(e);if(i<0)return;const n=idx(hits[i].k);tip.hidden=true;if(phone)close();if(n>=0&&n!==cur)go(n)});
+ const btn=document.createElement('button');btn.className='cic jtbtn';btn.id='k-tree';
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4M7 6v12M7 6h5M7 18h5M12 3.5v5M12 3.5h8M12 8.5h8M12 15.5v5M12 15.5h8M12 20.5h8"/></svg><small></small>';
+ const kb=$('k-body');kb.parentNode.insertBefore(btn,kb.nextSibling);
+ function close(){box.classList.remove('open');setTimeout(()=>{if(phone)box.hidden=true},280)}
+ btn.onclick=()=>{box.hidden=false;requestAnimationFrame(()=>{box.classList.add('open');render()})};
+ box.querySelector('.jtx').onclick=close;
+ function on(){phone=matchMedia('(max-width:760px),(orientation:portrait)').matches;btn.querySelector('small').textContent=lang==='zh'?'分支圖':'Tree';btn.setAttribute('aria-label',lang==='zh'?'分支圖':'Family tree');
+  document.body.classList.toggle('treeon',!phone);if(!phone){box.hidden=false;box.classList.remove('open')}else if(!box.classList.contains('open'))box.hidden=true;render()}
+ function off(){document.body.classList.remove('treeon');box.hidden=true;box.classList.remove('open')}
+ let rt=0;addEventListener('resize',()=>{if(!jvOpen)return;clearTimeout(rt);rt=setTimeout(()=>{on();if(typeof layoutJV==='function')layoutJV()},120)});
+ if(!ZSIMG.complete)ZSIMG.addEventListener('load',()=>{if(!box.hidden)render()});
+ return {on,off,render,hits:()=>hits}})();
+window.ST=ST;if(jvOpen){ST.on();layoutJV()}
 // ---------- background music: Scott Buckley's royalty-free orchestral / piano pieces (CC BY 4.0, via Wikimedia Commons) ----------
 // African-drum adventure tracks by Kevin MacLeod; the cover plays "Rite of Passage"; the journey plays a calm playlist. Tracks cross-fade into each other, and the music
 // fades in and out when switched. Starts on the first tap/click (browsers require a gesture) unless the viewer turned it off.
