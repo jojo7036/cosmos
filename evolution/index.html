@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("boot")</script>
 <style>
 /* VOICE occasion: a hushed museum diorama you walk through
    IDEA a natural-history diorama come alive, one stage per era, with the deep-time ruler underneath
@@ -352,14 +353,17 @@ h1,h2,h3{text-wrap:balance}
  #jv .cnav:not(.nx){flex:0 0 50px;justify-content:center;padding:8px 0}#jv .cnav:not(.nx) span{display:none}
  #jv .cic{width:50px}#jv .jctl{gap:6px;padding:8px}
 }
+
+/* until the scripts have started, show only the cover (the scene HUD underneath would flash 'Act 1: Australopithecus') */
+html.boot body>*:not(#cover):not(script):not(style){visibility:hidden!important}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
 <div class="veil"></div>
 <header class="hud" aria-live="polite">
-  <div class="act" id="act">第一幕</div>
-  <h1 id="title">南方古猿阿法種</h1>
-  <div class="latin" id="latin">Australopithecus afarensis</div>
+  <div class="act" id="act"></div>
+  <h1 id="title"></h1>
+  <div class="latin" id="latin"></div>
   <div class="when" id="when"></div>
 </header>
 <div class="ctl">
@@ -2435,6 +2439,7 @@ if(location.hash)try{history.replaceState(null,'',location.pathname+location.sea
 build(0);setLang(lang);
 if(hi>=0){$('cover').hidden=true;document.body.classList.remove('intro');introOn=false;go(hi,true);openJV()}else showCover();
 requestAnimationFrame(frame);
+document.documentElement.classList.remove('boot');
 window.__F3=F3;
 // ---------- background music: Scott Buckley's royalty-free orchestral / piano pieces (CC BY 4.0, via Wikimedia Commons) ----------
 // African-drum adventure tracks by Kevin MacLeod; the cover plays "Rite of Passage"; the journey plays a calm playlist. Tracks cross-fade into each other, and the music
