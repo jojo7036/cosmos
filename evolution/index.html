@@ -356,6 +356,14 @@ h1,h2,h3{text-wrap:balance}
 
 /* until the scripts have started, show only the cover (the scene HUD underneath would flash 'Act 1: Australopithecus') */
 html.boot body>*:not(#cover):not(script):not(style){visibility:hidden!important}
+
+/* tap a face portrait / photo to see it large */
+.jphoto img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:200;background:rgba(8,6,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;opacity:0;transition:opacity .25s;cursor:zoom-out}
+.lbx.on{opacity:1}
+.lbx img{max-width:min(96vw,1100px);max-height:78vh;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#222}
+.lbx p{color:#e8dcc8;font-size:14px;margin:12px 0 0;text-align:center;max-width:720px}
+.lbx button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,236,210,.4);background:rgba(30,24,18,.9);color:#fff3dc;font-size:24px;line-height:1;cursor:pointer}
 </style>
 
 <canvas id="stage" aria-label="時代場景動畫"></canvas>
@@ -2387,6 +2395,14 @@ function placeMap(){const st=$('jstage'),top=$('jtop');if(!st||!top)return;
  if(PHONE.matches){if(st.parentElement!==$('jtext'))top.after(st)}else if(st.parentElement!==$('jv'))$('jside').before(st);
  if(typeof placeLabels==='function'&&jvOpen)requestAnimationFrame(placeLabels)}
 PHONE.addEventListener?PHONE.addEventListener('change',placeMap):PHONE.addListener(placeMap);placeMap();
+
+// tap a portrait or photo in the text column to see it full-screen; tap anywhere, the ✕, or Esc to close
+function lightbox(img,cap){const d=document.createElement('div');d.className='lbx';d.setAttribute('role','dialog');
+ d.innerHTML='<button aria-label="'+(lang==='zh'?'關閉':'Close')+'">✕</button><img alt=""><p></p>';d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt;d.querySelector('p').textContent=cap||'';
+ const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250);removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
+ d.addEventListener('click',close);addEventListener('keydown',esc);document.body.append(d);requestAnimationFrame(()=>d.classList.add('on'))}
+['j-portrait','j-photo'].forEach(id=>{const f=$(id);if(!f)return;const im=f.querySelector('img');im.setAttribute('role','button');im.tabIndex=0;
+ const open=()=>lightbox(im,f.querySelector('figcaption')?.textContent);im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
 $('j-lang').onclick=()=>setLang(lang==='zh'?'en':'zh');
 addEventListener('resize',()=>{if(jvOpen)layoutJV()});
