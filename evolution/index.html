@@ -358,7 +358,7 @@ h1,h2,h3{text-wrap:balance}
 html.boot body>*:not(#cover):not(script):not(style){visibility:hidden!important}
 
 /* tap a face portrait / photo to see it large */
-.jphoto img{cursor:zoom-in}
+.jport img{cursor:zoom-in}
 .zfig{position:fixed;box-sizing:border-box;z-index:160;margin:0!important;padding:6px;background:#1b1611;border-radius:12px;transition:left .25s ease,top .25s ease,width .25s ease,box-shadow .25s ease;cursor:zoom-out}
 .zfig img{width:100%!important;height:auto!important}
 .zfig figcaption{color:#e8dcc8}
@@ -2443,7 +2443,7 @@ function zoomIn(f,touch){if(ZF&&ZF.src===f)return;zoomOut();const r=f.getBoundin
  ZF={el,src:f,away,from};
  if(touch)setTimeout(()=>addEventListener('pointerdown',away,true),0);else el.addEventListener('mouseleave',zoomOut);
  el.addEventListener('click',zoomOut);addEventListener('scroll',zoomOut,true)}
-['j-portrait','j-photo'].forEach(id=>{const f=$(id);if(!f)return;
+['j-portrait'].forEach(id=>{const f=$(id);if(!f)return;
  f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')zoomIn(f,false)});
  f.addEventListener('click',e=>{if(e.pointerType==='mouse'||!e.pointerType&&matchMedia('(hover:hover)').matches)return;e.preventDefault();ZF&&ZF.src===f?zoomOut():zoomIn(f,true)})});
 $('j-scene').onclick=closeJV;$('s-prev').onclick=prevPage;$('s-next').onclick=nextPage;
