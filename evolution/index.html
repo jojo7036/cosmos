@@ -1585,7 +1585,7 @@ function drawIntro(){
  });
  if(k<.05){ctx.fillStyle='rgba(60,48,34,.75)';ctx.font=(land?'600 13px':'600 10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='center';
   MARCH.forEach(([sp,,,zh,en],i)=>{const x=MX(i);ctx.save();ctx.translate(x,base+285*zs+(land?18:14));ctx.rotate(land?0:0);ctx.fillText(String(i+1),0,0);ctx.restore()})}
- if(ZH>=0&&ZB[ZH]){const [x,y,s]=ZB[ZH];ZHa+=(1-ZHa)*.25;const f=1+.75*ZHa,m=ZSM[ZH];if(m){const sc=s*f/ZSH,bx0=x+m[0]*sc-8,by0=y+m[1]*sc-8,bw=m[2]*sc+16,bh=m[3]*sc+14;ctx.save();ctx.globalAlpha=Math.min(1,ZHa*1.5);ctx.shadowColor='rgba(60,40,20,.25)';ctx.shadowBlur=14;ctx.fillStyle='#e8dcc2';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx0,by0,bw,bh,12):ctx.rect(bx0,by0,bw,bh);ctx.fill();ctx.restore()}drawSpr(ZH,x,y+0,s*f);
+ if(ZH>=0&&ZB[ZH]){const [x,y,s]=ZB[ZH];ZHa+=(1-ZHa)*.25;const f=1+.75*ZHa,m=ZSM[ZH];drawSpr(ZH,x,y+0,s*f);
   const nm=MARCH[ZH][lang==='zh'?3:4],fs=land?20:16;ctx.font=`700 ${fs}px "Noto Sans TC",sans-serif`;const tw=ctx.measureText(nm).width+22,top=m?y+m[1]*s*f/ZSH:y-s*f;
   const bx=Math.max(6,Math.min(W-tw-6,x-tw/2)),by=Math.max(6,top-fs-22);ctx.globalAlpha=Math.min(1,ZHa*1.4);ctx.fillStyle='#e8631a';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,tw,fs+14,(fs+14)/2):ctx.rect(bx,by,tw,fs+14);ctx.fill();
   ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(nm,bx+11,by+fs+3);ctx.globalAlpha=1}
@@ -2694,7 +2694,7 @@ const ST=(()=>{
     hits.push({k:STFIG[i],i,x,y,hp,x0:x+M[0]*s,y0:y+M[1]*s,x1:x+(M[0]+M[2])*s,y1:y+(M[1]+M[3])*s,fig:1})}});
   const FIGOF={africanus:5,boisei:6,habilis:7,erectus:8,heidelbergensis:11,neanderthal:12,sapiens:13};
   ERAS.forEach(E=>{if(E.ch&&E.key!=='neolithic')return;const fi=FIGOF[E.key],fq=fi!==undefined&&hits.find(q=>q.fig&&q.i===fi);
-   const p=fq?[fq.x,fq.y+9]:posOf(E.key);if(p)hits.push({k:E.key,x:p[0],y:p[1]})})}
+   const p=fq?[fq.x,fq.y+(phone?16:20)]:posOf(E.key);if(p)hits.push({k:E.key,x:p[0],y:p[1]})})}
  function label(k){const E=ERAS[idx(k)];if(!E)return'';return E.ch&&k==='neolithic'?(lang==='zh'?'農業與文明、今天':'Farming, civilisations, today'):E[lang].short}
  function frame(t){raf=0;if(box.hidden||!base)return;g.setTransform(1,0,0,1,0,0);g.drawImage(base,0,0);g.setTransform(dpr,0,0,dpr,0,0);
   const E0=ERAS[cur],curK=E0.ch?'neolithic':E0.key,pl=(t||0)/1000;
@@ -2707,8 +2707,7 @@ const ST=(()=>{
    g.fillStyle='#e8631a';g.beginPath();g.roundRect?g.roundRect(bx,by,tw,22,11):g.rect(bx,by,tw,22);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(txt,bx+8,by+15.5)}
   const hq=hits[hov];if(hq&&hq.fig&&ZSIMG.complete){ha+=(1-ha)*.25;const f=1+1.1*ha,M=ZSM[hq.i],sc=hq.hp*f/ZSH;
    {const r0=[hq.x0-2,hq.y0-2,hq.x1-hq.x0+4,hq.y1-hq.y0+4];g.setTransform(1,0,0,1,0,0);g.drawImage(bare,r0[0]*dpr,r0[1]*dpr,r0[2]*dpr,r0[3]*dpr,r0[0]*dpr,r0[1]*dpr,r0[2]*dpr,r0[3]*dpr);g.setTransform(dpr,0,0,dpr,0,0);
-    const bx0=hq.x+M[0]*sc-8,by0=hq.y+M[1]*sc-8,bw=M[2]*sc+16,bh=M[3]*sc+14;g.save();g.globalAlpha=Math.min(1,ha*1.5);g.shadowColor='rgba(60,40,20,.25)';g.shadowBlur=14;g.fillStyle='#e8dcc2';
-    g.beginPath();g.roundRect?g.roundRect(bx0,by0,bw,bh,12):g.rect(bx0,by0,bw,bh);g.fill();g.restore()}
+}
    g.drawImage(ZSIMG,M[4],0,M[5],M[6],hq.x+M[0]*sc,hq.y+M[1]*sc,M[2]*sc,M[3]*sc);
    const nm=MARCH[hq.i][lang==='zh'?3:4],fs=phone?15:18;g.font=`700 ${fs}px "Noto Sans TC",sans-serif`;const tw=g.measureText(nm).width+20,bx=Math.max(4,Math.min(w-tw-4,hq.x-tw/2)),by=Math.max(4,hq.y+M[1]*sc-fs-20);
    g.globalAlpha=Math.min(1,ha*1.4);g.fillStyle='#e8631a';g.beginPath();g.roundRect?g.roundRect(bx,by,tw,fs+12,(fs+12)/2):g.rect(bx,by,tw,fs+12);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(nm,bx+10,by+fs+2);g.globalAlpha=1}else ha=0;
