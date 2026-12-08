@@ -1538,7 +1538,7 @@ const SIL=[{"h":0.356,"x":0.1129,"p":[-0.106,-0.353,-0.12,-0.334,-0.123,-0.316,-
 // [species drawn, bush row (null = Miocene ape), time placed on bar, zh label, en label]
 const MARCH=[['plio',null,0,'上猿','Pliopithecus'],['procon',null,0,'原康修爾猿','Proconsul'],['dryo',null,0,'森林古猿','Dryopithecus'],['oreo',null,0,'山猿','Oreopithecus'],['rama',null,0,'拉瑪古猿（今西瓦古猿）','Ramapithecus (now Sivapithecus)'],
  ['afr','afar',3.0e6,'非洲南方古猿','Australopithecus africanus'],['rob','para',1.6e6,'粗壯南方古猿（今粗壯傍人）','A. robustus (now Paranthropus)'],['adv','habilis',1.9e6,'進步型南方古猿（約今巧人）','Advanced Australopithecine (≈ H. habilis)'],['erectus','erectus',1.4e6,'直立人','Homo erectus'],
- ['stein','nean',3.6e5,'早期智人（今歸尼安德塔支系）','Early Homo sapiens (now early Neanderthal lineage)'],['solo','erectus',1.12e5,'梭羅人（晚期直立人）','Solo Man (late H. erectus)'],['rhod','heid',3e5,'羅德西亞人','Rhodesian Man'],['nean','nean',8e4,'尼安德塔人','Neanderthal Man'],['cro','sap',3.5e4,'克羅馬儂人','Cro-Magnon Man'],['modern','sap',0,'現代人','Modern Man']];
+ ['stein','nean',3.6e5,'早期智人（今歸尼安德塔支系）','Early Homo sapiens (now early Neanderthal lineage)'],['solo','erectus',1.12e5,'梭羅人（晚期直立人）','Solo Man (late H. erectus)'],['rhod','heid',3e5,'羅德西亞人（今多歸海德堡人）','Rhodesian Man (now usually H. heidelbergensis)'],['nean','nean',8e4,'尼安德塔人','Neanderthal Man'],['cro','sap',3.5e4,'克羅馬儂人（早期歐洲智人）','Cro-Magnon Man (early European H. sapiens)'],['modern','sap',0,'現代人','Modern Man']];
 function drawTrace(i,x,y,hp,fill){const p=SIL[i].p;ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(x+p[0]*hp,y+p[1]*hp);for(let j=2;j<p.length;j+=2)ctx.lineTo(x+p[j]*hp,y+p[j+1]*hp);ctx.closePath();ctx.fill()}
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const ZIMG=new Image();ZIMG.src=ZAL;const ZSIMG=new Image();ZSIMG.src=ZSPR;
