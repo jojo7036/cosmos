@@ -597,7 +597,7 @@ window.MODERN=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDA
 // ===== Text: UI =====
 const UI={
 zh:{title:'人類演化之旅',sub:'從 366 萬年前火山灰上的一串腳印出發，走過六種人族生活的土地，直到地球上只剩下智人；再看農業誕生，以及世界各地最早的文明如何出現。',
- start:'開始旅程',other:'English',small:'點一下畫面就會播放背景音樂，按音符按鈕可以開關。',
+ start:'開始旅程',other:'English',small:'背景音樂預設開啟，按音符按鈕可以開關。',
  hint:'拖曳畫面環顧四周，點擊動物或人物認識牠們',act:n=>`第 ${n} 幕`,
  hStory:'當時的情境',hFauna:'同時代的動物',hFlora:'植物與地景',hNote:'你知道嗎',
  tabs:['人族演化','文明曙光'],axisA:['400 萬年前','300 萬','200 萬','100 萬','今天'],axisB:['1.2 萬年前','9000','6000','3000','今天'],
@@ -606,7 +606,7 @@ zh:{title:'人類演化之旅',sub:'從 366 萬年前火山灰上的一串腳印
  ago:v=>v>=1e4?`約 ${fmtW(v)} 萬年前`:`約 ${v.toLocaleString('en-US')} 年前`,
  species:'物種存在'},
 en:{title:'The Human Journey',sub:'Start with footprints pressed into volcanic ash 3.66 million years ago, walk through the lands of six kinds of humans until only Homo sapiens is left, then watch farming begin and the first civilizations rise around the world.',
- start:'Begin the journey',other:'中文',small:'Background music starts when you tap; use the note button to switch it on or off.',
+ start:'Begin the journey',other:'中文',small:'Background music is on by default; use the note button to switch it off.',
  hint:'Drag to look around. Tap an animal or person to learn about it.',act:n=>`Act ${n}`,
  hStory:'The scene',hFauna:'Animals of the time',hFlora:'Plants and landscape',hNote:'Did you know?',
  tabs:['Human evolution','Dawn of civilization'],axisA:['4 million yrs ago','3 M','2 M','1 M','Today'],axisB:['12,000 yrs ago','9,000','6,000','3,000','Today'],
@@ -1565,10 +1565,10 @@ function drawIntro(){
  if(k>0&&bA>.01){ctx.globalAlpha=k*bA;ctx.strokeStyle='rgba(60,48,34,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax0,bot+8);ctx.lineTo(ax1,bot+8);ctx.stroke();ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';
   const ticks=lang==='zh'?[[4e6,'400 萬年前'],[2e6,'200 萬'],[1e6,'100 萬'],[3e5,'30 萬'],[0,'今天']]:[[4e6,'4 M yrs ago'],[2e6,'2 M'],[1e6,'1 M'],[3e5,'300 k'],[0,'Today']];
   for(const [t,l] of ticks){const x=tx(t);ctx.fillRect(x,bot+4,1,8);ctx.textAlign=t===4e6?'left':t===0?'right':'center';ctx.fillText(l,x,bot+28)}
-  ROWS.forEach(([sp,a,b],i)=>{const ry=rowY(i),bx=tx(a),ex=tx(b);ctx.fillStyle=i===6?'#c9801c':'rgba(201,128,28,.55)';ctx.fillRect(bx,ry-2,Math.max(4,ex-bx),4);
+  ROWS.forEach(([sp,a,b],i)=>{const ry=rowY(i),bx=tx(a),ex=tx(b);ctx.fillStyle=ZGRP[[1,2,3,4,6,5,7][i]][0];ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,ry-3,Math.max(6,ex-bx),6,3):ctx.rect(bx,ry-3,Math.max(6,ex-bx),6);ctx.fill();
    ctx.fillStyle='#2a231b';ctx.font='500 13px "Noto Sans TC",sans-serif';const sh=ROWS[i][lang==='zh'?3:4];
    if(bx>ax0+(ax1-ax0)*.45||(!land&&ry<130&&ex+8+ctx.measureText(sh).width>W-70)){ctx.textAlign='right';ctx.fillText(sh,bx-8,ry+4)}else{ctx.textAlign='left';ctx.fillText(sh,ex+8,ry+4)}});
-  ctx.textAlign='left';ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';ctx.fillText(lang==='zh'?'中新世古猿（約 2,300–700 萬年前），多為旁支：':'Miocene apes (23–7 million years ago), mostly side branches:',ax0,bot+(land?56:50));
+  ctx.textAlign='left';ctx.fillStyle='#5a4a36';ctx.font='13px "Noto Sans TC",sans-serif';{const my=bot+(land?56:50);ctx.fillStyle=ZGRP[0][0];ctx.beginPath();ctx.roundRect?ctx.roundRect(ax0,my-9,10,10,3):ctx.rect(ax0,my-9,10,10);ctx.fill();ctx.fillStyle='#5a4a36';ctx.font='600 13px "Noto Sans TC",sans-serif';ctx.fillText(lang==='zh'?'中新世古猿（約 2,300–700 萬年前）（非人類祖先）':'Miocene apes (23–7 million years ago), not human ancestors',ax0+16,my)}
   ctx.globalAlpha=1}
  const lay=(k2>0&&typeof drawTreeCanvas!=='undefined')?drawTreeCanvas(ctx,W,H,land,lang,k2,Math.min(1,k2*1.25)):null;
  const apeY=Math.min(bot+(land?56:50)+Math.min(land?70:34,rowH*1.6),land?1e9:cvT-20),apeS=Math.min(rowH*1.6,60)/1.2;
@@ -1590,14 +1590,7 @@ function drawIntro(){
   // numbers sit in colour chips: one colour per group by today's classification (legend below)
   MARCH.forEach((m,i)=>{const G=ZGRP[ZGI[i]],x=MX(i),gp=Math.min(i>0?x-MX(i-1):1e3,i<14?MX(i+1)-x:1e3)-3,w=Math.min(gp,land?40:22),bh=land?7:5;ctx.fillStyle=G[0];ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y0+(ph-bh)/2,w,bh,bh/2):ctx.rect(x-w/2,y0+(ph-bh)/2,w,bh);ctx.fill()});
   const ly=y0+ph+(land?16:11),lh=land?20:W<360?12.5:14;
-  // Miocene apes 1-5
-  {const a=MX(0)-8,b=MX(4)+8,cx=(a+b)/2;ctx.strokeStyle=ZGRP[0][0];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a,ly-6);ctx.lineTo(a,ly-2);ctx.lineTo(b,ly-2);ctx.lineTo(b,ly-6);ctx.stroke();
-   ctx.fillStyle='#4a4034';ctx.font=`600 ${fs}px "Noto Sans TC",sans-serif`;ctx.textAlign='center';const T=fsz?['（中新世古猿）','（非人類祖先）']:['(Miocene apes)','(not human ancestors)'];ctx.fillText(T[0],cx,ly+lh*.45);ctx.fillText(T[1],cx,ly+lh*1.4)}
-  // legend for 6-15
-  {let x=MX(5)-ph/2,y=ly+lh*.45;const xr=x1;ctx.font=`600 ${fs}px "Noto Sans TC",sans-serif`;ctx.textAlign='left';
-   for(let g=1;g<ZGRP.length;g++){const t=ZGRP[g][fsz?1:2],w=ph*.7+4+ctx.measureText(t).width+(land?14:8);if(x+w>xr+6){x=MX(5)-ph/2;y+=lh*.95}
-    ctx.fillStyle=ZGRP[g][0];ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y-ph*.35,ph*.7,ph*.7,3):ctx.rect(x,y-ph*.35,ph*.7,ph*.7);ctx.fill();ctx.fillStyle='#3a3024';ctx.fillText(t,x+ph*.7+4,y+.5);x+=w}
-   ZLEGB=y+lh*.6;if(!land)window.ZLEGH=ZLEGB-(base+285*zs)+14}
+  ZLEGB=y0+ph+(land?6:4);if(!land)window.ZLEGH=ZLEGB-(base+285*zs)+14;
   ctx.textBaseline='alphabetic'}
  if(ZH>=0&&ZB[ZH]){const [x,y,s]=ZB[ZH];ZHa+=(1-ZHa)*.25;const f=1+.75*ZHa,m=ZSM[ZH];drawSpr(ZH,x,y+0,s*f);
   const nm=MARCH[ZH][lang==='zh'?3:4],fs=land?20:16;ctx.font=`700 ${fs}px "Noto Sans TC",sans-serif`;const tw=ctx.measureText(nm).width+22,top=m?y+m[1]*s*f/ZSH:y-s*f;
@@ -2184,9 +2177,9 @@ function drawTreeCanvas(ctx,W,H,land,L,alpha,grow,o){
  const lay=treeLayout(W,H,land,L,o),{X,xa,xb,leaves}=lay,zh=L==='zh';
  ctx.save();ctx.globalAlpha=alpha;
  // shaded band: the human part of the tree, with time stretched
- const bx=X(7);ctx.fillStyle='rgba(201,128,28,.08)';ctx.fillRect(bx,lay.top-6,xb-bx,lay.bot-lay.top+12);
- ctx.fillStyle='#8a5a1c';ctx.font=(land?'600 12.5px':'600 10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';
- const hy=lay.top+(land?10:8);
+ const bx=X(7);ctx.fillStyle='rgba(201,128,28,.17)';ctx.fillRect(bx,lay.top-6,xb-bx,lay.bot-lay.top+12);
+ ctx.fillStyle='#8a5a1c';ctx.font=(land?'700 17px':'700 '+Math.min(12.5,W/30).toFixed(1)+'px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';
+ const hy=lay.top+(land?14:10);
  ctx.fillText(land?(zh?'人類這一支（700 萬年內，時間放大顯示）':'The human branch (last 7 million years, time stretched)'):(zh?'人類這一支（時間放大）':'Human branch (stretched)'),bx+6,hy);
  // grow from left to right
  ctx.beginPath();ctx.rect(0,0,xa+(lay.xr-xa)*grow+4,H);ctx.clip();
@@ -2800,10 +2793,12 @@ const MUS=(()=>{
    const c=cur;setTimeout(()=>{if(!on&&c)c.a.pause()},1300)}}
  function pref(){try{return localStorage.getItem('evo-music')}catch(e){return null}}
  const EV=['pointerdown','keydown','touchend'];
- function first(e){if(e.target&&e.target.closest&&e.target.closest('.musbtn'))return;EV.forEach(t=>removeEventListener(t,first,true));if(pref()!=='off'&&!on)set(true)}
+ function first(e){if(e.target&&e.target.closest&&e.target.closest('.musbtn'))return;EV.forEach(t=>removeEventListener(t,first,true));if(pref()==='off')return;if(!on)set(true);else{if(ac&&ac.state==='suspended')ac.resume();kick()}}
+ function kick(){if(!cur||!cur.a.paused)return;const o=cur;cur=null;try{o.a.pause();o.a.src=''}catch(e){}play(LIST[group][idx[group]])}
+ setTimeout(()=>{if(pref()!=='off'&&!on)set(true)},300);   // music defaults to on; if the browser blocks autoplay, the first tap or key starts it
  EV.forEach(t=>addEventListener(t,first,true));
  document.addEventListener('visibilitychange',()=>{if(!cur)return;if(document.hidden)cur.a.pause();else if(on)cur.a.play().catch(()=>{})});
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.musbtn');if(!b)return;e.preventDefault();set(!on,true)});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.musbtn');if(!b)return;e.preventDefault();if(on&&cur&&(cur.a.paused||(ac&&ac.state==='suspended'))){if(ac&&ac.state==='suspended')ac.resume();kick();return}set(!on,true)});
  function credit(){const t=CREDIT[typeof lang!=='undefined'&&lang==='en'?'en':'zh'];document.querySelectorAll('.mcred').forEach(e=>e.textContent=t);document.querySelectorAll('.musbtn').forEach(b=>b.title=t)}
  setTimeout(credit,0);
  {const c=document.getElementById('cover');if(c&&c.hidden)group='journey'}   // opened straight onto a page (link with #key)
