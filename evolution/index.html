@@ -2765,22 +2765,28 @@ function toCover(n){try{zoomOut()}catch(_){}if(typeof cloClose==='function')cloC
 // African-drum adventure tracks by Kevin MacLeod; the cover plays "Rite of Passage"; the journey plays a calm playlist. Tracks cross-fade into each other, and the music
 // fades in and out when switched. Starts on the first tap/click (browsers require a gesture) unless the viewer turned it off.
 const MUS=(()=>{
- const LIST={cover:['music/rite.mp3'],journey:['music/accralate.mp3','music/rite.mp3','music/monkoto.mp3']};
+ const LIST={cover:['music/rite.mp3','music/monkoto.mp3','music/accralate.mp3'],journey:['music/accralate.mp3','music/rite.mp3','music/monkoto.mp3']};
  const VOL=.55,XF=4;   // overall level, cross-fade seconds
- let ac=null,master=null,on=false,group='cover',idx={cover:0,journey:0},cur=null,timer=null;
+ let ac=null,master=null,env=null,clk=0,trk=0,on=false,group='cover',idx={cover:0,journey:0},cur=null,timer=null;
  const CREDIT={zh:'配樂：Kevin MacLeod（incompetech.com）〈Rite of Passage〉〈Accralate〉〈Monkoto〉，CC BY 3.0，取自 Wikimedia Commons',
   en:'Music: Kevin MacLeod (incompetech.com), "Rite of Passage", "Accralate", "Monkoto" (CC BY 3.0, via Wikimedia Commons)'};
- function ensure(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}catch(e){ac=null}}
- function voice(src){const a=new Audio();a.src=src;a.preload='auto';a.crossOrigin='anonymous';const v={a,g:null};
+ function ensure(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;env=ac.createGain();env.gain.value=1;master.connect(env);env.connect(ac.destination)}catch(e){ac=null}}
+ function voice(src){const a=new Audio();a.src=src;a.preload='auto';a.loop=true;a.crossOrigin='anonymous';const v={a,g:null};
   if(ac){try{const s=ac.createMediaElementSource(a);v.g=ac.createGain();v.g.gain.value=0;s.connect(v.g);v.g.connect(master)}catch(e){v.g=null}}
   if(!v.g)a.volume=0;return v}
  function ramp(v,to,sec){if(v.g){const t=ac.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(to,t+sec)}
   else{const from=v.a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/(sec*1000));v.a.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(st)};st()}}
- function play(src){const old=cur;const v=voice(src);cur=v;v.a.addEventListener('ended',()=>{if(cur===v)advance()});v.a.play().catch(()=>{});ramp(v,1,XF);
+ function play(src){const old=cur;trk=0;const v=voice(src);cur=v;v.a.addEventListener('ended',()=>{if(cur===v)advance()});v.a.play().catch(()=>{});ramp(v,1,XF);
   if(old){ramp(old,0,XF);setTimeout(()=>{old.a.pause();old.a.src=''},XF*1000+200)}}
  function advance(){const L=LIST[group];idx[group]=(idx[group]+1)%L.length;play(L[idx[group]])}
  // start the next track a little before this one ends, so they overlap instead of leaving a gap
- function tick(){if(!on||!cur)return;const a=cur.a;if(a.duration&&a.currentTime>a.duration-XF-.3&&!cur.next){cur.next=1;advance()}}
+ // JO's pattern: after every minute of music the level eases down to 60 % for 15 s, then back up (cycle 60 + 3 + 15 + 3 s);
+ // every 3 minutes the music moves on to the next track of the same drum style.
+ const CYC=[60,3,15,3],LOW=.6;
+ function envAt(t){t%=CYC[0]+CYC[1]+CYC[2]+CYC[3];return t>=CYC[0]&&t<CYC[0]+CYC[1]+CYC[2]?LOW:1}   // setTargetAtTime gives the ~3 s glide each way
+ function tick(){if(!on||!cur)return;const a=cur.a;
+  if(!a.paused&&!document.hidden){clk+=.5;trk+=.5;if(env)env.gain.setTargetAtTime(envAt(clk),ac.currentTime,.8);else if(!cur.g)a.volume=envAt(clk);
+   if(trk>=180&&!cur.next){cur.next=1;advance();return}}}
  function style(k){const g=(k==='ritual'||k==='cover')?'cover':'journey';if(g===group)return;group=g;if(on)play(LIST[group][idx[group]])}
  function set(v,save){on=v;if(save)try{localStorage.setItem('evo-music',v?'on':'off')}catch(e){}
   document.querySelectorAll('.musbtn').forEach(b=>{b.setAttribute('aria-pressed',String(v));b.classList.toggle('on',v)});
@@ -2802,7 +2808,7 @@ const MUS=(()=>{
  function credit(){const t=CREDIT[typeof lang!=='undefined'&&lang==='en'?'en':'zh'];document.querySelectorAll('.mcred').forEach(e=>e.textContent=t);document.querySelectorAll('.musbtn').forEach(b=>b.title=t)}
  setTimeout(credit,0);
  {const c=document.getElementById('cover');if(c&&c.hidden)group='journey'}   // opened straight onto a page (link with #key)
- return{set,style,credit,get on(){return on},get playing(){return cur?{src:cur.a.src,t:cur.a.currentTime,paused:cur.a.paused}:null}};
+ return{set,style,credit,get on(){return on},get level(){return env?+env.gain.value.toFixed(2):null},get playing(){return cur?{src:cur.a.src,t:cur.a.currentTime,paused:cur.a.paused}:null}};
 })();
 window.MUS=MUS;
 }</script>
