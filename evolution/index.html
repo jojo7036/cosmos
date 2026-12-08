@@ -110,7 +110,7 @@ button{font:inherit;color:inherit}
 #info{display:grid}
 .close{display:grid;position:sticky;top:0;float:right;margin:-4px -6px 0 8px}
 .hud{right:72px}
-.ctl{flex-direction:column}
+.ctl{flex-direction:column}.intro .ctl{flex-direction:row;top:calc(env(safe-area-inset-top,0px) + 8px)}.intro .ctl .ib{width:36px;height:36px}
 }
 @media(max-width:600px){
 .axis span:nth-child(2),.axis span:nth-child(4){display:none}
@@ -1540,6 +1540,9 @@ const MARCH=[['plio',null,0,'上猿','Pliopithecus'],['procon',null,0,'原康修
  ['afr','afar',3.0e6,'非洲南方古猿','Australopithecus africanus'],['rob','para',1.6e6,'粗壯南方古猿（今粗壯傍人）','A. robustus (now Paranthropus)'],['adv','habilis',1.9e6,'進步型南方古猿（約今巧人）','Advanced Australopithecine (≈ H. habilis)'],['erectus','erectus',1.4e6,'直立人','Homo erectus'],
  ['stein','nean',3.6e5,'早期智人（今歸尼安德塔支系）','Early Homo sapiens (now early Neanderthal lineage)'],['solo','erectus',1.12e5,'梭羅人（晚期直立人）','Solo Man (late H. erectus)'],['rhod','heid',3e5,'羅德西亞人（今多歸海德堡人）','Rhodesian Man (now usually H. heidelbergensis)'],['nean','nean',8e4,'尼安德塔人','Neanderthal Man'],['cro','sap',3.5e4,'克羅馬儂人（早期歐洲智人）','Cro-Magnon Man (early European H. sapiens)'],['modern','sap',0,'現代人','Modern Man']];
 function drawTrace(i,x,y,hp,fill){const p=SIL[i].p;ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(x+p[0]*hp,y+p[1]*hp);for(let j=2;j<p.length;j+=2)ctx.lineTo(x+p[j]*hp,y+p[j+1]*hp);ctx.closePath();ctx.fill()}
+// today's classification of Zallinger's 15 figures: [colour, zh, en]
+const ZGRP=[['#8f8676','中新世古猿','Miocene apes'],['#c9801c','南方古猿','Australopithecus'],['#8c6239','傍人','Paranthropus'],['#6b8e23','巧人','H. habilis'],['#2f7fa3','直立人','H. erectus'],['#c0473a','尼安德塔人支系','Neanderthal line'],['#7b5ea7','海德堡人','H. heidelbergensis'],['#1f8a70','智人','H. sapiens']];
+const ZGI=[0,0,0,0,0,1,2,3,4,5,4,6,5,7,7];var ZLEGB=0;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const ZIMG=new Image();ZIMG.src=ZAL;const ZSIMG=new Image();ZSIMG.src=ZSPR;
 // the figures cut out of the original colour painting; anchored at the foot centre like the old traces
@@ -1549,13 +1552,13 @@ function drawIntro(){
  const P=introK,k=ease(Math.min(1,Math.max(0,P))),k2=ease(Math.min(1,Math.max(0,P-1))),land=W>760&&W>H,bA=1-k2;
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ece1c9');g.addColorStop(1,'#dccbab');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const cvT=land?H:Math.min(H*.39,($('cover')&&!$('cover').hidden?$('cover').getBoundingClientRect().top:H*.39)||H*.39);
- const top=land?H*.14:Math.max(22,H*.03),bot=land?H*.68:Math.max(top+120,cvT-118),base=land?H*.6:H*.31;
+ const top=land?H*.14:Math.max(22,H*.03),bot=land?H*.68:Math.max(top+120,cvT-118),base=land?H*.6:Math.min(H*.27,cvT-285*(W*.94/5777)-(window.ZLEGH||74)-6);
  const x0=land?W*.03:W*.03,x1=land?W*.57:W*.97;
  // the original colour spread (5777 x 1584 px); silhouettes were traced from it, so they line up exactly with its figures
  const zs=Math.min((x1-x0)/5777,(base-top)*.92/869),zw=5777*zs,zx=x0+((x1-x0)-zw)/2,mh=869*zs,MX=i=>zx+SIL[i].x*zw;
  const zA=Math.max(0,1-P*3.2);   // the photo fades out as FIX starts, the silhouettes take over
  if(zA>0&&ZIMG.complete&&ZIMG.naturalWidth){ctx.globalAlpha=zA;ctx.drawImage(ZIMG,zx,base-1299*zs,zw,1584*zs);ctx.globalAlpha=1;
-  if(k<.05){ctx.fillStyle='rgba(60,48,34,.7)';ctx.font=(land?'12px':'10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';ctx.fillText(!land?(lang==='zh'?'原圖：Zallinger，《Early Man》1965':'Original: Zallinger, Early Man, 1965'):lang==='zh'?'原圖：Rudolph Zallinger〈The Road to Homo Sapiens〉，《Early Man》(Time-Life, 1965)':'Original: Rudolph Zallinger, “The Road to Homo Sapiens”, Early Man (Time-Life, 1965)',zx,base+285*zs+(land?44:36))}}
+  if(k<.05){ctx.fillStyle='rgba(60,48,34,.7)';ctx.font=(land?'12px':'10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='left';ctx.fillText(!land?(lang==='zh'?'原圖：Zallinger，《Early Man》1965':'Original: Zallinger, Early Man, 1965'):lang==='zh'?'原圖：Rudolph Zallinger〈The Road to Homo Sapiens〉，《Early Man》(Time-Life, 1965)':'Original: Rudolph Zallinger, “The Road to Homo Sapiens”, Early Man (Time-Life, 1965)',zx,(ZLEGB||base+285*zs+(land?44:36))+(land?16:10))}}
  const sA=Math.min(1,P*3.2);
  const ax0=land?W*.06:W*.06,ax1=land?W*.565:W*.94,tx=t=>ax0+(ax1-ax0)*(1-Math.sqrt(t/4e6)),rowH=(bot-top)/ROWS.length,rowY=i=>top+rowH*(i+1)-4;
  S.fog='#000000';S.dim=0;S.night=0;
@@ -1583,8 +1586,20 @@ function drawIntro(){
   if(!row&&k>.85&&bA>.01){ctx.globalAlpha=(k-.85)/.15*bA;ctx.fillStyle='#5a4a36';ctx.textAlign='center';ctx.font=(land?'600 13px':'600 10px')+' "Noto Sans TC",sans-serif';
    ctx.fillText((typeof TL_!=='undefined'?TL_[lang][['plio','procon','dryo','oreo','rama'][i]].replace(/[（(].*$/,'').replace(' †',''):''),xx,yy+(land?20:14));ctx.globalAlpha=1}
  });
- if(k<.05){ctx.fillStyle='rgba(60,48,34,.75)';ctx.font=(land?'600 13px':'600 10.5px')+' "Noto Sans TC",sans-serif';ctx.textAlign='center';
-  MARCH.forEach(([sp,,,zh,en],i)=>{const x=MX(i);ctx.save();ctx.translate(x,base+285*zs+(land?18:14));ctx.rotate(land?0:0);ctx.fillText(String(i+1),0,0);ctx.restore()})}
+ if(k<.05){const y0=base+285*zs+(land?14:10),ph=land?20:15,fs=land?12:W<360?9:10,fsz=lang==='zh';ctx.textBaseline='middle';
+  // numbers sit in colour chips: one colour per group by today's classification (legend below)
+  MARCH.forEach((m,i)=>{const G=ZGRP[ZGI[i]],x=MX(i),gp=Math.min(i>0?x-MX(i-1):1e3,i<14?MX(i+1)-x:1e3)-2,w=Math.min(gp,Math.max(ph,(i>8?2:1)*fs*.62+10)),f2=Math.min(fs,(w-3)/((i>8?2:1)*.6));ctx.fillStyle=G[0];ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y0,w,ph,ph/2):ctx.rect(x-w/2,y0,w,ph);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font=`700 ${f2}px "Noto Sans TC",sans-serif`;ctx.textAlign='center';ctx.fillText(String(i+1),x,y0+ph/2+.5)});
+  const ly=y0+ph+(land?16:11),lh=land?20:W<360?12.5:14;
+  // Miocene apes 1-5
+  {const a=MX(0)-8,b=MX(4)+8,cx=(a+b)/2;ctx.strokeStyle=ZGRP[0][0];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a,ly-6);ctx.lineTo(a,ly-2);ctx.lineTo(b,ly-2);ctx.lineTo(b,ly-6);ctx.stroke();
+   ctx.fillStyle='#4a4034';ctx.font=`600 ${fs}px "Noto Sans TC",sans-serif`;ctx.textAlign='center';const T=fsz?['（中新世古猿）','（非人類祖先）']:['(Miocene apes)','(not human ancestors)'];ctx.fillText(T[0],cx,ly+lh*.45);ctx.fillText(T[1],cx,ly+lh*1.4)}
+  // legend for 6-15
+  {let x=MX(5)-ph/2,y=ly+lh*.45;const xr=x1;ctx.font=`600 ${fs}px "Noto Sans TC",sans-serif`;ctx.textAlign='left';
+   for(let g=1;g<ZGRP.length;g++){const t=ZGRP[g][fsz?1:2],w=ph*.7+4+ctx.measureText(t).width+(land?14:8);if(x+w>xr+6){x=MX(5)-ph/2;y+=lh*.95}
+    ctx.fillStyle=ZGRP[g][0];ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y-ph*.35,ph*.7,ph*.7,3):ctx.rect(x,y-ph*.35,ph*.7,ph*.7);ctx.fill();ctx.fillStyle='#3a3024';ctx.fillText(t,x+ph*.7+4,y+.5);x+=w}
+   ZLEGB=y+lh*.6;if(!land)window.ZLEGH=ZLEGB-(base+285*zs)+14}
+  ctx.textBaseline='alphabetic'}
  if(ZH>=0&&ZB[ZH]){const [x,y,s]=ZB[ZH];ZHa+=(1-ZHa)*.25;const f=1+.75*ZHa,m=ZSM[ZH];drawSpr(ZH,x,y+0,s*f);
   const nm=MARCH[ZH][lang==='zh'?3:4],fs=land?20:16;ctx.font=`700 ${fs}px "Noto Sans TC",sans-serif`;const tw=ctx.measureText(nm).width+22,top=m?y+m[1]*s*f/ZSH:y-s*f;
   const bx=Math.max(6,Math.min(W-tw-6,x-tw/2)),by=Math.max(6,top-fs-22);ctx.globalAlpha=Math.min(1,ZHa*1.4);ctx.fillStyle='#e8631a';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,tw,fs+14,(fs+14)/2):ctx.rect(bx,by,tw,fs+14);ctx.fill();
