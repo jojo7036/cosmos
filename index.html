@@ -207,6 +207,13 @@ body.mob #pv p{font-size:14px;line-height:1.6}
 body.flying #pv,body.flying #dock,body.flying .sheet{opacity:0!important;transition:opacity .2s ease}
 body.dkB .sheet,body.dkR .sheet{transition:transform .28s ease,opacity .7s ease}
 @keyframes v29in{from{opacity:0}to{opacity:1}}#pv.open{animation:v29in .6s ease}
+/* v40: 說明欄只能上下捲動 */
+html,body{position:fixed;inset:0;overscroll-behavior:none}body{touch-action:pan-x pan-y}
+#pv,#dock,.sheet{overflow-x:hidden!important;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pv dl,#pv dd,#pv p,.sheet p,.sheet li,#dock p{overflow-wrap:anywhere}
+#pv>.x,#info>.x,#notes>.x{position:sticky!important;top:-6px!important;right:auto!important;display:block;flex:none;z-index:3;transform:none!important;margin:-6px -6px -50px auto;align-self:flex-end}
+.sheet>.x{margin:-6px -8px -50px auto}
+body.dkR:not(.port) #pv>.x,body.dkR:not(.port) .sheet>.x{margin-right:32px}
 </style>
 </head>
 <body>
@@ -322,7 +329,7 @@ body.dkB .sheet,body.dkR .sheet{transition:transform .28s ease,opacity .7s ease}
   </ul>
 </section>
 
-<script>var APPV='39',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='40',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -1906,7 +1913,13 @@ function xrDive(now,v,vp,fb){const{t,p}=DIVE.cur||diveTick(now),rt=nrm(cross(p.f
  xrLoPut(fb,vp.x,vp.y,vp.width,vp.height,0);
 }
 if(/[?&]qa/.test(location.search))window.__E=s=>eval(s);
-['#pv','#info','#notes'].forEach(q=>{const el=$(q),x=el&&el.querySelector(':scope>.x');if(!x)return;x.style.zIndex=3;const f=()=>{x.style.transform=el.scrollTop?'translateY('+el.scrollTop+'px)':''};el.addEventListener('scroll',f,{passive:true});new MutationObserver(f).observe(el,{attributes:true,attributeFilter:['class']})});
+(function(){const P='#pv,#dock,.sheet,#side';let el=null,sx=0,sy=0,ax=0;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];el=e.touches.length===1&&e.target.closest?e.target.closest(P):null;if(el){sx=t.clientX;sy=t.clientY;ax=0}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!el||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(!ax&&Math.abs(dx)+Math.abs(dy)>4)ax=Math.abs(dx)>Math.abs(dy)?1:2;if(!ax)return;
+ if(ax===1){for(let n=e.target;n&&n!==el;n=n.parentElement)if(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;if(e.cancelable)e.preventDefault();return}
+ let sc=null;for(let n=e.target;n;n=n.parentElement){if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)){sc=n;break}if(n===el)break}if(!sc){if(e.cancelable)e.preventDefault();return}const top=sc.scrollTop<=0,bot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;if(((top&&dy>0)||(bot&&dy<0))&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchend',()=>{el=null},{passive:true});
+document.addEventListener('gesturestart',e=>e.preventDefault())})();
 if(/[?&]xrtest/.test(location.search)){window.__enterVR=enterVR;window.__go=go;window.__dive=t=>{if(!DIVE)startDive();DIVE.t0=performance.now()-(t-DIVE.ts)*1e3};window.__hold=()=>diveHold();window.__dv=()=>DIVE&&[DIVE.ts,DIVE.K[0],$('#dvR').textContent,$('#dvC').textContent];window.__xrh=()=>XRHOV&&XRHOV.n;window.__xri=()=>[XRPAN&&XRPAN.info.on,XRPAN&&XRPAN.info.open,XRPAN&&XRPAN.hud.hits.map(h=>h.id+':'+Math.round(h.y)),XRPH&&XRPH.id];window.__xrp=XRPAN?0:0;window.__xrPanels=()=>XRPAN}
 if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(ok=>{if(ok){const b=$('#vrB');b.hidden=false;b.addEventListener('click',enterVR)}}).catch(()=>{})}
 const Q=new URLSearchParams(location.search);
