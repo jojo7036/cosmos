@@ -41,4 +41,4 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 8. 背景音樂
    薩提〈吉諾佩第第一號〉（1888，公有領域），樂譜依 Mutopia Project #37（Public Domain），於瀏覽器內即時合成，未使用錄音。
 
-其餘貼圖、模型、雲霧、旋臂動畫與黑洞畫面皆為本系統程式自行繪製。
+其餘貼圖、模型、雲霧、旋臂動畫、黑洞畫面與觸鬚星系碰撞模擬皆為本系統程式自行繪製。
