@@ -42,7 +42,7 @@ button.on{background:rgba(236,240,247,.92);color:#0b1020;border-color:rgba(236,2
 #side .sp{flex:1}
 #srch{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));z-index:60;padding:10px;border-radius:16px;max-height:70vh;display:flex;flex-direction:column}#srch[hidden]{display:none}#srch .sr{display:flex;gap:8px}#srchI{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;outline:none}#srchI:focus{border-color:#ffcf85}#srchX{min-width:40px}#srchL{overflow:auto;margin-top:8px}#srchL button{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;padding:8px 10px;border-radius:8px;background:none;border:0;color:#fff;font:inherit;font-size:15px;min-height:0}#srchL button small{color:var(--dim);font-size:12px;flex-shrink:0}#srchL button.on,#srchL button:hover{background:rgba(255,207,133,.14)}#srchL .no{color:var(--dim);padding:8px 10px;font-size:13px}
 #tapN{position:fixed;z-index:55;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 14px;border-radius:12px;font:inherit;color:#fff;pointer-events:auto;white-space:nowrap}#tapN[hidden]{display:none}#tapN b{font-size:16px}#tapN span{font-size:11px;color:#ffcf85}
-body.mob #pv:not(.full) .mx{display:none!important}#pvM{display:none;margin:6px 0 4px;font-size:13px;padding:6px 14px;border-radius:999px}body.mob #pv.hasmx:not(.full) #pvM{display:inline-block}body.mob #iList li:nth-child(n+3){display:none}body.mob #pvR{display:none}
+#pvM{display:none!important}
 #side button{padding:0;font-size:20px}
 #side button.t{font-size:13px;padding:0 6px}
 #bot{position:fixed;left:0;right:0;bottom:0;padding:0 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;pointer-events:none}
@@ -197,8 +197,8 @@ body.dkR #dock{padding-top:var(--th)}
 body.dkR #pv{padding-top:var(--th)!important}body.dkR #pv .x{top:calc(var(--th) - 6px)}
 body.dkR .sheet{padding-top:var(--th)}body.dkR .sheet .x{top:calc(var(--th) - 6px)}
 #dock,#pv,.sheet{overscroll-behavior:contain}
-body.dkB #dock,body.dkB .sheet{height:auto!important;max-height:var(--dhm)!important}
-body.dkB #pv{height:auto!important;max-height:var(--dhm)!important;padding:14px 16px max(14px,env(safe-area-inset-bottom))}
+body.dkB #dock,body.dkB .sheet,body.dkB #pv{height:var(--dh)!important;max-height:none!important}body.dkB.narbot #dock,body.dkB.narbot .sheet,body.dkB.narbot #pv{height:auto!important;max-height:var(--dhm)!important}
+body.dkB #pv{padding:14px 16px max(14px,env(safe-area-inset-bottom))}
 body.dkB #pv .nav{position:static;margin:4px 0 0;padding:0;background:none}body.dkB #pv .nav button{min-height:38px;font-size:14px}
 body.mob #pv p{font-size:14px;line-height:1.6}
 #srcB{display:block;margin:14px 0 4px;font-size:13px;min-height:34px;padding:0 12px;color:var(--dim)}
@@ -1259,7 +1259,7 @@ function render(now){
  const d=10**logd;dd=d;const Tg=fly?fly.cur:tgt.pos();eye=add(Tg,mul(camDir(),d));
  const f=nrm(mul(camDir(),-1)),s=nrm(cross(f,[0,0,1])),u=cross(s,f);
  CAM={s,u,f};V=new Float32Array([s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,0,0,0,1]);
- P=persp(FOV,W/H,.004,4e6);if(!!fly!==FLC){FLC=!!fly;document.body.classList.toggle('flying',FLC)}if(!XRV)layout();{const tx=LAY.dw/W,ty=-(LAY.dh+LAY.bh*.6)/H;const lk=Math.min(1,(RDT||.016)*6);LS.x+=(tx-LS.x)*lk;LS.y+=(ty-LS.y)*lk;P[8]=LS.x;P[9]=LS.y}PV=mm(P,V);focal=H*DPR/2/Math.tan(FOV/2);VORB=V;if(XRV){V=mm(XRV.v,V);P=XRV.p;PV=mm(P,V);focal=XRV.vh/2*P[5]}
+ P=persp(FOV,W/H,.004,4e6);if(!!fly!==FLC){FLC=!!fly;document.body.classList.toggle('flying',FLC)}if(!XRV)layout();{const tx=LAY.dw/W,ty=-((W<H?Math.round(H*.4):LAY.dh)+LAY.bh*.6)/H;const lk=Math.min(1,(RDT||.016)*6);LS.x+=(tx-LS.x)*lk;LS.y+=(ty-LS.y)*lk;P[8]=LS.x;P[9]=LS.y}PV=mm(P,V);focal=H*DPR/2/Math.tan(FOV/2);VORB=V;if(XRV){V=mm(XRV.v,V);P=XRV.p;PV=mm(P,V);focal=XRV.vh/2*P[5]}
  const rel=p=>mul(sub(p,eye),1/d),MVP=(B,sc,p)=>mm(PV,m4(B,sc/d,rel(p))),MV=(B,sc,p)=>mm(V,m4(B,sc/d,rel(p)));
  const ap=DOF?.011:0;{const cd=[yaw,pitch,logd],mv=lastCam?Math.abs(cd[0]-lastCam[0])+Math.abs(cd[1]-lastCam[1])+Math.abs(cd[2]-lastCam[2])*.6:1;lastCam=cd;TMIX=fly?.75:Math.min(1,.42+mv*6);if(XRV)TMIX=Math.min(1,TMIX+XRHM*40)}
  gl.bindFramebuffer(gl.FRAMEBUFFER,FBS.ms||FBS.s);gl.viewport(0,0,FBS.w,FBS.h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -1885,7 +1885,7 @@ const body=document.body,sheetOpen=!!document.querySelector('.sheet.open'),pvOpe
  const immSel=IMM&&!TOUR&&(pvOpen||sheetOpen),hide=(IMM&&!immSel)||body.classList.contains('fsx'),open=!hide&&(immSel||!DKC||pvOpen||sheetOpen),bottom=W<H;
  const dw=open&&!bottom&&!(typeof NAR!=='undefined'&&NAR&&!NARI)?Math.round(typeof NAR!=='undefined'&&NAR?Math.max(240,W*.25):(body.classList.contains('sumon')?Math.min(300,Math.max(260,W*.24)):Math.max(280,Math.min(W*.5,W/3)))):0,nb=typeof NAR!=='undefined'&&!!NAR;body.classList.toggle('narbot',nb);body.classList.toggle('narhide',nb&&!NARI);
  body.classList.toggle('dkR',open&&!bottom);body.classList.toggle('dkB',open&&bottom);body.classList.toggle('dkoff',!open);body.classList.toggle('short',H<500);body.classList.toggle('port',bottom);$('#notesBtn').classList.toggle('on',open||(nb&&!!NARI));
- const full=pvOpen&&$('#pv').classList.contains('full'),dhm=Math.round(H*(nb?.25:body.classList.contains('sumon')?.4:full?.7:.42));let dh=0;if(open&&bottom&&(!nb||NARI)){document.documentElement.style.setProperty('--dhm',dhm+'px');const el=pvOpen?$('#pv'):sheetOpen?document.querySelector('.sheet.open'):$('#dock');dh=Math.min(dhm,Math.max(96,Math.round(el.offsetHeight||dhm)))}
+ const dhm=Math.round(H*(nb?.25:.4));let dh=0;if(open&&bottom&&(!nb||NARI)){document.documentElement.style.setProperty('--dhm',dhm+'px');const el=pvOpen?$('#pv'):sheetOpen?document.querySelector('.sheet.open'):$('#dock');dh=nb?Math.min(dhm,Math.max(96,Math.round(el.offsetHeight||dhm))):dhm}
  const tw=bottom?0:Math.round(Math.max(280,Math.min(W*.5,W/3)))-24,tp=$('#top'),th=tp.offsetHeight||60,sr=bottom?0:body.classList.contains('sumon')&&dw?dw:Math.max(dw,tw+12);
  const bot=$('#bot'),bh=(hide||IMM)?0:bot.offsetHeight;const sd=$('#side');
  const k=dw+','+dh+','+bh+','+W+','+H+','+th+','+sr;if(k!==LAY.k){LAY={dw,dh,bh,k};const st=document.documentElement.style;st.setProperty('--dw',dw+'px');st.setProperty('--dh',dh+'px');st.setProperty('--bh',bh+'px');st.setProperty('--tw',tw+'px');st.setProperty('--th',(th+20)+'px');st.setProperty('--sr',sr+'px');
