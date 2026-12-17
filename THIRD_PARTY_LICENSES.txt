@@ -11,7 +11,7 @@
 3. 太空望遠鏡影像（img/ph*.jpg、img/sol_*、img/xdf.jpg、img/atlas.*）
    NASA / ESA / CSA / STScI，各影像署名見頁面賞析頁；M42：NASA、ESA、M. Robberto。
    NASA 與 STScI 不主張著作權。本系統未獲 NASA、ESA、CSA、STScI、JPL 或 Caltech 背書。
-   船底座星雲（img/ph10.jpg、img/pt10.jpg、img/sol_ph10*）：ESO/T. Preibisch，eso1208a（https://www.eso.org/public/images/eso1208a/），
+   船底座星雲（img/ph10.jpg、img/pt10.jpg、img/sol_ph10*）：ESO/J. Emerson/M. Irwin/J. Lewis，eso1828a（https://www.eso.org/public/images/eso1828a/），
    授權 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；sol_ph10 為去除星點並推算深度後的衍生圖。本系統未獲 ESO 背書。
    賞析列縮圖 img/pt*.jpg 由各影像縮小裁切而成。
 
