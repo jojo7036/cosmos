@@ -280,7 +280,7 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
 <div id="srch" class="glass" hidden role="dialog" aria-label="搜尋天體"><div class="sr"><input id="srchI" type="search" placeholder="搜尋：M42、仙女座、火星、天狼星…" autocomplete="off" enterkeyhint="go"><button id="srchX" aria-label="關閉搜尋">✕</button></div><div id="srchL" role="listbox"></div></div>
 <button id="tapN" class="glass" hidden><b></b><span>再點一下看說明</span></button>
 <div id="skv" hidden><canvas id="skvC"></canvas><button id="skvX" class="glass">✕ 離開</button><div id="skvM" class="glass"><button data-m="photo">長曝光照片</button><button data-m="eye">肉眼看</button></div><div id="skvZ"><button id="skvZi" class="glass" aria-label="拉近">＋</button><button id="skvZo" class="glass" aria-label="拉遠">－</button><button id="skvMo" class="glass on">月亮對照</button></div><p id="skvT" class="glass"></p><div id="skvN">地景為示意插畫；星系位置、方向與視大小依觀測值（距離 254 萬光年、傾角 77°、長軸方位角 38°）</div></div><div id="dive" aria-live="polite"><div id="dvR"></div><button id="dvX" class="glass">✕ 離開</button><button id="dvH" class="glass">🚀 用火箭停在這裡</button><div id="dvC"></div><div id="dvEnd" hidden><button id="dvAg" class="glass">↺ 再看一次</button><button id="dvOut" class="glass on">回到黑洞外</button><a id="dvNasa" class="glass" href="https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014576/14576_BH_Plunge_Rectilinear_2160x1080_30.mp4" target="_blank" rel="noopener">看 NASA 原始影片 ↗</a></div><div id="dvN">即時計算的模擬（光線依廣義相對論彎曲）；主題參考 NASA Goddard Space Flight Center 2024 年「墜入黑洞」視覺化</div></div>
-<div id="cred">行星貼圖來源：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>；使用授權：<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>；原圖檔未修改，畫面中另加光照與動態效果。銀河系示意圖：NASA/JPL-Caltech/R. Hurt (SSC/Caltech)。</div>
+<div id="cred">行星貼圖來源：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>；使用授權：<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>；原圖檔未修改，畫面中另加光照與動態效果。銀河系示意圖：NASA/JPL-Caltech/R. Hurt (SSC/Caltech)。M33：ESO（CC BY 4.0）。</div>
 <div id="szs" class="glass"><div class="st">真實大小比例（直徑）· 太陽是地球的 109 倍、木星的 9.7 倍</div><canvas id="szc"></canvas></div>
 <div id="narM" class="glass" hidden role="dialog" aria-label="語音導覽"><h3><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none"><circle cx="9" cy="8" r="4"/><path d="M1.5 21c0-4.2 3.4-6.8 7.5-6.8s7.5 2.6 7.5 6.8z"/><path d="M15.6 5.6c.9.7 1.4 1.6 1.4 2.4s-.5 1.7-1.4 2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M18.4 3.2c1.6 1.3 2.6 3 2.6 4.8s-1 3.5-2.6 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>語音導覽</h3><p>按一下就開始，鏡頭會跟著解說移動。</p><div class="nl"><button data-nar="0"><i>▶</i>宇宙尺度漫遊<small>3 分鐘</small></button><button data-nar="1"><i>▶</i>太陽系<small>2 分鐘</small></button><button data-nar="2"><i>▶</i>銀河系與黑洞<small>2 分鐘</small></button><button data-nar="3"><i>▶</i>太空望遠鏡照片解說<small>3 分鐘</small></button></div></div>
 <div id="narBar" class="glass" aria-live="polite"><div class="nh"><b id="narT"></b><span id="narN"></span><div class="nb"><button id="narPv" aria-label="上一段">⏮</button><button id="narPl" aria-label="暫停">❚❚</button><button id="narNx" aria-label="下一段">⏭</button><button id="narI" aria-label="顯示說明">說明 ▴</button><button id="narX" aria-label="結束語音導覽">✕</button></div></div><div id="narC"></div><div id="narP"><i></i></div></div>
@@ -317,7 +317,7 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
   <img src="img/xdf.jpg" alt="哈伯極深空原始照片">
   <p>來源是 NASA 哈伯太空望遠鏡 2012 年的極深空影像（公有領域），照片中約有 5,500 個星系。我從中分割出最亮的 512 個，放回它們在照片中的方向，並依「視大小越小、顏色越紅 → 越遠」推估距離（屬示意）。每個星系的大小是「視角 × 距離」，所以從地球看過去會還原成原照片；轉動視角就會看到前後分層。視野放大約 900 倍（真實只有 2.3 角分）。</p>
   <h3>星系與天空</h3>
-  <ul><li>銀河系的盤面使用 NASA/JPL-Caltech/R. Hurt (SSC/Caltech) 的銀河系示意圖（依 Spitzer 等觀測資料繪製），裁切、旋轉並調整色調後，貼在真實的銀道平面上，太陽與旋臂位置和頁面標示對齊。仙女座、三角座與 M51 是程式繪製的正面盤面紋理，貼在各自真實的傾角平面上，再疊上 3D 恆星粒子增加立體感。</li><li>從太陽系內看出去的天空，貼有一張依銀道座標對齊的銀河帶（含大裂隙塵埃帶），銀心方向最亮。</li></ul>
+  <ul><li>銀河系的盤面使用 NASA/JPL-Caltech/R. Hurt (SSC/Caltech) 的銀河系示意圖（依 Spitzer 等觀測資料繪製），裁切、旋轉並調整色調後，貼在真實的銀道平面上，太陽與旋臂位置和頁面標示對齊。仙女座、三角座與 M51 的盤面來自實拍：把照片依真實傾角轉成正面，分成「星光」和「塵埃」兩層，再放回有厚度的立體盤裡；厚度、細部塵埃絲與單顆恆星是示意。</li><li>從太陽系內看出去的天空，貼有一張依銀道座標對齊的銀河帶（含大裂隙塵埃帶），銀心方向最亮。</li></ul>
   <h3>八組太空望遠鏡影像</h3>
   <p>半人馬座 A、三裂星雲、貓掌星雲、企鵝與蛋、蛇夫座 ρ 雲團、創生之柱、宇宙懸崖、韋伯首張深空影像，皆來自 NASA / ESA / CSA / STScI；船底座星雲來自 ESO / J. Emerson / M. Irwin / J. Lewis（CC BY 4.0）。署名見各影像賞析頁。影像放在天體真實的天空方向與距離上，面向地球；遠看時放大到可見，飛近後為估計的實際尺寸；影像的旋轉方向為示意。</p>
   <h3>雲霧與光暈</h3>
@@ -339,11 +339,12 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
     <li>黃道星座連線：d3-celestial（© 2015 Olaf Frohn，BSD 3-Clause 授權）；恆星距離：HYG 星表 v4（astronexus，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>），原始量測來自依巴谷衛星視差</li>
     <li>語音導覽：Microsoft Azure 語音合成（雲哲 zh-TW-YunJheNeural），為合成語音</li>
     <li>字型：Noto Sans TC（SIL Open Font License 1.1）</li>
+    <li>星系盤面：仙女座 NASA/JPL-Caltech/K. Gordon (Univ. of Arizona)（Spitzer紅外線）與 NASA/JPL/Caltech（GALEX 紫外線）；M51 NASA、ESA、S. Beckwith (STScI)、The Hubble Heritage Team (STScI/AURA)；M33 <a href="https://www.eso.org/public/images/eso1424a/" target="_blank" rel="noopener">ESO</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。皆經去除前景星、轉成正面並加上厚度。</li>
     <li>太空望遠鏡影像屬 NASA／ESA／CSA／STScI；本系統未獲上述機構背書。完整授權見 THIRD_PARTY_LICENSES.txt</li>
   </ul>
 </section>
 
-<script>var APPV='47',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='48',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -749,7 +750,40 @@ for(int i=0;i<160;i++){if(i>=uN)break;float t=a+(float(i)+j)*ds;if(t>b)break;vec
  vec3 c=textureLod(uTex,uv,lod).rgb;c=pow(c,vec3(1.25))*1.15;if(body>.02&&lz>0.)c=mix(mix(uBC*.85,c,.5),c,smoothstep(1.5,0.,lod));
  vec3 cb=textureLod(uTex,uv,3.).rgb;acc+=Tr*(c*sh*body*uKE+cb*gas*4.+pow(cb,vec3(1.2))*fog*uKE*.9)*ds;Tr*=exp(-(body*uKA+gas*.8+fog*uKA*.35)*ds);if(Tr<.008)break;}
 o=vec4(acc*uA,(1.-Tr)*uA);}`);
-P_BH.hv=P_DIVE.hv=P_VOL.hv=P_SOL.hv=1;const P_DW=lazy(`layout(location=0) in vec3 aD;uniform mat4 uMVP;uniform float uT,uLine,uPx;out vec3 vC;
+/* 星系立體盤面：實拍轉成正面後分成「星光 uA2」與「塵埃 uD」兩層，在有厚度的盤裡逐步累加；核球是真正的立體球 */
+const P_GV=lazy(`layout(location=0) in vec3 aP;uniform mat4 uMVP;uniform float uZb;out vec3 vP;void main(){vP=aP*vec3(1.,1.,uZb);gl_Position=uMVP*vec4(vP,1.);}`,
+`in vec3 vP;uniform sampler2D uTex,uD;uniform vec3 uCam,uBC;uniform float uZb,uA,uFr,uQ,uHs,uHd,uKd,uKe,uPx,uSeed;uniform vec4 uB;uniform int uN;out vec4 o;
+float h12(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){vec3 rd=normalize(vP-uCam);vec3 iv=1./(rd+vec3(1e-7)),bx=vec3(1.,1.,uZb);vec3 t0=(-bx-uCam)*iv,t1=(bx-uCam)*iv;vec3 tn=min(t0,t1),tf=max(t0,t1);
+float a=max(max(max(tn.x,tn.y),tn.z),0.),b=min(min(tf.x,tf.y),tf.z);if(b<=a)discard;if(abs(length(vP-uCam)-b)>b*.002+1e-5)discard;
+float az=max(abs(rd.z),1e-4),tm=clamp(-uCam.z*sign(rd.z)/az,a,b),L=uHd*2.2/az;float s0=asinh((a-tm)/L),s1=asinh((b-tm)/L),ds=(s1-s0)/float(uN),j=fract(h12(gl_FragCoord.xy)+uFr*.618);
+float inc=mix(1.,az,.72),sxy=length(rd.xy);float tc=-uCam.z/(abs(rd.z)<1e-5?1e-5:rd.z);bool cr=tc>a&&tc<b;vec3 thin=vec3(0.);
+if(cr){vec2 g=(uCam+rd*tc).xy;if(dot(g,g)<1.){vec2 uv=vec2(g.x*.5+.5,.5-g.y*.5);float l=log2(max(tc*uPx*768.*pow(az,-.55),.5));vec3 c=textureLod(uTex,uv,l).rgb,cs=textureLod(uTex,uv,5.).rgb;thin=max(c*mix(1.,c.r+c.g+c.b,.35)-cs*mix(1.,cs.r+cs.g+cs.b,.35)*.5,0.)*1.7*uKe*mix(1.,az,.45);}}vec3 acc=vec3(0.),Tr=vec3(1.),KX=vec3(.62,.86,1.12)*uKd;vec3 lb=vec3(0.);
+for(int i=0;i<72;i++){if(i>=uN)break;float s=s0+(float(i)+j)*ds,t=tm+L*sinh(s),dt=L*cosh(s)*ds;if(cr&&t>tc){acc+=Tr*thin;cr=false;}vec3 P=uCam+rd*t;float r=length(P.xy),z=abs(P.z);vec3 e=vec3(0.);
+ float m=length(vec3(P.xy,P.z/uB.z))/uB.y;e+=uBC*uB.x*exp(-pow(m,.62)*3.2)*smoothstep(1.,.45,length(vec3(P.xy,P.z/uZb*.95)));float dn=0.;vec3 dc=vec3(0.);
+ if(r<1.&&z<uHs*7.){vec2 uv=vec2(P.x*.5+.5,.5-P.y*.5);float tx=768.,lod=log2(max(max(t*uPx,dt*sxy*.35)*tx,.5));
+  if(z<uHs*6.){vec3 c=textureLod(uTex,uv,5.).rgb;float hs=uHs*(.7+.8*r);e+=c*mix(1.,c.r+c.g+c.b,.35)*.85*uKe*inc*exp(-z/hs)/(2.*hs);}
+  float D=textureLod(uD,uv,max(lod-.6,0.)).r;if(D>.012){float hd=uHd*(.75+.9*r),fl=.5,fn=.5;if(uQ>.5){fn=vn3(vec3(P.xy*26.,P.z*30.)+uSeed);fl=vn3(vec3(P.xy*85.,P.z*150.)-uSeed)*.62+vn3(vec3(P.xy*210.,P.z*260.)+uSeed)*.38;}
+   float zz=(P.z-(fn-.5)*hd*1.7)/hd;float core=exp(-zz*zz),w=exp(-zz*zz*.1)*smoothstep(.50,.80,fl*.6+fn*.4)*.30;dn=D*(core*(.35+1.3*fl)+w)/(hd*1.7725);
+   if(dn>.05){vec2 q=-P.xy/max(r,.02);vec2 uq=uv+vec2(q.x,-q.y)*.007;float Dq=textureLod(uD,uq,max(lod,1.)).r;float lit=clamp(.5+(D-Dq)*2.6+zz*.16*sign(uCam.z),0.,1.);
+    lb=textureLod(uTex,uv,5.).rgb;dc=mix(vec3(.045,.022,.016),vec3(.42,.235,.145),lit*lit*lit)*(dot(lb,vec3(.6))+uB.w*exp(-r*5.))*inc;}}}
+ vec3 T1=exp(-KX*dn*dt);acc+=Tr*(e*dt+dc*(1.-T1));Tr*=T1;if(Tr.r<.01)break;}
+if(cr)acc+=Tr*thin;o=vec4(acc*uA,(1.-dot(Tr,vec3(.333)))*uA);}`);
+/* 盤面裡的恆星與星團：亮度取自同一張照片，在塵埃後面的會被擋暗 */
+const P_GS=lazy(`layout(location=0) in vec4 aS;uniform mat4 uMVP;uniform sampler2D uTex,uD;uniform vec3 uCam;uniform float uA,uHs,uKd,uDpr,uF;out vec3 vC;
+float hs(float n){return fract(sin(n)*43758.5453);}
+void main(){vec2 uv=vec2(aS.x*.5+.5,.5-aS.y*.5);vec3 c=textureLod(uTex,uv,1.5).rgb,cb=textureLod(uTex,uv,5.).rgb;float l=dot(c,vec3(.3,.5,.2)),lb=dot(cb,vec3(.3,.5,.2));float u=aS.w,k=hs(u*91.7);
+float pr=clamp((l-.5*lb)*3.+c.b*.8+l*.35-.03,0.,1.);vec3 P=vec3(aS.xy,aS.z*uHs*(.8+.6*k));vec4 p=uMVP*vec4(P,1.);if(u>pr||p.w<=0.){gl_Position=vec4(0.,0.,2.,1.);gl_PointSize=0.;vC=vec3(0.);return;}
+vec3 v=normalize(P-uCam);float D=textureLod(uD,uv,2.).r;float beh=smoothstep(-.4,.4,-P.z*sign(uCam.z)/uHs);float ex=exp(-D*uKd*.8*beh/max(abs(v.z),.22));
+float b=pow(hs(u*37.1+aS.x*13.),6.);float px=uF*.0011/max(p.w,1e-6);float sz=clamp(px*(.6+1.6*b),1.15*uDpr,(2.+3.6*b)*uDpr);gl_PointSize=sz;gl_Position=p;
+vec3 col=mix(c/(max(c.r,max(c.g,c.b))+.02),vec3(1.),.35);vC=col*(.3+3.4*b)*ex*uA*smoothstep(.0,.03,p.w);}`,
+`in vec3 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;o=vec4(vC*exp(-r*3.2),1.);}`);
+let GVS=null;const gvStars=()=>{if(GVS)return GVS;const n=LQ?26000:WEAK?60000:120000,a=new Float32Array(n*4);for(let i=0;i<n;i++){const r=Math.sqrt(Math.random())*.97,t=Math.random()*6.2832;a[i*4]=r*Math.cos(t);a[i*4+1]=r*Math.sin(t);a[i*4+2]=(Math.random()+Math.random()+Math.random()-1.5)*1.5;a[i*4+3]=Math.random()}return GVS={v:vao([[0,a,4]]),n}};
+/* 目前這隻眼睛在場景中的位置（VR 左右眼不同，才會有真正的立體視差） */
+const eyeOf=V=>[-(V[0]*V[12]+V[1]*V[13]+V[2]*V[14]),-(V[4]*V[12]+V[5]*V[13]+V[6]*V[14]),-(V[8]*V[12]+V[9]*V[13]+V[10]*V[14])];
+P_GV.hv=P_BH.hv=P_DIVE.hv=P_VOL.hv=P_SOL.hv=1;const P_DW=lazy(`layout(location=0) in vec3 aD;uniform mat4 uMVP;uniform float uT,uLine,uPx;out vec3 vC;
 void main(){float a=aD.x,e=.22+.03*sin(a*1.7),ph=aD.y;float th=uLine>.5?ph:ph-uT*(.235/max(a,.6)-.0266);float rot=a*.42-uT*.0266;
 vec2 q=vec2(a*cos(th),a*(1.-e)*sin(th));float c=cos(rot),s=sin(rot);vec2 p=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
 gl_Position=uMVP*vec4(p,(aD.z-.5)*.25*(uLine>.5?0.:1.),1.);gl_PointSize=uPx;
@@ -773,9 +807,9 @@ function tex(src,mip,rep,lazy,alt){src+=AVQ;if(alt)alt+=AVQ;const t=gl.createTex
  const up=(im,s)=>{if(gl.isContextLost())return;DBG.push(s.slice(4));gl.bindTexture(gl.TEXTURE_2D,t);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)}catch(e){DBG.push('ERR:'+s);return}if(mip)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,rep?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=1;if(im.close)im.close()};
  const viaImg=(s,next)=>{const im=new Image();im.onerror=()=>next?next():DBG.push('ERR:'+s);im.onload=()=>up(im,s);im.src=s};
  const get=(s,next)=>{if(window.createImageBitmap&&window.fetch&&self.origin!=='null')fetch(s).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{premultiplyAlpha:'none'})).then(bm=>{const m=Math.max(bm.width,bm.height);if(m<=TXMAX)return bm;const k=TXMAX/m;return createImageBitmap(bm,{premultiplyAlpha:'none',resizeWidth:Math.round(bm.width*k),resizeHeight:Math.round(bm.height*k),resizeQuality:'high'}).then(b2=>{bm.close&&bm.close();return b2},()=>bm)}).then(bm=>up(bm,s),()=>viaImg(s,next));else viaImg(s,next)};
- const load=()=>get(src,alt&&(()=>get(alt)));t.need=()=>{if(!t.rq){t.rq=1;load()}};if(!lazy)t.need();return t}
+ const load=()=>get(src,alt?(()=>get(alt)):()=>{t.bad=1;DBG.push('ERR:'+src)});t.need=()=>{if(!t.rq){t.rq=1;load()}};if(!lazy)t.need();return t}
 const PTX={};['sun','moon','me','ve','ea','ma','ju','sa','ur','ne'].forEach(k=>{PTX[k]=tex('img/t_'+k+'.jpg',1,1,1)});
-const DBG=[];const DBGx=0;const wt=(n,lz)=>tex('img/'+n+'.webp',1,0,lz,'img/'+n+'.jpg');const TEX={earth:tex('img/earth.jpg'),atlas:wt('atlas',1),neb:wt('neb'),m31:wt('gal_m31',1),m51:wt('gal_m51',1),m33:wt('gal_m33',1),mw:wt('gal_mw',1),m64:wt('gal_m64',1),m104:wt('gal_m104',1),cart:wt('gal_cart',1),cena:wt('gal_cena',1),n2442:wt('gal_n2442',1),sky:tex('img/skyband.webp',1,1,0,'img/skyband.jpg'),ell:wt('gal_ell',1),m31d:wt('gal_m31d',1)};
+const DBG=[];const DBGx=0;const wt=(n,lz)=>tex('img/'+n+'.webp',1,0,lz,'img/'+n+'.jpg');const TEX={earth:tex('img/earth.jpg'),atlas:wt('atlas',1),neb:wt('neb'),m31:wt('gal_m31',1),m51:wt('gal_m51',1),m33:wt('gal_m33',1),mw:wt('gal_mw',1),m64:wt('gal_m64',1),m104:wt('gal_m104',1),cart:wt('gal_cart',1),cena:wt('gal_cena',1),n2442:wt('gal_n2442',1),sky:tex('img/skyband.webp',1,1,0,'img/skyband.jpg'),ell:wt('gal_ell',1),m31d:wt('gal_m31d',1),gv_m31_a:tex('img/gv_m31_a.webp',1,0,1),gv_m31_d:tex('img/gv_m31_d.webp',1,0,1),gv_m33_a:tex('img/gv_m33_a.webp',1,0,1),gv_m33_d:tex('img/gv_m33_d.webp',1,0,1),gv_m51_a:tex('img/gv_m51_a.webp',1,0,1),gv_m51_d:tex('img/gv_m51_d.webp',1,0,1),gv_m64_a:tex('img/gv_m64_a.webp',1,0,1),gv_m64_d:tex('img/gv_m64_d.webp',1,0,1),gv_n2442_a:tex('img/gv_n2442_a.webp',1,0,1),gv_n2442_d:tex('img/gv_n2442_d.webp',1,0,1),gv_m104_a:tex('img/gv_m104_a.webp',1,0,1),gv_m104_d:tex('img/gv_m104_d.webp',1,0,1),gv_mw_d:tex('img/gv_mw_d.webp',1,0,1)};
 
 /* ---------- solar system ---------- */
 const PL=[
@@ -920,11 +954,11 @@ const ANT=(()=>{const N=LQ?10000:24000,GM=.45,RC2=.64,E2=1.44,FR=.0012,RF=15,TN=
  return A})();
 const GALS=[
  {n:'銀河系',g:MW,p:GCP,B:GR,s:KPC,rad:5e4*LY,tile:3,dust:MW_DUST,neb:MW_NEB,photo:'mw',ph:18*KPC,circ:1},
- {n:'仙女座星系 M31',g:M31G,p:posRD(10.68,41.27,2.54e6),B:diskBasis(10.68,41.27,77,38),s:KPC,d:2.54e6,rad:7e4*LY,tile:3,photo:'m31',ph:26*KPC,circ:1,pc:0,info:['本星系群最大星系，約 1 兆顆恆星','距離約 254 萬光年；傾角 77°','粉橘色核心、深色塵埃帶與旁邊的伴星系 M32、M110 依觀測照片特徵繪製（示意）','按上方「從地球夜空看仙女座」看它在天上的真實大小']},
- {n:'M51 漩渦星系',g:null,p:posRD(202.47,47.195,2.6e7),B:diskBasis(202.47,47.195,22,163),s:KPC,d:2.6e7,rad:4e4*LY,photo:'m51',ph:20*KPC,circ:1,info:['又名漩渦星系，正與伴星系 NGC 5195 互動','距離約 2,300–2,800 萬光年（依測量方法）','粉紅色是恆星誕生的氣體雲，藍色是年輕星團，深色是塵埃帶','盤面紋理依觀測照片特徵繪製（示意）']},
- {n:'三角座星系 M33',g:M33G,p:posRD(23.46,30.66,2.73e6),B:diskBasis(23.46,30.66,54,22),s:KPC,d:2.73e6,rad:2.5e4*LY,tile:3,photo:'m33',ph:9*KPC,circ:1,info:['本星系群第三大星系','距離約 273 萬光年']},
+ {n:'仙女座星系 M31',g:M31G,p:posRD(10.68,41.27,2.54e6),B:diskBasis(10.68,41.27,77,38),s:KPC,d:2.54e6,rad:7e4*LY,tile:3,photo:'m31',ph:26*KPC,circ:1,pc:0,info:['本星系群最大星系，約 1 兆顆恆星','距離約 254 萬光年；傾角 77°','塵埃環與藍色星團的位置來自 NASA Spitzer（紅外線）與 GALEX（紫外線）實拍，轉正後做成立體盤面；厚度與細絲為示意','按上方「從地球夜空看仙女座」看它在天上的真實大小']},
+ {n:'M51 漩渦星系',g:null,p:posRD(202.47,47.195,2.6e7),B:diskBasis(202.47,47.195,22,163),s:KPC,d:2.6e7,rad:4e4*LY,photo:'m51',ph:20*KPC,circ:1,info:['又名漩渦星系，正與伴星系 NGC 5195 互動','距離約 2,300–2,800 萬光年（依測量方法）','粉紅色是恆星誕生的氣體雲，藍色是年輕星團，深色是塵埃帶','盤面來自哈伯望遠鏡實拍，厚度為示意']},
+ {n:'三角座星系 M33',g:M33G,p:posRD(23.46,30.66,2.73e6),B:diskBasis(23.46,30.66,54,22),s:KPC,d:2.73e6,rad:2.5e4*LY,tile:3,photo:'m33',ph:9*KPC,circ:1,info:['本星系群第三大星系','距離約 273 萬光年','盤面來自歐南天文台 VST 望遠鏡實拍，厚度為示意']},
  {n:'黑眼星系 M64',g:null,p:posRD(194.182,21.683,1.73e7),B:diskBasis(194.182,21.683,59,114),s:KPC,d:1.73e7,rad:2.7e4*LY,photo:'m64',ph:10.5*KPC,circ:1,info:['核心旁有一大片深色塵埃帶，看起來像黑眼圈','距離約 1,700 萬光年','外圈氣體和內圈的旋轉方向相反，可能是吞併過小星系','貼圖依觀測照片特徵繪製（示意）']},
- {n:'草帽星系 M104',g:null,p:posRD(189.998,-11.623,3.1e7),B:skyCard(189.998,-11.623,0),s:KPC,d:3.1e7,rad:2.5e4*LY,photo:'m104',ph:12*KPC,circ:1,info:['幾乎從側面看的星系：巨大明亮的核球加上一條深色塵埃帶','距離約 3,100 萬光年','中心黑洞約 10 億倍太陽質量','畫的是從地球看的樣子（示意）']},
+ {n:'草帽星系 M104',g:null,p:posRD(189.998,-11.623,3.1e7),B:skyCard(189.998,-11.623,0),s:KPC,d:3.1e7,rad:2.5e4*LY,photo:'m104',ph:12*KPC,circ:1,info:['幾乎從側面看的星系：巨大明亮的核球加上一條深色塵埃帶','距離約 3,100 萬光年','中心黑洞約 10 億倍太陽質量','立體的核球與塵埃環依哈伯照片特徵重建（示意）']},
  {n:'半人馬座 A',g:null,p:posRD(201.365,-43.019,1.2e7),B:skyCard(201.365,-43.019,0),s:KPC,d:1.2e7,rad:3e4*LY,photo:'cena',ph:22*KPC,circ:1,info:['巨大的橢圓星系，中間橫著一條扭曲的塵埃帶，是吞併一個螺旋星系留下的','距離約 1,200 萬光年','中心黑洞噴出兩道噴流，兩側的橘色和藍色雲是無線電和 X 射線看到的（假色）','畫的是從地球看的樣子（示意）']},
  {n:'NGC 2442',g:null,p:posRD(114.099,-69.531,5e7),B:diskBasis(114.099,-69.531,25,40),s:KPC,d:5e7,rad:3.7e4*LY,photo:'n2442',ph:14*KPC,circ:1,info:['有棒的螺旋星系，兩條手臂一長一短，形狀像鉤子','距離約 5,000 萬光年','手臂上有深色塵埃帶和粉紅色的恆星形成區','貼圖依觀測照片特徵繪製（示意）']},
  {n:'車輪星系',g:null,p:posRD(9.421,-33.716,5e8),B:diskBasis(9.421,-33.716,35,120),s:KPC,d:5e8,rad:7.5e4*LY,photo:'cart',ph:28*KPC,circ:1,info:['約 4 億年前有一個小星系從中間穿過，像石頭丟進水裡一樣激起一圈圈的波','外環直徑約 15 萬光年，擠滿新生恆星','距離約 5 億光年','貼圖依韋伯望遠鏡照片特徵繪製（示意）']},
@@ -932,6 +966,10 @@ const GALS=[
  {n:'大麥哲倫雲',g:LMCG,p:posRD(80.89,-69.76,163000),B:diskBasis(80.89,-69.76,35,150),s:KPC,d:163000,rad:7e3*LY,tile:-1,info:['銀河系的衛星星系','距離約 16.3 萬光年']},
  {n:'小麥哲倫雲',g:SMCG,p:posRD(13.19,-72.83,203000),B:diskBasis(13.19,-72.83,60,45),s:KPC,d:203000,rad:3.5e3*LY,tile:-1,info:['銀河系的衛星星系','距離約 20.3 萬光年']}
 ];
+/* 立體盤面設定：ph 半徑、hs/hd 恆星與塵埃層厚度、kd 塵埃濃度、ke 盤面亮度、b 核球[亮度,半徑,扁度,照亮塵埃]、bc 核球顏色 */
+const GVD={mw:{ph:18*KPC,hs:.016,hd:.0036,kd:2.2,ke:.8,b:[3.5,.10,.6,.25],bc:[1,.78,.48]},m31:{ph:26*KPC,hs:.014,hd:.0036,kd:4.2,ke:1.05,b:[4.8,.13,.6,.4],bc:[1,.84,.66]},m33:{ph:9*KPC,hs:.022,hd:.005,kd:2.2,ke:.62,b:[.6,.05,.8,.15],bc:[1,.9,.8]},m51:{ph:13*KPC,hs:.018,hd:.0045,kd:2.8,ke:.95,b:[5,.06,.7,.35],bc:[1,.86,.68]},
+ m64:{ph:10.5*KPC,hs:.02,hd:.005,kd:3.2,ke:.75,b:[8,.12,.6,.45],bc:[1,.84,.62]},n2442:{ph:14*KPC,hs:.018,hd:.0045,kd:2.8,ke:.95,b:[6,.09,.6,.35],bc:[1,.84,.62]},m104:{ph:11.5*KPC,hs:.016,hd:.0075,kd:5.5,ke:.8,b:[13,.30,.72,1.6],bc:[1,.88,.76],B:diskBasis(189.998,-11.623,84,90)}};
+GALS.forEach((g,i)=>{const c=g.photo&&GVD[g.photo];if(!c||SAFE)return;c.a=g.photo==='mw'?TEX.mw:TEX['gv_'+g.photo+'_a'];c.d=TEX['gv_'+g.photo+'_d'];c.seed=i*3.1;c.zb=Math.min(.6,Math.max(.14,c.b[1]*c.b[2]*4.2));g.gv=c});
 /* 觸鬚星系的點雲、亮核、粉紅色恆星誕生區與塵埃（都跟著模擬中的粒子移動） */
 {const A=ANT,N=A.N,pick=(n,lo,hi)=>{const o=[];let s=11;while(o.length<n){s=s*48271%2147483647;const i=s%N;if(A.RI[i]>lo&&A.RI[i]<hi)o.push(i)}return o},rs=i=>((i*2654435761)>>>0)/4294967296;
  A.pc={v:vao([[0,A.X,3],[1,A.col,4]]),n:N};
@@ -947,11 +985,13 @@ const GALS=[
  A.run=(cb)=>{const go=()=>{if(ANTD)return;const t0=performance.now();while(A.t<A.TN&&performance.now()-t0<12)A.step();if(A.t<A.TN){setTimeout(go,0);return}A.up();A.ok=1;A.okT=A.okT||performance.now();cb&&cb()};go()};
  setTimeout(()=>A.run(),1500)}
 const ANTG=GALS.find(g=>g.ant),ANTFD=ANTG.rad*3.6;
+/* M51 伴星系 NGC 5195 */
+const N5195={p:posRD(202.498,47.266,2.602e7),maj:skyCard(202.498,47.266,80)[0],h:4.6*KPC,q:.85,k:.5};
 /* M31 bulge billboard + M32 / M110 (dwarf ellipticals beside M31) */
 const ELL=[{m31:1,p:GALS[1].p,maj:GALS[1].B[0],h:10*KPC,q:.55,k:1.1},
  {n:'M32',p:posRD(10.674,40.865,2.52e6),maj:skyCard(10.674,40.865,170)[0],h:2.6*KPC,q:.78,k:1.05,info:['仙女座星系的伴星系，緻密的矮橢圓星系','直徑約 6,500 光年，距離約 250 萬光年','在照片裡是仙女座旁邊那顆明亮的小橢圓光點','可能是一個被仙女座剝掉外圍恆星的星系殘核']},
  {n:'M110',p:posRD(10.092,41.685,2.6e6),maj:skyCard(10.092,41.685,170)[0],h:7*KPC,q:.5,k:.13,info:['仙女座星系的另一個伴星系，較大也較暗的矮橢圓星系','直徑約 1.6 萬光年，距離約 260 萬光年','在照片裡是仙女座另一側一團淡淡的橢圓光暈']}];
-const bbB=(p,maj,q)=>{const n=nrm(sub(eye,p)),a=nrm(sub(maj,mul(n,dot(maj,n))));return[a,mul(cross(n,a),q),n]};
+if(GALS[2].gv)ELL.push(N5195);const bbB=(p,maj,q)=>{const n=nrm(sub(eye,p)),a=nrm(sub(maj,mul(n,dot(maj,n))));return[a,mul(cross(n,a),q),n]};
 /* ---------- Local Group members (McConnachie 2012 + later discoveries; RA/Dec deg, dist kpc, Mv) ---------- */
 const LGD=[
 ['人馬座矮橢球星系',283.83,-30.55,26,'M',-13.5,'正被銀河系的潮汐力撕裂，拖出一條繞銀河系一圈的恆星流'],
@@ -1307,15 +1347,26 @@ function render(now){
  spr(H_OORT,AU,sunP,.3*fade(d,2e14,5e17),hzN);cloud(OORT,ID,AU,sunP,.45*fade(d,3e14,5e17));
  /* galaxies */
  if(DWON&&d>2e19&&d<2e22){const M=MVP(GR,KPC,GCP),tt=DWMyr();gl.useProgram(P_DW.p);gl.uniformMatrix4fv(P_DW.u.uMVP,false,M);gl.uniform1f(P_DW.u.uT,tt);gl.uniform1f(P_DW.u.uLine,1);gl.bindVertexArray(DWL.v);gl.drawArrays(gl.LINES,0,DWL.n);gl.uniform1f(P_DW.u.uLine,0);gl.uniform1f(P_DW.u.uPx,Math.max(1.5,Math.min(4,3e21/d)));gl.bindVertexArray(DWS.v);gl.drawArrays(gl.POINTS,0,DWS.n)}
- GALS.forEach((g,i)=>{const a=fade(d,i?1e20:2e19,i?3e24:3e25)*(g.n==='銀河系'&&DWON?.3:1),a0=i?a:fade(d,3e18,3e25)*(DWON?.3:1);if(a0<=0)return;if(g.photo){gl.useProgram(P_DK.p);gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(g.B,g.ph,g.p));TEX[g.photo].need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[g.photo]);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uA,(i?1.1:.7)*a*(i?fade(d,3e20,1e30):Math.max(0,Math.min(1,(logd-19.9)/1.2)))*1.);gl.uniform1f(P_DK.u.uCirc,g.circ?1:0);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!g.g)return;cloud(g.g,g.B,g.s,g.p,(i?(g.photo?(g.pc!=null?g.pc:.1):.35):(d>3e20?.008:.07))*a0,1,i||d>3e20?32:4);if(a<=0)return;
-  if(g.neb)spr(g.neb,g.s,g.p,(i?.55:.03)*a,{B:g.B,neb:1,rot:1,noDof:1});
-  if(g.dust){gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);spr(g.dust,g.s,g.p,(i?.35:.12)*a,{B:g.B,neb:1,rot:1,noDof:1});gl.blendFunc(gl.ONE,gl.ONE)}
-  if(i===0){spr(MW_CORE,g.s,g.p,.8*a*Math.max(0,Math.min(1,(logd-19.9)/1.2)),{B:g.B,neb:1,rot:1,noDof:1});if(!IMM){if(ASEL>=0)spr(ARMHL[ASEL],g.s,g.p,a*(.8+.2*Math.sin(now/260)),{B:g.B,mn:2,fl:1,noDof:1});if(HOV&&HOV.i>=0&&HOV.i!==ASEL)spr(ARMHL[HOV.i],g.s,g.p,a*.6,{B:g.B,mn:2,fl:1,noDof:1})}}});
+ const gvOk=g=>g.gv&&g.gv.a.ok&&g.gv.d.ok;const EYE=eyeOf(V);
+ const gvDraw=(L)=>{if(!L.length)return;const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);const big=Math.max(...L.map(q=>q.px)),k=XRV?(LQ?2.6:2):Math.max(1,Math.sqrt(FBS.w*FBS.h/(LQ?4.5e5:WEAK?7e5:1.7e6))),lo=k>1.05&&big>120?xrLo(k):null;
+  gl.useProgram(P_GV.p);const v=P_GV.u;gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(CUBEV);L.sort((a,b)=>b.ds-a.ds).forEach(q=>{const c=q.c;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,c.d);gl.uniform1i(v.uD,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,c.a);gl.uniform1i(v.uTex,0);
+   gl.uniformMatrix4fv(v.uMVP,false,q.M);gl.uniform3fv(v.uCam,q.cm);gl.uniform1f(v.uZb,c.zb);gl.uniform1f(v.uA,q.a);gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uQ,q.px>90?1:0);gl.uniform1i(v.uN,q.px<60?16:LQ||XRV?30:WEAK?36:56);
+   gl.uniform1f(v.uHs,c.hs);gl.uniform1f(v.uHd,c.hd);gl.uniform1f(v.uKd,c.kd);gl.uniform1f(v.uKe,c.ke);gl.uniform1f(v.uPx,(lo?k:1)/focal);gl.uniform1f(v.uSeed,c.seed);gl.uniform4fv(v.uB,c.b);gl.uniform3fv(v.uBC,c.bc);gl.drawArrays(gl.TRIANGLES,0,36)});
+  if(lo)xrLoPut(FBS.ms||FBS.s,0,0,FBS.w,FBS.h,1);gl.blendFunc(gl.ONE,gl.ONE);
+  L.forEach(q=>{const sa=Math.min(1,Math.max(0,(q.px-110)/260));if(sa<=0)return;const c=q.c,G=gvStars();gl.useProgram(P_GS.p);const u=P_GS.u;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,c.d);gl.uniform1i(u.uD,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,c.a);gl.uniform1i(u.uTex,0);
+   gl.uniformMatrix4fv(u.uMVP,false,q.M);gl.uniform3fv(u.uCam,q.cm);gl.uniform1f(u.uA,q.a*sa*.85);gl.uniform1f(u.uHs,c.hs*1.5);gl.uniform1f(u.uKd,c.kd);gl.uniform1f(u.uDpr,DPR);gl.uniform1f(u.uF,focal*q.sc);gl.bindVertexArray(G.v);gl.drawArrays(gl.POINTS,0,Math.min(G.n,Math.round(G.n*Math.min(1,.35+q.px/900))))});
+  if(dt)gl.enable(gl.DEPTH_TEST)};
+ {const L=[];GALS.forEach((g,i)=>{const c=g.gv;if(!c)return;const a=fade(d,2e19,i?3e24:3e25)*(i?1:(DWON?.3:1)*Math.max(0,Math.min(1,(logd-19.9)/1.2)));if(a<=0)return;c.a.need();c.d.need();if(!gvOk(g))return;c.t0=c.t0||now;
+   const rp=rel(g.p),B=c.B||g.B,sc=c.ph/d,ds=len(rp),px=sc/ds*focal;if(px<.7)return;const e=sub(EYE,rp);L.push({c,a:a*Math.min(1,(now-c.t0)/500+.02),sc,ds,px,M:mm(PV,m4(B,[sc,sc,sc],rp)),cm:[dot(B[0],e)/sc,dot(B[1],e)/sc,dot(B[2],e)/sc]})});gvDraw(L)}
+ GALS.forEach((g,i)=>{const a=fade(d,i?1e20:2e19,i?3e24:3e25)*(g.n==='銀河系'&&DWON?.3:1),a0=i?a:fade(d,3e18,3e25)*(DWON?.3:1);if(a0<=0)return;const gv=gvOk(g);if(g.photo&&!gv&&!(g.gv&&!g.gv.a.bad&&!g.gv.d.bad)){gl.useProgram(P_DK.p);gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(g.B,g.ph,g.p));TEX[g.photo].need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[g.photo]);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uA,(i?1.1:.7)*a*(i?fade(d,3e20,1e30):Math.max(0,Math.min(1,(logd-19.9)/1.2)))*1.);gl.uniform1f(P_DK.u.uCirc,g.circ?1:0);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!g.g||(gv&&i))return;cloud(g.g,g.B,g.s,g.p,(i?(g.photo?(g.pc!=null?g.pc:.1):.35):(d>3e20?.008:.07))*a0,1,i||d>3e20?32:4);if(a<=0)return;
+  if(g.neb&&!gv)spr(g.neb,g.s,g.p,(i?.55:.03)*a,{B:g.B,neb:1,rot:1,noDof:1});
+  if(g.dust&&!gv){gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);spr(g.dust,g.s,g.p,(i?.35:.12)*a,{B:g.B,neb:1,rot:1,noDof:1});gl.blendFunc(gl.ONE,gl.ONE)}
+  if(i===0){if(!gv)spr(MW_CORE,g.s,g.p,.8*a*Math.max(0,Math.min(1,(logd-19.9)/1.2)),{B:g.B,neb:1,rot:1,noDof:1});if(!IMM){if(ASEL>=0)spr(ARMHL[ASEL],g.s,g.p,a*(.8+.2*Math.sin(now/260)),{B:g.B,mn:2,fl:1,noDof:1});if(HOV&&HOV.i>=0&&HOV.i!==ASEL)spr(ARMHL[HOV.i],g.s,g.p,a*.6,{B:g.B,mn:2,fl:1,noDof:1})}}});
   if(ANT.ok){const g=ANTG,a=fade(d,1e20,3e24)*Math.min(1,(performance.now()-(ANT.okT||0))/1500);if(a>0){const o={B:g.B,neb:1,rot:1,noDof:1},k=ANT.kf();
    spr(ANT.gw,KPC,g.p,a,o);spr(ANT.co,KPC,g.p,a,o);cloud(ANT.pc,g.B,KPC,g.p,.6*a,1,32);if(k>0)spr(ANT.kn,KPC,g.p,1.1*a*k,o);
    gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);spr(ANT.du,KPC,g.p,.45*a*(.4+.6*k),o);gl.blendFunc(gl.ONE,gl.ONE)}}
-  {const a=fade(d,1e20,3e24)*fade(d,3e20,1e30);if(a>0){const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);gl.useProgram(P_DK.p);TEX.ell.need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX.ell);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uCirc,1);gl.bindVertexArray(QUADV);ELL.forEach(e=>{gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(bbB(e.p,e.maj,e.q),e.h,e.p));gl.uniform1f(P_DK.u.uA,e.k*a);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
-   {const g=GALS[1],c=nrm(sub(eye,g.p));gl.useProgram(P_DU.p);TEX.m31d.need();gl.bindTexture(gl.TEXTURE_2D,TEX.m31d);gl.uniform1i(P_DU.u.uTex,0);gl.uniformMatrix4fv(P_DU.u.uMVP,false,MVP(g.B,g.ph,g.p));gl.uniform1f(P_DU.u.uA,.65*a);gl.uniform2f(P_DU.u.uS,dot(g.B[0],c)*3,dot(g.B[1],c)*3);gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.blendFunc(gl.ONE,gl.ONE)}
+  {const a=fade(d,1e20,3e24)*fade(d,3e20,1e30);if(a>0){const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);gl.useProgram(P_DK.p);TEX.ell.need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX.ell);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uCirc,1);gl.bindVertexArray(QUADV);ELL.forEach(e=>{if(e.m31&&gvOk(GALS[1]))return;gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(bbB(e.p,e.maj,e.q),e.h,e.p));gl.uniform1f(P_DK.u.uA,e.k*a);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
+   if(!GALS[1].gv){const g=GALS[1],c=nrm(sub(eye,g.p));gl.useProgram(P_DU.p);TEX.m31d.need();gl.bindTexture(gl.TEXTURE_2D,TEX.m31d);gl.uniform1i(P_DU.u.uTex,0);gl.uniformMatrix4fv(P_DU.u.uMVP,false,MVP(g.B,g.ph,g.p));gl.uniform1f(P_DU.u.uA,.65*a);gl.uniform2f(P_DU.u.uS,dot(g.B[0],c)*3,dot(g.B[1],c)*3);gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.blendFunc(gl.ONE,gl.ONE)}
    if(dt)gl.enable(gl.DEPTH_TEST)}}
   {const ga=IMM?0:fade(d,2e15,4e19),gb=IMM?0:fade(d,1.2e17,4e19),ca=IMM?0:fade(d,1.5e16,1e19);if(ga>0||ca>0||d<1.2e21){const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);gl.blendFunc(gl.ONE,gl.ONE);
    if(ga>0){gl.useProgram(P_GLW.p);const u=P_GLW.u;gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform3fv(u.uC,rel(GCP));gl.uniform1f(u.uS,16*PCM/d);gl.uniform1f(u.uA,.55*gb);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cloud(NSC,GR,PCM,GCP,.9*ga,1.2,4)}
@@ -1329,7 +1380,7 @@ function render(now){
  if(d<3e13&&!IMM||d<3e13){const sp=rel(sunP),dist=len(sp);if(SUNR/d*focal/dist>3){gl.useProgram(P_COR.p);const u=P_COR.u;const pv=[V[0]*SUNB[2][0]+V[4]*SUNB[2][1]+V[8]*SUNB[2][2],V[1]*SUNB[2][0]+V[5]*SUNB[2][1]+V[9]*SUNB[2][2]];gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform3fv(u.uC,sp);gl.uniform1f(u.uS,SUNR*1.6/d);gl.uniform1f(u.uTime,now/1e3);gl.uniform1f(u.uPA,Math.atan2(pv[1],pv[0]));gl.uniform1f(u.uA,1);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
  spr(STS,1e15,sunP,fade(d,3e14,5e19),{mn:3,fl:.6});
  SOLK=0;SOL.forEach(sv=>{const rp=rel(sv.p),dist=len(rp)*d,S=sv.hw*LY,px=S/dist*focal;sv.px=px;SOLK=Math.max(SOLK,Math.min(1,Math.max(0,(px-20)/70)));if(px<1.2)return;const a=Math.min(1,(px-1.2)/6);sv.t.need();sv.m.need();
-  const sc=S/d,M=mm(PV,m4(sv.B,[sc,sc,sc],rp)),cm=[-dot(sv.B[0],rp)/sc,-dot(sv.B[1],rp)/sc,-dot(sv.B[2],rp)/sc],dt=gl.isEnabled(gl.DEPTH_TEST);if(dt)gl.disable(gl.DEPTH_TEST);
+  const sc=S/d,M=mm(PV,m4(sv.B,[sc,sc,sc],rp)),er=sub(EYE,rp),cm=[dot(sv.B[0],er)/sc,dot(sv.B[1],er)/sc,dot(sv.B[2],er)/sc],dt=gl.isEnabled(gl.DEPTH_TEST);if(dt)gl.disable(gl.DEPTH_TEST);
   gl.useProgram(P_SOL.p);const v=P_SOL.u;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sv.m);gl.uniform1i(v.uMap,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sv.t);gl.uniform1i(v.uTex,0);
   gl.uniform1i(v.uN,XRV?(LQ?40:64):LQ?56:(px>300?120:80));gl.uniform1f(v.uQ,LQ&&px<200?0:1);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1,1/sv.asp,sv.dz]);gl.uniform3fv(v.uL,sv.L);gl.uniform3fv(v.uBC,sv.bc||[0,0,0]);
   gl.uniform1f(v.uA,a);gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uSeed,sv.seed);gl.uniform1f(v.uAsp,sv.asp);gl.uniform1f(v.uDz,sv.dz);gl.uniform1f(v.uGz,sv.gz);gl.uniform1f(v.uKA,sv.ka);gl.uniform1f(v.uKE,sv.ke);
@@ -1826,7 +1877,8 @@ $('#iFly').addEventListener('click',()=>{if(!sel)return;const o=sel;$('#info').c
 function flyObj(o){const p=PRE.find(q=>q.t()===o&&!['taiwan','moon','universe','inner','outer','helio','oort','stars'].includes(q.id));
  if(p){go(p.id);return}
  const fd=o.fd||o.R*4,toSun=nrm(sub([0,0,0],o.pos())),v=len(o.pos())<1?[.3,.3,.9]:nrm(add(add(toSun,mul(nrm(cross(toSun,[0,0,1])),.9)),[0,0,.5])),[y1,p1]=yp(v);
- lockO=o;if(FBS)FBS.fresh=1;flyTo(o,fd,y1,p1);showLock(o);fly.onEnd=()=>{};if(o.si!=null)openStar(o.si)}
+ const gg=GALS.find((g,i)=>i&&g.o===o&&g.gv);let gd=fd,gy=y1,gp=p1;if(gg){/* 斜看盤面約 28 度，才看得出厚度 */const B=gg.gv.B||gg.B,h=dot(toSun,B[2]),q=nrm(sub(toSun,mul(B[2],h))),e=(gg.photo==='m104'?9:28)*D;[gy,gp]=yp(add(mul(q,Math.cos(e)),mul(B[2],Math.sin(e)*(h<0?-1:1))));gd=gg.gv.ph*(W<H?2.3:1.55)}
+ lockO=o;if(FBS)FBS.fresh=1;flyTo(o,gd,gy,gp);showLock(o);fly.onEnd=()=>{};if(o.si!=null)openStar(o.si)}
 function clearInfo(){closeSum();if(VIEW||$('#pv').classList.contains('open'))closePhoto();closeAll();tapHide()}
 function focusObj(o){clearInfo();if(o.ph!=null){openPhoto(o.ph);return}if(o===xdfO){go('xdf');return}
  if(o.bk&&BODY[o.bk]&&!/^(m31|m33)$/.test(o.bk)){openBody(o.bk);return}flyObj(o);if(o.bk&&BODY[o.bk])openBody(o.bk,true);else if(o.si==null&&o.info&&o.info.length)openInfo(o,1)}
