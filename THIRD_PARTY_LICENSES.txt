@@ -19,7 +19,7 @@
    gv_m31_*：NASA/JPL-Caltech/K. Gordon (University of Arizona)，Spitzer ssc2005-20a1；NASA/JPL/California Institute of Technology，GALEX PIA04921。公有領域。
    gv_m51_*：NASA、ESA、S. Beckwith (STScI)、The Hubble Heritage Team (STScI/AURA)，heic0506a。公有領域（Wikimedia Commons 標示）。
    gv_m33_*：ESO，eso1424a（https://www.eso.org/public/images/eso1424a/），授權 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。本系統未獲 ESO 背書。
-   gv_mw_d：由 img/gal_mw 推算的塵埃圖，出處同第 2 項。gv_m64、gv_n2442、gv_m104：本系統程式自行繪製。
+   gv_m64、gv_n2442、gv_m104：本系統程式自行繪製。
 
 4. 黃道星座連線（index.html 內 ZDS）
    取自 d3-celestial，以下為其授權全文：
