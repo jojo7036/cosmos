@@ -222,6 +222,14 @@ body.dkR .dwBar{top:-8px;margin-top:-8px}body.dkR:not(.port) #pv .dwBar{padding-
 .dwGo{width:100%;min-height:40px;font-size:15px;border-radius:999px;color:#ffcf85;background:rgba(255,207,133,.14);border-color:rgba(255,207,133,.5);white-space:nowrap}.dwGo.on{color:#1a1204;background:#ffcf85}
 body.short .dwGo{font-size:13px;padding:0 4px;min-height:36px}#pv>.x{z-index:4!important}body.port #dwT{top:calc(var(--th) - 4px);left:12px;transform:none;max-width:calc(100% - 84px);font-size:12px;line-height:1.4}
 
+/* 開場觸控操作說明（只在觸控裝置，碰一下畫面或 9 秒後淡出） */
+#ges{position:fixed;left:50%;top:calc((100% - var(--dh) - var(--bh) + 54px) / 2);transform:translate(-50%,-50%);z-index:9;display:flex;gap:4px;padding:12px 10px 10px;border-radius:20px;background:rgba(8,11,19,.72);border:1px solid rgba(255,255,255,.2);pointer-events:none;opacity:0;transition:opacity .5s}#ges[hidden]{display:none}#ges.on{opacity:1}
+#ges figure{margin:0;width:144px;text-align:center;color:#fff;font-size:16px;line-height:1.3}#ges figure+figure{border-left:1px solid rgba(255,255,255,.16)}#ges svg{display:block;width:140px;height:116px;margin:0 auto 4px}
+#ges .gl{fill:none;stroke:#8fb4ff;stroke-width:2}#ges .gm{fill:rgba(143,180,255,.16)}#ges .hd{fill:#fff;stroke:#0a0e18;stroke-width:2;stroke-linejoin:round}#ges .ar{fill:none;stroke:#ffcf85;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#ges .h1{animation:gesH 2.8s ease-in-out infinite}#ges .mv{animation:gesP 2.8s ease-in-out infinite}
+@keyframes gesH{0%,100%{transform:translateX(-20px)}50%{transform:translateX(20px)}}@keyframes gesP{0%,100%{transform:translate(-15px,5px)}50%{transform:translate(15px,-5px)}}
+@media(max-height:480px){#ges{padding:8px 8px 6px}#ges svg{height:88px}}
+
 #galBar{display:none;pointer-events:auto;align-items:center;gap:8px;max-width:100%;min-width:0}body.galm #galBar{display:flex}body.imm #galBar,body.tour #galBar{display:none!important}
 #galBar .gb{flex:none;min-height:48px;padding:0 16px;border-radius:999px;font-size:15px;white-space:nowrap;color:#fff;cursor:pointer}#galBar .gb[hidden]{display:none}#galX{border-color:rgba(255,213,138,.55)!important;color:#ffd58a!important}#galR{color:#ffd58a!important;border-color:rgba(255,213,138,.55)!important}
 #galT{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0;flex:0 1 auto;padding:2px 0;-webkit-overflow-scrolling:touch;touch-action:pan-x}#galT::-webkit-scrollbar{display:none}body.galr #galT{display:none}
@@ -292,6 +300,7 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
 <div id="narBar" class="glass" aria-live="polite"><div class="nh"><b id="narT"></b><span id="narN"></span><div class="nb"><button id="narPv" aria-label="上一段">⏮</button><button id="narPl" aria-label="暫停">❚❚</button><button id="narNx" aria-label="下一段">⏭</button><button id="narI" aria-label="顯示說明">說明 ▴</button><button id="narX" aria-label="結束語音導覽">✕</button></div></div><div id="narC"></div><div id="narP"><i></i></div></div>
 <div id="antC" class="glass" hidden><div id="antT"></div><div id="antS"></div><div id="antBar"><div id="antB"></div></div><div class="ab"><button id="antP">❚❚ 暫停</button><button id="antR" hidden>↺ 再看一次</button><button id="antX">✕ 結束</button></div></div>
 <div id="tcap"><div class="a" id="tcN"></div><div class="b" id="tcS"></div></div>
+<div id="ges" hidden role="img" aria-label="單指拖曳旋轉，雙指拖曳平移"><figure><svg viewBox="0 0 140 116"><circle class="gl gm" cx="70" cy="48" r="32"/><g id="gesM"></g><path class="gl" d="M39 40Q70 50 101 40M41 61Q70 71 99 61"/><path class="ar" d="M26 24Q70-6 114 24M26 14V25H37M103 25H114V14"/><g class="h1"><path class="hd" transform="translate(65 62)" d="M0 0a5.5 5.5 0 0 1 11 0V16l16 3q6 1 5 8l-2 12q-1 6-7 6H10q-4 0-7-4L-8 27q-3-5 1-7 3-1 7 4Z"/></g></svg>單指旋轉</figure><figure><svg viewBox="0 0 140 116"><path class="ar" d="M20 12H120M28 5L20 12L28 19M112 5L120 12L112 19"/><g class="mv"><circle class="gl gm" cx="70" cy="52" r="28"/><path class="gl" d="M43 45Q70 54 97 45M44 63Q70 72 96 63M70 24Q52 52 70 80M70 24Q88 52 70 80"/><path class="hd" transform="translate(59 64)" d="M0 0a5.5 5.5 0 0 1 11 0V15h2V-3a5.5 5.5 0 0 1 11 0V17l6 2q5 2 4 8l-2 12q-1 6-7 6H10q-4 0-7-4L-8 27q-3-5 1-7 3-1 7 4Z"/></g></svg>雙指平移</figure></div>
 <div id="hint">雙擊畫面或按 Esc 離開星際模式</div>
 <section id="pv" aria-live="polite">
   <button class="x" id="pvX" aria-label="關閉">✕</button>
@@ -351,7 +360,7 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
   </ul>
 </section>
 
-<script>var APPV='50',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='51',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g='否';try{var c=document.createElement('canvas');g=c.getContext('webgl2')?'是':'否'}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t='仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>'+(window.__STAGE?'目前步驟：'+window.__STAGE+'<br>':'')+'支援 3D（WebGL2）：'+g+'　瀏覽器：'+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?'<br>錯誤：'+E.slice(0,3).join('；'):'');
 t+='<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>';var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -974,7 +983,7 @@ const GALS=[
  {n:'大麥哲倫雲',g:LMCG,p:posRD(80.89,-69.76,163000),B:diskBasis(80.89,-69.76,35,150),s:KPC,d:163000,rad:7e3*LY,tile:-1,info:['銀河系的衛星星系','距離約 16.3 萬光年']},
  {n:'小麥哲倫雲',g:SMCG,p:posRD(13.19,-72.83,203000),B:diskBasis(13.19,-72.83,60,45),s:KPC,d:203000,rad:3.5e3*LY,tile:-1,info:['銀河系的衛星星系','距離約 20.3 萬光年']}
 ];
-/* 銀河系不用立體盤面：JO 要維持原本 R. Hurt 圖的樣子（v50 改回） */
+/* 銀河系不用立體盤面：JO 要維持原本 R. Hurt 圖的樣子（v51 改回） */
 /* 立體盤面設定：ph 半徑、hs/hd 恆星與塵埃層厚度、kd 塵埃濃度、ke 盤面亮度、b 核球[亮度,半徑,扁度,照亮塵埃]、bc 核球顏色 */
 const GVD={m31:{ph:26*KPC,hs:.014,hd:.0036,kd:4.2,ke:1.05,b:[4.8,.13,.6,.4],bc:[1,.84,.66]},m33:{ph:9*KPC,hs:.022,hd:.005,kd:2.2,ke:.62,b:[.6,.05,.8,.15],bc:[1,.9,.8]},m51:{ph:13*KPC,hs:.018,hd:.0045,kd:2.8,ke:.95,b:[5,.06,.7,.35],bc:[1,.86,.68]},
  m64:{ph:10.5*KPC,hs:.02,hd:.005,kd:3.2,ke:.75,b:[8,.12,.6,.45],bc:[1,.84,.62]},n2442:{ph:14*KPC,hs:.018,hd:.0045,kd:2.8,ke:.95,b:[6,.09,.6,.35],bc:[1,.84,.62]},m104:{ph:11.5*KPC,hs:.016,hd:.0075,kd:5.5,ke:.8,b:[13,.30,.72,1.6],bc:[1,.88,.76],B:diskBasis(189.998,-11.623,84,90)}};
@@ -1681,6 +1690,11 @@ cv.addEventListener('pointerup',up);
 cv.addEventListener('pointerdown',e=>{PTR=[e.clientX,e.clientY]});cv.addEventListener('pointermove',e=>{PTR=[e.clientX,e.clientY];if(pts.size||e.pointerType!=='mouse')return;const pk=pick(e.clientX,e.clientY);HOV=pk.arm!=null?{i:pk.arm,x:e.clientX,y:e.clientY}:null;HOVO=TOUR||pk.arm!=null?null:pk.o;cv.style.cursor=(HOV||HOVO)?'pointer':''});
 cv.addEventListener('pointerleave',()=>{HOVO=null;HOV=null});cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!fly)zt+=Math.max(-.25,Math.min(.25,e.deltaY*.0012))},{passive:false});
+/* 開場觸控操作說明：經線跟著手指轉，讓人看出是「旋轉」 */
+{const g=$('#ges');if(matchMedia('(pointer:coarse)').matches){let t0=0,done=false;
+const draw=now=>{if(done)return;const a=-Math.cos((now-t0)/2800*2*Math.PI)*.75;let s='';for(let k=0;k<6;k++){const q=a+k*Math.PI/6,x=Math.sin(((q+Math.PI/2)%Math.PI+Math.PI)%Math.PI-Math.PI/2)*32;s+=`<path class="gl" d="M70 16A${Math.abs(x).toFixed(1)} 32 0 0 ${x>0?1:0} 70 80"/>`}$('#gesM').innerHTML=s;requestAnimationFrame(draw)};
+const end=()=>{if(done||!t0)return;done=true;g.classList.remove('on');setTimeout(()=>{g.hidden=true},600)};
+const wait=()=>{if(!window.BOOTED||$('#boot'))return setTimeout(wait,200);if(XRS||TOUR||NAR||IMM)return;g.hidden=false;t0=performance.now();g.querySelectorAll('.h1,.mv').forEach(e=>{e.style.animation='none';e.getBoundingClientRect();e.style.animation=''});requestAnimationFrame(draw);requestAnimationFrame(()=>g.classList.add('on'));setTimeout(end,9000);addEventListener('pointerdown',end,true)};wait()}}
 /* 按住空白鍵：游標變手掌，拖曳平移（用 Tab 選到按鈕時，空白鍵仍是按下按鈕） */
 {let kb=false;const set=v=>{SPC=v;document.body.classList.toggle('pan',v)},skip=()=>{const a=document.activeElement;return XRS||(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable||(kb&&a!==document.body)))};
 addEventListener('pointerdown',()=>{kb=false},true);
