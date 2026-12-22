@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#000000">
 <title>宇宙尺度 3D</title>
+<meta name="claude:search" content="互動式 3D 宇宙漫遊網頁：從地球、太陽系、銀河系一路縮放到可觀測宇宙，點選天體看說明，並可全螢幕拖曳、放大觀看望遠鏡實拍照片。支援桌機、手機與 VR 頭盔，深色星空畫面，類似線上天文館或太空模擬器。">
 <style>@font-face{font-family:"Noto Sans TC";src:url(fonts/NotoSansTC-VF.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
 <style>
 /* VOICE: quiet wonder, honest about what is measured and what is drawn
@@ -117,7 +118,7 @@ body.dkB .sheet{left:0;right:0;bottom:0;width:auto;height:var(--dh);max-height:n
 #pv dt{color:var(--dim);white-space:nowrap}#pv dd{margin:0}
 #dwT{position:fixed;left:calc((100% - var(--dw)) / 2);transform:translateX(-50%);top:14px;padding:6px 12px;border-radius:10px;background:rgba(8,11,19,.5);font-size:13px;color:#ffcf85;display:none;z-index:3;font-variant-numeric:tabular-nums}body.dwon #dwT{display:block}body.imm #dwT{display:none}
 #cred{position:fixed;left:calc((100% - var(--dw)) / 2);transform:translateX(-50%);bottom:calc(var(--dh) + 2px);font-size:10px;color:rgba(233,237,245,.45);white-space:nowrap;z-index:2;pointer-events:auto}#cred a{color:inherit}body.imm #cred,body.zm #cred{display:none}#cnav{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#cnav h3{margin:0 0 8px;font-size:13px;color:var(--sun)}#cnav .cb{display:flex;flex-wrap:wrap;gap:6px}#cnav button{font-size:13px;padding:6px 10px;min-height:34px}
-#iImg svg{width:100%;height:auto;display:block;margin:6px 0}#pvG svg{width:100%;height:auto;display:block;margin:2px 0}#snav .sfly{width:100%;margin:6px 0 4px;min-height:40px;font-size:15px}#snav h3{font-size:13px;color:var(--dim);font-weight:500;margin:12px 0 6px}#snav .cb{display:flex;flex-wrap:wrap;gap:6px}#snav .cb button{font-size:13px;padding:4px 10px;min-height:32px}#pvG .cap{font-size:12px;color:var(--dim);margin:6px 0 0}
+#iImg img,#notes img{cursor:zoom-in}#iImg svg{width:100%;height:auto;display:block;margin:6px 0}#pvG svg{width:100%;height:auto;display:block;margin:2px 0}#snav .sfly{width:100%;margin:6px 0 4px;min-height:40px;font-size:15px}#snav h3{font-size:13px;color:var(--dim);font-weight:500;margin:12px 0 6px}#snav .cb{display:flex;flex-wrap:wrap;gap:6px}#snav .cb button{font-size:13px;padding:4px 10px;min-height:32px}#pvG .cap{font-size:12px;color:var(--dim);margin:6px 0 0}
 #pvS{display:flex;flex-direction:column;gap:6px}#pv h3{margin:4px 0 0;font-size:14px;color:var(--sun);font-weight:500}
 #pv p{margin:0;font-size:14.5px;color:#d3dae6}
 #pv .cr{font-size:12.5px;color:var(--dim)}#pv a{color:var(--c);word-break:break-all}
@@ -125,13 +126,11 @@ body.dkB .sheet{left:0;right:0;bottom:0;width:auto;height:var(--dh);max-height:n
 #pv .nav button{flex:1}
 #pv .x{position:absolute;right:10px;top:10px}#pv .tg{display:none;margin-top:8px}
 #pv.mini{max-height:none;overflow:hidden;padding-bottom:14px}#pv.mini>*:not(.hd):not(.x){display:none!important}#pv.mini .tg{display:inline-block}#pv.mini .hd{cursor:pointer}
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;place-items:center;z-index:9;cursor:zoom-out}#lb.open{display:grid}
-#lb img{width:100vw;height:100vh;object-fit:contain}#lb{transition:opacity .9s}#lb.fade{opacity:0}#lb .lbb{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px}#lb .lbb button{padding:10px 16px;font-size:15px;color:#e9edf5;border-radius:12px;cursor:pointer}
-/* photo motion demo: slow push-in and pan across the picture */
-#lb.kb{place-items:start;overflow:hidden;cursor:default}
-#lb.kb img{position:absolute;left:0;top:0;max-width:none;object-fit:fill;transform-origin:0 0;will-change:transform}
-#lb .lbb{z-index:2;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;bottom:max(22px,env(safe-area-inset-bottom))}
-body.mob #lb .lbb button{padding:8px 12px;font-size:14px}
+/* photo viewer: full screen, drag to move, pinch or wheel to zoom */
+#lb{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:hidden;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}#lb.open{display:block}#lb:focus{outline:none}#lb.grab{cursor:grabbing}
+#lb img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;visibility:hidden;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}#lb.rdy img{visibility:visible}#lb.ease img{transition:transform .22s ease-out}
+#lbX{position:absolute;z-index:2;right:calc(10px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(5,8,16,.45);color:#fff;cursor:pointer;transition:opacity .4s}#lbX svg{width:20px;height:20px;filter:drop-shadow(0 0 2px #000)}#lb.idle #lbX{opacity:.4}#lbX:hover,#lbX:focus-visible{opacity:1!important}
+@media(prefers-reduced-motion:reduce){#lb.ease img{transition:none}}
 body.mob #pv{top:auto;left:0;right:0;bottom:0;width:100%;max-height:70vh;border-radius:18px 18px 0 0}
 @media(max-width:600px){#top{padding:10px 12px;max-height:calc(100vh - 250px)}#lvl b{font-size:20px}#blurb,#cont{font-size:13px}#top:not(.x) #cont{display:none}#top:not(.x) #more{display:inline-block}#clock,#v1{flex-basis:100%}#side{bottom:190px}}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
@@ -311,9 +310,9 @@ body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #gal
   <div id="pvG"></div>
   <div id="pvS"></div>
   <div class="cr" id="pvR"></div>
-  <div class="nav"><button id="pvP" aria-label="上一張">← 上一張</button><button id="pvZ">▶ 動態演示</button><button id="pv3">轉回 3D</button><button id="pvNx" aria-label="下一張">下一張 →</button></div>
+  <div class="nav"><button id="pvP" aria-label="上一張">← 上一張</button><button id="pvZ">全螢幕看照片</button><button id="pv3">轉回 3D</button><button id="pvNx" aria-label="下一張">下一張 →</button></div>
 </section>
-<div id="lb" role="dialog" aria-label="原圖"><img id="lbI" alt=""><div class="lbb"><button id="lbK" class="glass" aria-label="暫停動態演示">❚❚ 暫停</button><button id="lbW" class="glass">看整張</button><button id="lb3" class="glass">轉回 3D 星圖</button><button id="lbX" class="glass">✕ 關閉</button></div></div>
+<div id="lb" tabindex="-1" role="dialog" aria-modal="true" aria-label="全螢幕照片"><img id="lbI" alt="" draggable="false"><button id="lbX" aria-label="關閉照片，回到星圖"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16"/></svg></button></div>
 <section id="info" class="sheet glass" aria-live="polite">
   <button class="x" data-close aria-label="關閉">✕</button>
   <h2 id="iName">—</h2>
@@ -1686,7 +1685,7 @@ function hud(){const d=10**logd;if(document.body.classList.contains('sumon')){if
 
 /* ---------- loop ---------- */
 let last=performance.now(),hudT=0,lastR=0,actT=0;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(e=>addEventListener(e,()=>{actT=performance.now()},{passive:true}));
-let FIRST=1;function frame(now,xf){if(XRS&&!xf)return;if(FIRST){FIRST=0;requestAnimationFrame(()=>{const b=$('#boot');if(b){b.classList.add('done');setTimeout(()=>b.remove(),700)}if(window.__CRASHED)setTimeout(()=>toast('上次開啟時電腦似乎卡住了，這次已自動改用省電畫質。想恢復高畫質可在右上選單關閉「省電畫質」。',9000),800);else if(SWR)setTimeout(()=>toast('偵測到瀏覽器未使用顯示卡加速，已自動降低畫質。若要更流暢，請開啟瀏覽器的「使用圖形加速」並重新啟動瀏覽器。',8000),800)})}{const mv=TOUR||fly||dragging||vel[0]||vel[1]||AUTOV>1e-3||Math.abs(yawT-yaw)>1e-4||Math.abs(pitchT-pitch)>1e-4||Math.abs(zt-logd)>1e-4||(!paused&&Math.abs(rate)>600)||now-actT<1500||(FBS&&FBS.fresh)||(ANTD&&!ANTD.pause);MVF=!!mv;const iv=mv?(LP?32:0):(LP?120:50);if(!xf&&now-lastR<iv-2){requestAnimationFrame(frame);return}lastR=now}
+let FIRST=1;function frame(now,xf){if(XRS&&!xf)return;if(FIRST){FIRST=0;requestAnimationFrame(()=>{const b=$('#boot');if(b){b.classList.add('done');setTimeout(()=>b.remove(),700)}if(window.__CRASHED)setTimeout(()=>toast('上次開啟時電腦似乎卡住了，這次已自動改用省電畫質。想恢復高畫質可在右上選單關閉「省電畫質」。',9000),800);else if(SWR)setTimeout(()=>toast('偵測到瀏覽器未使用顯示卡加速，已自動降低畫質。若要更流暢，請開啟瀏覽器的「使用圖形加速」並重新啟動瀏覽器。',8000),800)})}{const mv=TOUR||fly||dragging||vel[0]||vel[1]||AUTOV>1e-3||Math.abs(yawT-yaw)>1e-4||Math.abs(pitchT-pitch)>1e-4||Math.abs(zt-logd)>1e-4||(!paused&&Math.abs(rate)>600)||now-actT<1500||(FBS&&FBS.fresh)||(ANTD&&!ANTD.pause);MVF=!!mv;const iv=!TOUR&&!NAR&&lvOn()?1e9:mv?(LP?32:0):(LP?120:50);if(!xf&&now-lastR<iv-2){requestAnimationFrame(frame);return}lastR=now}
  const dt=Math.min(.1,(now-last)/1e3);last=now;RDT=dt;{const A=ADQ,raw=now-(A.lr||now);A.lr=now;if(!XRS&&!document.hidden&&raw>350&&raw<5000&&QS>QMIN&&!/[?&]noadq/.test(location.search)){if(now-(A.st||0)>4000)A.sp=0;A.st=now;A.sp=(A.sp||0)+1;if(A.sp>=3&&now-GVT<1500&&GVQ>.2){A.sp=0;GVQ=Math.max(.2,GVQ*.4)}else if(A.sp>=3){A.sp=0;QS=Math.max(QMIN,QS*.6);MSA=0;resize();if(!A.tw){A.tw=1;toast('這台電腦的顯示卡較吃力，已自動降低畫質讓畫面順暢。',5000)}}}if(MVF&&!document.hidden){A.n++;A.s+=dt}if(now-A.t>2500){const av=A.s/A.n;if(A.n>8&&!XRS){if(av>.045&&now-GVT<1500&&GVQ>.2){GVQ=Math.max(.2,GVQ*(av>.09?.45:.65))}else if(av>.045&&QS>QMIN&&!/[?&]noadq/.test(location.search)){A.lo=now;A.wt=Math.min(48e4,(A.wt||15e3)*2);QS=Math.max(QMIN,QS*(av>.09?.65:.8));if(QS<.6&&MSA){MSA=0}resize()}else if((av<.0178||av>.031&&av<.0352)&&QS<1&&now-(A.lo||0)>(A.wt||30000)){QS=Math.min(1,QS*1.1);if(QS>=1)MSA=MSA0;resize()}}A.t=now;A.n=0;A.s=0}}if(!paused)sim+=dt*1e3*rate;update();if(SCH)schem();
  if(TOUR)tourTick(now,dt);else if(fly){const t=Math.min(1,(now-fly.t0)/fly.dur),e=ease(t),b=fly.o.pos();fly.cur=add(fly.a,mul(sub(b,fly.a),e));logd=(1-t)**2*fly.l0+2*t*(1-t)*fly.lm+t*t*fly.l1;yaw=yawT=fly.y0+fly.dy*e;pitch=pitchT=fly.p0+(fly.p1-fly.p0)*e;zt=logd;if(t>=1){const cb=fly.onEnd;fly=null;cb&&cb()}}
  else{if(!dragging){yawT+=vel[0]*dt;pitchT=Math.max(-1.5,Math.min(1.5,pitchT+vel[1]*dt));const fr=Math.exp(-dt*3.4);vel=vel.map(v=>Math.abs(v)<2e-3?0:v*fr);{const dd=10**logd,sp=dd<1e8?.012:dd<1e11?.02:dd<1e17?.03:.045;AUTOV+=((auto&&!(VIEW&&VIEW.img&&$('#pv').classList.contains('open'))?sp:0)-AUTOV)*Math.min(1,dt*.6)}yawT+=AUTOV*dt}
@@ -1874,33 +1873,42 @@ let VIEWK=null;function openBody(k,noFly){if(k==='m31'||k==='m33')noFly=true;if(
  if(noFly)return;const o=bodyObj(k),pos=o.pos();let dir;
  if(k==='sun')dir=camDir();else{const ts=nrm(sub([0,0,0],pos)),side=nrm(cross(ts,[0,0,1]));dir=k==='ant'?null:k==='m42'?nrm(add(ts,mul(side,.3))):k==='jwst'?(()=>{const B=ATT(sub(ST.webb,[0,0,0]),[0,0,1]);return nrm(add(add(mul(B[0],.5),mul(B[1],1)),mul(B[2],.6)))})():nrm(add(add(ts,mul(side,.7)),[0,0,.4]))}
  const[y1,p1]=k==='ant'?antView():yp(dir);lockO=o;if(FBS)FBS.fresh=1;flyTo(o,k==='ant'?ANTFD*(document.body.classList.contains('mob')?1.6:1):k==='sun'?3.2e9:o.mdl?o.R*4.2:o.R*((k==="ur"||k==="ne")?7:4.5),y1,p1)}
-function closePhoto(){VIEWK=null;ASEL=-1;ZSEL=-1;if(typeof IMMSEL!=='undefined')IMMSEL=null;$('#pv').classList.remove('open');if(!$('#lb').classList.contains('fade'))lbClose();VIEWI=-1;VIEW=null}
+function closePhoto(){VIEWK=null;ASEL=-1;ZSEL=-1;if(typeof IMMSEL!=='undefined')IMMSEL=null;$('#pv').classList.remove('open');lbClose();VIEWI=-1;VIEW=null}
 $('#pvX').addEventListener('click',closePhoto);$('#pvH').addEventListener('click',()=>{const pv=$('#pv');if(pv.classList.contains('mini')){pv.classList.remove('mini');pv.scrollTop=0}});
 $('#pvP').addEventListener('click',()=>VIEW&&VIEW.prev&&VIEW.prev());$('#pvNx').addEventListener('click',()=>VIEW&&VIEW.next&&VIEW.next());
-const lbOpen=()=>{if(!VIEW||!VIEW.img)return;const lb=$('#lb');$('#lbI').src=VIEW.img;$('#lbI').alt=VIEW.n;lb.classList.remove('fade');lb.classList.add('open');$('#lb3').style.display=VIEW.d3?'':'none';kbStart();if(!(document.fullscreenElement||document.webkitFullscreenElement)){try{lb.requestFullscreen&&lb.requestFullscreen().then(()=>{lbOpen.fs=1}).catch(()=>{})}catch(e){}}};
-const KB={raf:0,el:0,last:0,pause:0,K:null,on:0},kbRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function kbPts(im){try{const n=64,a=im.naturalWidth/im.naturalHeight,w=a>=1?n:Math.max(8,Math.round(n*a)),h=a>=1?Math.max(8,Math.round(n/a)):n,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data,L=new Float32Array(w*h);for(let i=0;i<w*h;i++)L[i]=.3*d[i*4]+.5*d[i*4+1]+.2*d[i*4+2];
- const B=new Float32Array(w*h),r=3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,k=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;s+=L[Y*w+X];k++}B[y*w+x]=s/k}
- const Dt=new Float32Array(w*h);for(let i=0;i<w*h;i++)Dt[i]=Math.abs(L[i]-B[i]);const S=new Float32Array(w*h);let mD=1e-3,mB=1e-3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,k=0;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;s+=Dt[Y*w+X];k++}S[y*w+x]=s/k;mD=Math.max(mD,s/k);mB=Math.max(mB,B[y*w+x])}
- for(let i=0;i<w*h;i++)S[i]=S[i]/mD+.6*B[i]/mB;
- const P=[];for(let q=0;q<3;q++){let bx=-1,by=-1,bv=-1;for(let y=4;y<h-4;y++)for(let x=4;x<w-4;x++){const v=S[y*w+x];if(v<=bv)continue;if(P.some(p=>Math.hypot(p[0]-x/w,p[1]-y/h)<.3))continue;bv=v;bx=x;by=y}if(bx<0)break;P.push([(bx+.5)/w,(by+.5)/h])}return P}catch(e){return[]}}
-function kbApply(fx,fy,z){const im=$('#lbI'),iw=im.naturalWidth,ih=im.naturalHeight,VW=innerWidth,VH=innerHeight,cv0=Math.max(VW/iw,VH/ih),ct0=Math.min(VW/iw,VH/ih),s=cv0*Math.max(1,z/Math.sqrt(cv0/ct0)),W2=iw*s,H2=ih*s;let tx=VW/2-fx*W2,ty=VH/2-fy*H2;tx=Math.min(0,Math.max(VW-W2,tx));ty=Math.min(0,Math.max(VH-H2,ty));im.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${s})`}
-function kbFrame(now){KB.raf=requestAnimationFrame(kbFrame);const dt=KB.last?Math.min(.1,(now-KB.last)/1e3):0;KB.last=now;if(!KB.pause)KB.el+=dt;const K=KB.K,n=K.length,u=KB.el/8,i=Math.floor(u)%n,f=u-Math.floor(u),e=f*f*f*(f*(f*6-15)+10),A=K[i],Bk=K[(i+1)%n];
- kbApply(A.f[0]+(Bk.f[0]-A.f[0])*e,A.f[1]+(Bk.f[1]-A.f[1])*e,Math.exp(Math.log(A.z)+(Math.log(Bk.z)-Math.log(A.z))*e))}
-function kbBtn(){const b=$('#lbK');b.style.display=KB.on?'':'none';b.textContent=KB.pause?'▶ 播放':'❚❚ 暫停';b.setAttribute('aria-label',KB.pause?'繼續動態演示':'暫停動態演示');$('#lbW').textContent=KB.on?'看整張':'▶ 動態演示'}
-function kbStop(){cancelAnimationFrame(KB.raf);KB.raf=0;KB.on=0;const im=$('#lbI');$('#lb').classList.remove('kb');im.style.cssText='';im.onload=null;kbBtn()}
-const KBP={'img/ph1.jpg':[[.48,.42,1.6],[.25,.46,1.5],[.72,.3,1.6]],'img/ph2.jpg':[[.3,.3,1.8],[.68,.53,1.7],[.72,.24,1.5],[.66,.82,1.5]],'img/ph3.jpg':[[.55,.32,1.6],[.15,.33,1.7],[.15,.76,1.7],[.5,.46,1.5]],
- 'img/ph4.jpg':[[.35,.39,1.8],[.55,.62,1.6],[.2,.62,1.7]],'img/ph5.jpg':[[.55,.15,1.7],[.5,.6,1.5],[.85,.6,1.7],[.62,.08,1.7]],'img/ph6.jpg':[[.43,.15,1.8],[.9,.12,1.8],[.88,.5,1.7],[.2,.68,1.7]],
- 'img/ph7.jpg':[[.43,.37,1.8],[.1,.35,1.7],[.55,.62,1.6],[.82,.4,1.7]],'img/ph8.jpg':[[.52,.52,1.8],[.58,.28,2],[.82,.38,1.9],[.3,.75,1.9]],'img/ph9.jpg':[[.47,.47,2.2],[.47,.15,1.6],[.47,.8,1.6]],
- 'img/xdf.jpg':[[.14,.4,2.2],[.35,.12,2.2],[.82,.5,2.2],[.48,.8,2.2]]};
-function kbStart(){const lb=$('#lb'),im=$('#lbI');kbStop();const go=()=>{im.onload=null;if(!lb.classList.contains('open')||!im.naturalWidth)return;im.style.width=im.naturalWidth+'px';im.style.height=im.naturalHeight+'px';lb.classList.add('kb');
- {const hp=KBP[im.getAttribute('src')];KB.K=[{f:[.5,.5],z:1.04},...(hp?hp.map(q=>({f:[q[0],q[1]],z:q[2]})):kbPts(im).map((p,i)=>({f:p,z:i%2?1.45:1.8})))]}KB.el=0;KB.last=0;KB.pause=kbRM?1:0;KB.on=1;kbBtn();KB.raf=requestAnimationFrame(kbFrame)};if(im.complete&&im.naturalWidth)go();else im.onload=go}
-const lbClose=()=>{kbStop();$('#lb').classList.remove('open');if(lbOpen.fs){lbOpen.fs=0;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}};
-const to3D=()=>{const v=VIEW;if(!v||!v.d3)return;const lb=$('#lb');const was=lb.classList.contains('open');if(lbOpen.fs){lbOpen.fs=0;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}if(was){lb.classList.add('fade');setTimeout(()=>{lb.classList.remove('open','fade');kbStop()},950)}closePhoto();setTimeout(v.d3,was?500:0)};
-$('#lb3').addEventListener('click',e=>{e.stopPropagation();to3D()});$('#lbX').addEventListener('click',e=>{e.stopPropagation();lbClose()});
-$('#lbK').addEventListener('click',e=>{e.stopPropagation();KB.pause=KB.pause?0:1;kbBtn()});$('#lbW').addEventListener('click',e=>{e.stopPropagation();if(KB.on)kbStop();else{kbStart();KB.pause=0}});
-$('#lbI').addEventListener('click',e=>{if(!KB.on)return;e.stopPropagation();KB.pause=KB.pause?0:1;kbBtn()});addEventListener('resize',()=>{if(KB.on&&KB.pause)KB.last=0});$('#pv3').addEventListener('click',to3D);
-$('#pvZ').addEventListener('click',lbOpen);$('#pvI').addEventListener('click',lbOpen);$('#lb').addEventListener('click',lbClose);
+/* ---------- photo viewer: LV holds the picture's scale and top-left corner in screen pixels ---------- */
+const LV={s:1,x:0,y:0,iw:0,ih:0,free:0,pts:new Map(),tap:null,last:null,idle:0,hi:null,back:null},LBHI={};
+const lvOn=()=>$('#lb').classList.contains('open');
+function lvLim(){const W=innerWidth,H=innerHeight,a=W/LV.iw,b=H/LV.ih,cover=Math.max(a,b);return{W,H,fit:Math.min(a,b),cover,max:Math.max(cover*8,4)}}
+function lvDraw(ease){const L=lvLim();LV.W=L.W;LV.H=L.H;const w=LV.iw*LV.s,h=LV.ih*LV.s;LV.x=w<=L.W?(L.W-w)/2:Math.min(0,Math.max(L.W-w,LV.x));LV.y=h<=L.H?(L.H-h)/2:Math.min(0,Math.max(L.H-h,LV.y));
+ $('#lb').classList.toggle('ease',!!ease);$('#lbI').style.transform=`translate(${LV.x}px,${LV.y}px) scale(${LV.s})`}
+function lvZoom(k,cx,cy,ease){const L=lvLim(),s=Math.min(L.max,Math.max(L.fit,LV.s*k)),r=s/LV.s;LV.x=cx-(cx-LV.x)*r;LV.y=cy-(cy-LV.y)*r;LV.s=s;LV.free=1;lvDraw(ease)}
+function lvFill(ease){const L=lvLim();LV.s=L.cover;LV.x=(L.W-LV.iw*L.cover)/2;LV.y=(L.H-LV.ih*L.cover)/2;LV.free=0;lvDraw(ease)}
+function lvSize(w,h){const im=$('#lbI');LV.iw=w;LV.ih=h;im.style.width=w+'px';im.style.height=h+'px'}
+function lvWake(){const lb=$('#lb');lb.classList.remove('idle');clearTimeout(LV.idle);LV.idle=setTimeout(()=>lb.classList.add('idle'),2200)}
+function lbShow(src,alt){const lb=$('#lb'),im=$('#lbI');LV.pts.clear();LV.last=LV.tap=null;LV.hi=null;LV.back=document.activeElement;lb.classList.remove('rdy','ease','grab');lb.classList.add('open');im.alt=alt||'';
+ im.onload=()=>{im.onload=null;if(!lvOn())return;lvSize(im.naturalWidth,im.naturalHeight);lvFill();lb.classList.add('rdy');
+  const hs=LBHI[src];if(hs){const h=LV.hi=new Image();h.onload=()=>{const go=()=>{if(LV.hi!==h||!lvOn())return;LV.hi=null;const k=LV.iw/h.naturalWidth;im.src=h.src;lvSize(h.naturalWidth,h.naturalHeight);LV.s*=k;lvDraw()};h.decode?h.decode().then(go,go):go()};h.src=hs+AVQ}};
+ im.src=src;lvWake();lb.focus({preventScroll:true});
+ if(!(document.fullscreenElement||document.webkitFullscreenElement)){try{lb.requestFullscreen&&lb.requestFullscreen().then(()=>{if(lvOn())lbShow.fs=1;else document.exitFullscreen().catch(()=>{})}).catch(()=>{})}catch(e){}}}
+const lbOpen=()=>{if(VIEW&&VIEW.img)lbShow(VIEW.img,VIEW.n)};
+const lbClose=()=>{const lb=$('#lb');if(!lvOn())return;lb.classList.remove('open','rdy','ease','grab','idle');clearTimeout(LV.idle);LV.pts.clear();LV.hi=null;const im=$('#lbI');im.onload=null;im.removeAttribute('src');if(LV.back&&LV.back.isConnected)LV.back.focus({preventScroll:true});LV.back=null;
+ if(lbShow.fs){lbShow.fs=0;try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}};
+const to3D=()=>{const v=VIEW;if(!v||!v.d3)return;closePhoto();setTimeout(v.d3,0)};
+{const lb=$('#lb'),P=LV.pts,mid=()=>{const a=[...P.values()];return a.length>1?{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}:{x:a[0][0],y:a[0][1],d:0}};
+ lb.addEventListener('pointerdown',e=>{lvWake();if(e.target.closest('#lbX')||e.button>0||!lb.classList.contains('rdy'))return;try{lb.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);LV.mv=P.size>1;LV.d0=[e.clientX,e.clientY];lb.classList.add('grab')});
+ lb.addEventListener('pointermove',e=>{lvWake();if(!P.has(e.pointerId))return;const a=mid();P.set(e.pointerId,[e.clientX,e.clientY]);const b=mid();if(!LV.mv&&Math.hypot(e.clientX-LV.d0[0],e.clientY-LV.d0[1])<6){P.set(e.pointerId,LV.d0);return}LV.mv=true;LV.free=1;LV.x+=b.x-a.x;LV.y+=b.y-a.y;if(a.d>10&&b.d>10)lvZoom(b.d/a.d,b.x,b.y);else lvDraw()});
+ const up=e=>{if(!P.delete(e.pointerId))return;if(P.size)return;lb.classList.remove('grab');if(LV.mv||e.type!=='pointerup'){LV.tap=null;return}
+  const t=performance.now(),q=LV.tap;if(q&&t-q.t<320&&Math.hypot(e.clientX-q.x,e.clientY-q.y)<30){LV.tap=null;if(LV.s>lvLim().cover*1.05)lvFill(1);else lvZoom(lvLim().cover*2.5/LV.s,e.clientX,e.clientY,1)}else LV.tap={t,x:e.clientX,y:e.clientY}};
+ lb.addEventListener('pointerup',up);lb.addEventListener('pointercancel',up);
+ lb.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();lvWake();if(lb.classList.contains('rdy'))lvZoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?33:1)))*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY)},{passive:false});
+ $('#lbX').addEventListener('click',lbClose);
+ addEventListener('resize',()=>{if(!lvOn()||!LV.iw)return;if(!LV.free)lvFill();else{LV.x+=(innerWidth-LV.W)/2;LV.y+=(innerHeight-LV.H)/2;lvZoom(1,innerWidth/2,innerHeight/2)}});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&lbShow.fs){lbShow.fs=0;lbClose()}});
+ addEventListener('keydown',e=>{if(!lvOn()||e.ctrlKey||e.metaKey||e.altKey)return;e.stopImmediatePropagation();const k=e.key,M={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[k];if(k==='Tab'){e.preventDefault();$('#lbX').focus();return}if(k==='Escape'){lbClose();return}if(!lb.classList.contains('rdy'))return;
+  if(M){e.preventDefault();LV.x+=M[0];LV.y+=M[1];LV.free=1;lvDraw(1)}else if(k==='+'||k==='=')lvZoom(1.4,innerWidth/2,innerHeight/2,1);else if(k==='-')lvZoom(1/1.4,innerWidth/2,innerHeight/2,1);else if(k==='0')lvFill(1)},true)}
+$('#pv3').addEventListener('click',to3D);$('#pvZ').addEventListener('click',lbOpen);$('#pvI').addEventListener('click',lbOpen);
+['#iImg','#notes'].forEach(q=>$(q).addEventListener('click',e=>{const m=e.target.closest('img');if(m)lbShow(m.getAttribute('src'),m.alt)}));
 $('#gal').addEventListener('click',()=>galGo(VIEWI>=0?VIEWI:(GAL.last>=0?GAL.last:5)));
 /* ---------- 影像賞析列：縮圖、上一張、離開賞析（回到影像所在尺度）、回到賞析 ---------- */
 function galLevel(ph){const D=ph.ly*LY*1.6;for(const id of ['stars','milkyway','localgroup','virgo','laniakea','universe']){const p=PRE.find(q=>q.id===id);if(p&&p.d>D)return id}return 'universe'}
