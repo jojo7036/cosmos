@@ -46,6 +46,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 7. 語音導覽（audio/n_*.mp3）
    由 Microsoft Azure 語音服務合成（zh-TW-YunJheNeural），為合成語音。
+   英文版（audio/en/n_*.mp3）：以 Kokoro-82M（hexgrad，Apache License 2.0，https://huggingface.co/hexgrad/Kokoro-82M ）的 am_michael 聲音合成，為合成語音；網頁只收錄產生的聲音檔，不含模型。
 
 8. 背景音樂
    薩提〈吉諾佩第第一號〉（1888，公有領域），樂譜依 Mutopia Project #37（Public Domain），於瀏覽器內即時合成，未使用錄音。
