@@ -236,7 +236,7 @@ body.short .dwGo{font-size:13px;padding:0 4px;min-height:36px}#pv>.x{z-index:4!i
 #galT button span{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:1.45;background:rgba(0,0,0,.62);color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
 body.mob #galBar .gb{min-height:44px;padding:0 12px;font-size:14px}body.mob #galT button{width:70px;height:48px}body.mob #galT button span{font-size:10px}
 body.riding #hint,body.riding #immX,body.riding #tapN,body.riding #ges,body.riding.riding #side,body.riding.riding #top,body.riding.riding #bot,body.riding.riding #dock,body.riding.riding #zoomG,body.riding.riding #cred,body.riding.riding #toast{display:none!important}
-#ride{position:fixed;inset:0;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#ride[hidden],#rdStart[hidden]{display:none}#ride:active{cursor:grabbing}.srO{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}#ride{position:fixed;inset:0;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#ride[hidden],#rdStart[hidden]{display:none}#ride:active{cursor:grabbing}.srO{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #ride button{position:absolute;min-width:48px;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(8,11,19,.42);color:#eef4ff;font:600 15px/1 "Noto Sans TC",system-ui,sans-serif;cursor:pointer}#ride button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
 #rdX{left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));padding:0!important}#rdT{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;gap:8px}#rdT button{position:static;display:flex;align-items:center;justify-content:center}#rdM .n{display:none}#rdM.off .n{display:block}#rdM.off .w{display:none}
 #ride #rdJ{right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:76px;height:76px;padding:0;border-radius:50%;font-size:17px;line-height:1.25;border:2px solid rgba(255,190,110,.85);color:#ffe2b6;background:rgba(40,18,4,.5);transition:opacity .25s,transform .12s}#ride #rdF.lift{border-color:#8fe0b4;color:#e2ffee;background:rgba(4,34,22,.62);font-size:20px}#rdJ .to{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;font-size:16px;line-height:1.3;color:#ffd08a;text-shadow:0 0 3px #000,0 0 8px #000,0 1px 2px #000;pointer-events:none;max-width:52vw;overflow:hidden;text-overflow:ellipsis}#ride #rdJ:active{transform:scale(.94)}#ride #rdJ:disabled{opacity:.25}
@@ -934,10 +934,9 @@ html.en body.sumon:not(.port) #sumD .sumL .a{font-size:12px}html.en body.sumon:n
 "船底座":"Carina",
 "約 7,600 光年":"About 7,600 light-years",
 "山水般的空腔邊界與隱藏的恆星":"A landscape-like cavity edge and hidden stars",
-"看似山脈的輪廓，是恆星形成區巨大氣體空腔的邊界。紅外線揭露塵埃後方的恆星誕生現場；這不是行星表面或真正的地形。":"What looks like a mountain range is the edge of a giant gas cavity in a star-forming region. Infrared light reveals stars being born behind the dust. This is not a planet's surface or real terrain.",
 "看似山脈的輪廓，是恆星形成區巨大氣體空腔的邊界。紅外線揭露塵埃後方的恆星誕生現場；這不是行星表面或真正的地形。它是船底座大星雲西北部 Gum 31 氣泡（中心星團 NGC 3324）下緣的一小段；退遠就會看到整個氣泡。":"What looks like a mountain range is the edge of a giant gas cavity in a star-forming region. Infrared light reveals stars being born behind the dust. This is not a planet's surface or real terrain. It is a small stretch of the lower rim of the Gum 31 bubble (around the cluster NGC 3324) in the northwest of the Great Carina Nebula. Pull back to see the whole bubble.",
-"NASA / ESA / CSA / STScI；周圍 Gum 31 氣泡：羅曼太空望遠鏡（NASA / STScI / Caltech/IPAC）":"NASA / ESA / CSA / STScI; surrounding Gum 31 bubble: Roman Space Telescope (NASA / STScI / Caltech/IPAC)",
 "下方橘褐色山壁是含塵的氣體雲，上方藍色調呈現空腔中較稀薄的氣體與塵埃。崖邊蒸氣般的絲縷包含受加熱的游離氣體與塵埃。":"The orange-brown cliffs below are dusty gas clouds, and the blue tones above are thinner gas and dust inside the cavity. The steam-like wisps along the edge include hot ionized gas and dust.",
+"NASA / ESA / CSA / STScI；周圍 Gum 31 氣泡：羅曼太空望遠鏡（NASA / STScI / Caltech/IPAC）":"NASA / ESA / CSA / STScI; surrounding Gum 31 bubble: Roman Space Telescope (NASA / STScI / Caltech/IPAC)",
 "韋伯首張深空影像":"Webb's First Deep Field",
 "飛魚座":"Volans",
 "前景星系團：46 億年前的光":"Foreground cluster: light from 4.6 billion years ago",
@@ -2303,7 +2302,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='77',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='78',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -4290,6 +4289,8 @@ function rdYoke(){const M=rdMesh(),LE=[.050,.052,.060,2],CH=[.30,.31,.34,13],OR=
  M.tube([[0,-.050,-.09],[0,-.050,-.022]],.043,LE,24);M.ring([0,-.050,-.021],.043,.036,0,.001,CH,28);M.ring([0,-.050,-.020],.036,.001,0,0,[.03,.031,.036,2],24);return M.done()}
 
 /* ---------- 飛車中的語音導覽：與星圖同一套導覽（NARD），講到哪裡就自動飛到哪裡 ---------- */
+/* 不出現瀏覽器的右鍵與長按選單；輸入框保留，才能貼上文字 */
+addEventListener('contextmenu',e=>{const t=e.target;if(!(t&&t.closest&&t.closest('input,textarea')))e.preventDefault()},true);
 let RDMU=1,RDNK=0;try{RDMU=localStorage.getItem('rdmus')==='0'?0:1}catch(e){}
 /* 背景音樂：可以單獨關；導覽時自動讓位，按音樂鍵則以使用者為準。音效一直都在 */
 const rdNrB=()=>!!(RIDE&&NAR&&!NAR.paused),rdMusOn=()=>!!(RDMU&&(!NAR||RIDE&&RIDE.mf)),rdMusV=()=>rdMusOn()?NAR?.38:1.05:0,rdSfxV=()=>rdNrB()?.42:1;
@@ -4974,7 +4975,7 @@ function rdAuStart(){try{if(!AC||!MU||!MU.comp){setMusic(true,true);setMusic(fal
  const el=a.createBiquadFilter();el.type='lowpass';el.frequency.value=180;el.Q.value=3;const eg=G(0);el.connect(eg);eg.connect(sfx);const os=[['sawtooth',46,.5],['sawtooth',46.6,.5],['square',23,.35],['triangle',138,.16]].map(([ty,f,g])=>{const o=a.createOscillator();o.type=ty;o.frequency.value=f;const k=G(g);o.connect(k);k.connect(el);o.start();return{o,f}});
  const ns=a.createBufferSource();ns.buffer=nb;ns.loop=true;const wf=a.createBiquadFilter();wf.type='bandpass';wf.frequency.value=500;wf.Q.value=.7;const wg=G(0);ns.connect(wf);wf.connect(wg);wg.connect(sfx);const cf=a.createBiquadFilter();cf.type='highpass';cf.frequency.value=2600;const cg=G(0);ns.connect(cf);cf.connect(cg);cg.connect(sfx);cg.connect(rv);ns.start();
  const rf=a.createBiquadFilter();rf.type='lowpass';rf.frequency.value=75;rf.Q.value=1.2;const rm=G(0);ns.connect(rf);rf.connect(rm);rm.connect(sfx);
- RDA={mf,rm,a,bus,mus,mrv,sfx,rv,nb,el,eg,os,wf,wg,cg,ns,lim,next:t+.35,k:0,lv:0,iv:setInterval(rdSeq,60)};rdSfx('start')}catch(e){console.warn('ride audio',e);RDA=null}}
+ RDA={mf,rm,a,bus,mus,mrv,sfx,rv,nb,el,eg,os,wf,wg,cg,ns,lim,next:t+.35,k:0,lv:0,vf:1,mt:0,fo:0,fi:99,iv:setInterval(rdSeq,60)};rdSfx('start')}catch(e){console.warn('ride audio',e);RDA=null}}
 const q0=()=>.75;
 function rdAuStop(){const A=RDA;if(!A)return;RDA=null;clearInterval(A.iv);const t=A.a.currentTime;A.bus.gain.cancelScheduledValues(t);A.bus.gain.setTargetAtTime(0,t,.25);setTimeout(()=>{try{A.os.forEach(o=>o.o.stop());A.ns.stop();A.lim.disconnect()}catch(e){}},1600)}
 function rdAudio(){const A=RDA,q=RIDE;if(!A)return;const t0=A.a.currentTime;A.rm.gain.setTargetAtTime(q.st==='tun'?0:q.qk*q.qk*1.5+q.tr*.5,t0,.15);const t=A.a.currentTime,k=q.I,ch=q.st!=='fly',s=1+k*1.5+(q.st==='chg'?q.en*1.6:0)+(q.boost?.35:0)+Math.abs(q.sx)*.12;A.os.forEach(o=>o.o.frequency.setTargetAtTime(o.f*s,t,.12));A.el.frequency.setTargetAtTime(150+k*1500+(ch?q.en*900:0),t,.1);A.eg.gain.setTargetAtTime(q.ch?.085+.09*k:.065+.08*k,t,.1);A.wf.frequency.setTargetAtTime(320+k*2300,t,.1);A.wg.gain.setTargetAtTime(.012+k*k*.20+Math.abs(q.bk)*.05,t,.12);
@@ -4994,19 +4995,39 @@ function rdSfx(k,J=1){const A=RDA;if(!A)return;const a=A.a,t=a.currentTime+.01;
  else if(k==='charge'){[1,1.5,2.01].forEach((m,i)=>{const o=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(6500,t+1.75);o.frequency.setValueAtTime(73*m,t);o.frequency.exponentialRampToValueAtTime(73*m*8,t+1.78);g.gain.setValueAtTime(1e-4,t);g.gain.exponentialRampToValueAtTime(.085/(i+1),t+1.7);g.gain.linearRampToValueAtTime(1e-4,t+1.82);o.connect(f);f.connect(g);g.connect(A.sfx);g.connect(A.rv);o.start(t);o.stop(t+1.9)});const g=rdNz(t,300,7000,1.8,1,'bandpass',1.2,.5);g.gain.exponentialRampToValueAtTime(.30,t+1.72);g.gain.linearRampToValueAtTime(1e-4,t+1.82)}
  else if(k==='launch'){rdBoom(t,.72,170);const g=rdNz(t,5200,240,2.4,1,'bandpass',.7,.7,.7);g.gain.linearRampToValueAtTime(.55,t+.05);g.gain.exponentialRampToValueAtTime(.02,t+2.4)}
  else if(k==='arrive'){rdBoom(t,.68,140);const g=rdNz(t,3800,180,1.6,1,'bandpass',.8,.6,-.8);g.gain.linearRampToValueAtTime(.42,t+.03);g.gain.exponentialRampToValueAtTime(1e-3,t+1.6);A.next=Math.max(a.currentTime+.05,Math.min(A.next,t+.05));A.k=0;A.lv=RIDE.i===RDV?5:RIDE.i}}
-/* 原創配樂：D 小調，104 拍／分；十六分音符排程，抵達每一站時從重拍開始 */
+/* 原創配樂三首輪流：第一首 D 小調 104 拍、第二首升 C 小調 84 拍、第三首 B 小調 124 拍；十六分音符排程，抵達每一站時從重拍開始 */
 const RDCH=[[38,53,57,62,65],[34,53,58,62,65],[41,53,57,60,65],[36,52,55,60,64]],RDML=[[74,0,6],[72,6,2],[69,8,8],[70,16,6],[72,22,2],[74,24,8],[77,32,6],[76,38,2],[72,40,8],[76,48,6],[74,54,2],[72,56,8]],RDF=m=>440*2**((m-69)/12);
-function rdNote(t,m,dur,v,ty,lp,at=.01,dt=0,rev=.35,q=1){const A=RDA,a=A.a,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.Q.value=q;f.frequency.setValueAtTime(lp,t);f.frequency.setTargetAtTime(lp*.35,t+at,dur*.5);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,dur*.6));g.gain.linearRampToValueAtTime(0,t+dur);(dt?[-dt,dt]:[0]).forEach(c=>{const o=a.createOscillator();o.type=ty;o.frequency.value=RDF(m);o.detune.value=c;o.connect(f);o.start(t);o.stop(t+dur+.02)});f.connect(g);g.connect(A.mus);const r=a.createGain();r.gain.value=rev;g.connect(r);r.connect(A.mrv)}
-function rdDrum(t,k,v){const A=RDA,a=A.a,g=a.createGain();if(k==='h'){const s=a.createBufferSource(),f=a.createBiquadFilter();s.buffer=A.nb;f.type='highpass';f.frequency.value=8000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+.06);s.connect(f);f.connect(g);g.connect(A.mus);s.start(t,Math.random());s.stop(t+.08);return}
+function rdNote(t,m,dur,v,ty,lp,at=.01,dt=0,rev=.35,q=1){const A=RDA,a=A.a,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.Q.value=q;f.frequency.setValueAtTime(lp,t);f.frequency.setTargetAtTime(lp*.35,t+at,dur*.5);v*=A.vf;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,dur*.6));g.gain.linearRampToValueAtTime(0,t+dur);(dt?[-dt,dt]:[0]).forEach(c=>{const o=a.createOscillator();o.type=ty;o.frequency.value=RDF(m);o.detune.value=c;o.connect(f);o.start(t);o.stop(t+dur+.02)});f.connect(g);g.connect(A.mus);const r=a.createGain();r.gain.value=rev;g.connect(r);r.connect(A.mrv)}
+function rdDrum(t,k,v){const A=RDA,a=A.a,g=a.createGain();v=Math.max(2e-3,v*A.vf);if(k==='h'){const s=a.createBufferSource(),f=a.createBiquadFilter();s.buffer=A.nb;f.type='highpass';f.frequency.value=8000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+.06);s.connect(f);f.connect(g);g.connect(A.mus);s.start(t,Math.random());s.stop(t+.08);return}
  const o=a.createOscillator(),f0=k==='k'?150:k==='t'?105:190;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(k==='k'?42:k==='t'?58:120,t+.13);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+(k==='t'?.6:.3));o.connect(g);g.connect(A.mus);if(k!=='k')g.connect(A.mrv);o.start(t);o.stop(t+.65);
  if(k==='s'){const s=a.createBufferSource(),f=a.createBiquadFilter(),h=a.createGain();s.buffer=A.nb;f.type='bandpass';f.frequency.value=1900;h.gain.setValueAtTime(v*.8,t);h.gain.exponentialRampToValueAtTime(1e-3,t+.2);s.connect(f);f.connect(h);h.connect(A.mus);h.connect(A.mrv);s.start(t,Math.random());s.stop(t+.22)}}
-function rdSeq(){const A=RDA,q=RIDE;if(!A||!q||A.a.state!=='running')return;const now=A.a.currentTime,st=60/104/4;if(A.next<now-.3)A.next=now+.05;
- while(A.next<now+.22){const t=A.next,k=A.k,s=k%16,bar=(k/16|0)%4,ph=(k/64|0),c=RDCH[bar],lv=A.lv,calm=q.st==='chg'||q.st==='go';
+/* 第二首：緩慢、開闊，鐘聲般的分散和弦 */
+const RDC2=[[37,56,59,63,64],[33,56,57,61,64],[40,56,59,63,66],[35,54,59,61,66]],RDMB=[[80,0,10],[78,10,6],[76,16,12],[73,28,4],[75,32,10],[78,42,6],[73,48,14]],RDMBb=[[76,0,12],[80,12,4],[83,16,14],[80,32,8],[78,40,8],[75,48,14]];
+function rdSong2(t,k,lv,calm,st){const s=k%16,bar=(k/16|0)%4,ph=k/64|0,c=RDC2[bar];if(calm)return;
+ if(s===0){c.slice(1).forEach(m=>rdNote(t,m,st*17,.030,'triangle',1300+lv*80,.9,6,.8,.4));rdNote(t,c[0],st*15.5,.15,'triangle',420,.12,0,.1,.7);rdNote(t,c[0]-12,st*15.5,.13,'sine',300,.2,0,0,.5)}
+ const w=[0,3,6,8,11,14].indexOf(s);if(w>=0){const m=c[[1,3,4,2,4,3][w]]+(bar%2&&w>2?24:12);rdNote(t,m,st*5,.055,'sine',5200,.004,0,1.0,.5);rdNote(t,m+12,st*2,.014,'sine',7000,.003,0,1.0,.5)}
+ if(lv>0||ph>0){if(s===0||s===3)rdDrum(t,'k',s?.20:.34);if(s===8&&lv>1)rdDrum(t,'t',.13);if(lv>1&&s%4===2)rdDrum(t,'h',.022)}
+ if(ph>0||lv>2)(ph%2?RDMB:RDMBb).forEach(([m,p,l])=>{if(p===k%64){rdNote(t,m-12,st*l*1.05,.066,'triangle',2400,.14,5,1.0,.5);if(lv>4)rdNote(t,m,st*l,.018,'sawtooth',1800,.25,9,1.0,.5)}})}
+/* 第三首：輕快、往前衝，每拍都有鼓點 */
+const RDC3=[[35,54,59,62,66],[31,55,59,62,66],[38,57,62,66,69],[33,57,61,64,69]],RDMC=[[78,0,3],[76,3,3],[74,6,4],[71,10,6],[74,16,3],[76,19,3],[78,22,8],[81,32,6],[78,38,3],[76,41,7],[73,48,4],[76,52,4],[78,56,7]];
+function rdSong3(t,k,lv,calm,st){const s=k%16,bar=(k/16|0)%4,ph=k/64|0,c=RDC3[bar];if(calm)return;const e=lv>1||ph>0;
+ if(s===0)c.slice(1).forEach(m=>rdNote(t,m,st*16.2,.017,'sawtooth',750+lv*80,.3,9,.5,.4));
+ if(s%4!==0)rdNote(t,c[0]+(s%4===3&&s>8?12:0),st*.95,.115,'sawtooth',420+lv*50,.006,0,.04,3);
+ if(s%4===0){rdDrum(t,'k',.46);rdNote(t,c[0],st*.8,.08,'triangle',260,.006,0,0,.7)}
+ if(e){if(s===4||s===12)rdDrum(t,'s',.22);if(s%4===2)rdDrum(t,'h',.065);else if(lv>2&&s%2)rdDrum(t,'h',.018)}
+ if(ph>0||lv>0||bar>1){const p=[4,2,3,1,4,3,2,3,4,2,3,4,1,3,4,2][s];if(s%8!==7)rdNote(t,c[p]+12,st*.8,.030+(s%3===0?.016:0),'square',2600+lv*120,.003,0,.55,1.5)}
+ if(e)RDMC.forEach(([m,p,l])=>{if(p===k%64&&(ph%4!==2||lv>5))rdNote(t,m,st*l*.92,.040,'sawtooth',2300+lv*80,.02,8,.65,.8)});
+ if(bar===3&&s>11)rdDrum(t,'t',.16+.03*(s-12))}
+function rdSong1(t,k,lv,calm,st){const s=k%16,bar=(k/16|0)%4,ph=(k/64|0),c=RDCH[bar];
   if(!calm){if(s===0)c.slice(1).forEach(m=>rdNote(t,m,st*16.4,.026,'sawtooth',900+lv*90,.5,7,.6,.4));if(s%2===0)rdNote(t,c[0]-(s%8===6?0:12),st*1.7,.15,'sawtooth',320+lv*45+(s%8===0?260:0),.008,0,.05,4);
    if(lv>0||ph>0||bar>1){const ar=[1,2,3,4,3,2,4,3];rdNote(t,c[ar[k%8]]+12,st*1.5,.030+(s%4===0?.012:0),'square',2200,.004,0,.6)}
    if(s===0||s===10)rdDrum(t,'k',.55);if(s===8)rdDrum(t,lv>1?'s':'t',.32);if(lv>1&&(s===4||s===12))rdDrum(t,'k',.4);if(lv>0&&s%2===0)rdDrum(t,'h',s%4===2?.07:.035);if(bar===3&&s>=10&&s%2===0)rdDrum(t,'t',.3+.04*(s-10));
-   if(lv>1||ph>0)RDML.forEach(([m,p,l])=>{if(p===k%64){rdNote(t,m-12,st*l*.98,.060,'sawtooth',1500+lv*90,.06,9,.7,.6);if(lv>4)rdNote(t,m,st*l*.98,.030,'sawtooth',2600,.08,11,.8,.5)}})}
-  A.next+=st;A.k++}}
+   if(lv>1||ph>0)RDML.forEach(([m,p,l])=>{if(p===k%64){rdNote(t,m-12,st*l*.98,.060,'sawtooth',1500+lv*90,.06,9,.7,.6);if(lv>4)rdNote(t,m,st*l*.98,.030,'sawtooth',2600,.08,11,.8,.5)}})}}
+/* 每首約 100 秒：最後四小節淡出，下一首接著淡入。音樂關著時不計時 */
+const RDTKS=[[rdSong1,104,1],[rdSong2,84,.84],[rdSong3,124,1.08]];let RDTK=0;
+function rdSeq(){const A=RDA,q=RIDE;if(!A||!q||A.a.state!=='running')return;const now=A.a.currentTime;if(A.next<now-.3)A.next=now+.05;
+ while(A.next<now+.22){const[f,bpm,gv]=RDTKS[RDTK],st=60/bpm/4;if(rdMusOn()&&!(q.bh&&q.bh.in))A.mt+=st;if(!A.fo&&A.mt>88&&A.k%64===0)A.fo=64;A.vf=gv*(A.fo?(A.fo-1)/63:1)*Math.min(1,.2+A.fi++/40);
+  if(A.vf>.02)f(A.next,A.k,A.lv,q.st==='chg'||q.st==='go',st);A.next+=st;A.k++;if(A.fo&&--A.fo===0){RDTK=(RDTK+1)%RDTKS.length;A.k=0;A.mt=0;A.fi=0;A.next+=st*2}}}
 
 /* ---------- 開始、結束、操作 ---------- */
 function startRide(i=0){if(RIDE)return;const nr0=NAR?[NAR.k,NAR.i]:null;nau.muted=false;if(typeof NAR!=='undefined'&&NAR)narStop();if(DIVE)endDive();if(ANTD)antStop(1);if(TOUR)stopTour();if(SKV.on)skvClose();if(SCH)setSch(0);clearInfo();galOff();fly=null;lockO=null;panReset();vel=[0,0];
