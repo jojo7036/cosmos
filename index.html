@@ -1055,6 +1055,9 @@ html.en body.sumon:not(.port) #sumD .sumL .a{font-size:12px}html.en body.sumon:n
 "滿月大小（0.5°）":"Full Moon (0.5°)",
 "鎖定：":"Locked: ",
 "<b>說明<\/b>":"<b>Info<\/b>",
+"正緩慢飛近並穿越，點一下畫面可暫停":"Slowly flying in and through. Tap the view to pause",
+"繼續飛近":"Flying on",
+"已暫停，再點一下繼續":"Paused. Tap again to continue",
 "已經拉到最近了":"This is as close as you can get",
 "從你現在的位置出發，朝人馬座 A* 落下：約 400 萬倍太陽質量的黑洞":"Starting from where you are now, falling toward Sagittarius A*, a black hole of about 4 million solar masses",
 "接近人馬座 A*：約 400 萬倍太陽質量的黑洞":"Approaching Sagittarius A*, a black hole of about 4 million solar masses",
@@ -2295,7 +2298,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='72',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='73',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -2692,27 +2695,27 @@ const CUBEV=vao([[0,new Float32Array([-1,-1,-1,1,-1,-1,1,1,-1,-1,-1,-1,1,1,-1,-1
 const PCG=LQ?120:200,PCGG=LP?44:64,PCGL=LP?2:3;function pcBuf(asp,cols,layers){const rows=Math.round(cols/asp),a=[];for(let L=0;L<layers;L++)for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)a.push((i+.5)/cols*2-1,(j+.5)/rows*2-1,(L+Math.random())/layers);
  const v=gl.createVertexArray();gl.bindVertexArray(v);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindVertexArray(null);return{v,n:a.length/3,rows}}
 const P_SOL=lazy(`layout(location=0) in vec3 aP;uniform mat4 uMVP;uniform vec3 uBh;out vec3 vP;void main(){vP=aP*uBh*vec3(1,1,1.7);gl_Position=uMVP*vec4(vP,1.);}`,
-`in vec3 vP;uniform sampler2D uTex,uMap;uniform vec3 uCam,uBh,uL,uBC;uniform float uA,uFr,uSeed,uQ,uAsp,uDz,uGz,uKA,uKE;uniform int uN;out vec4 o;
+`in vec3 vP;uniform sampler2D uTex,uMap;uniform vec3 uCam,uBh,uL,uBC;uniform float uA,uFr,uSeed,uQ,uAsp,uDz,uGz,uKA,uKE,uIn;uniform int uN;out vec4 o;
 float h12(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float vn3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 void main(){vec3 rd=normalize(vP-uCam);vec3 iv=1./(rd+vec3(1e-7));vec3 bx=uBh*vec3(1,1,1.7);vec3 t0=(-bx-uCam)*iv,t1=(bx-uCam)*iv;vec3 tn=min(t0,t1),tf=max(t0,t1);
 float a=max(max(max(tn.x,tn.y),tn.z),0.),b=min(min(tf.x,tf.y),tf.z);if(b<=a)discard;if(abs(length(vP-uCam)-b)>b*.002)discard;
-vec3 P0=uCam+rd*(-uCam.z/(abs(rd.z)>1e-4?rd.z:1e-4));vec2 uv0=vec2(P0.x*.5+.5,.5-P0.y*uAsp*.5);float wf=smoothstep(.55,.97,abs(rd.z));
+vec3 P0=uCam+rd*(-uCam.z/(abs(rd.z)>1e-4?rd.z:1e-4));vec2 uv0=vec2(P0.x*.5+.5,.5-P0.y*uAsp*.5);float wf=smoothstep(.55,.97,abs(rd.z))*(1.-uIn);
 float ds=max((b-a)/float(uN),uDz*.02);float j=fract(h12(gl_FragCoord.xy)+uFr*.618);vec3 acc=vec3(0.);float Tr=1.;float lz=dot(uL,uL);
 for(int i=0;i<160;i++){if(i>=uN)break;float t=a+(float(i)+j)*ds;if(t>b)break;vec3 P=uCam+rd*t;
- vec2 uv=vec2(P.x*.5+.5,.5-P.y*uAsp*.5);vec4 mp=textureLod(uMap,uv,.7);
+ vec2 uv=vec2(P.x*.5+.5,.5-P.y*uAsp*.5);if(uIn>0.)uv+=uIn*.16*(vec2(vn3(P*4.3+uSeed+3.),vn3(P*4.3-uSeed+9.))-.5)+uIn*.07*(vec2(vn3(P*12.+uSeed),vn3(P*12.-uSeed+5.))-.5);vec4 mp=textureLod(uMap,uv,.7);
  float T=mp.r*uDz+.003,zc=(mp.g-.5)*uDz*.9,m=mp.b,gz=1.-mp.a;float mb=textureLod(uMap,uv,3.2).b;if(mb<.004&&gz<.004)continue;
  float fl=uQ>.5?vn3(P*16.+uSeed)*.6+vn3(P*41.-uSeed)*.4:.5,fn=uQ>.5?vn3(P*3.2+uSeed*1.7):.5;
  vec2 ax=abs(vec2(P.x,P.y*uAsp));float rxy=pow(pow(ax.x,2.4)+pow(ax.y,2.4),1./2.4);float rz=abs(P.z)/(uDz*1.7);
  float env=smoothstep(1.14,.6,length(vec2(rxy,rz*.9))+(fn-.5)*.55+(fl-.5)*.3);env*=env;if(env<=0.)continue;
  T*=(.8+.4*fn)*(.35+.65*sqrt(clamp(1.-rxy*rxy,0.,1.)));zc*=.6+.4*sqrt(clamp(1.-rxy*rxy,0.,1.));float dz=abs(P.z-zc)/T;
  float body=m*smoothstep(1.+.6*(fl-.5),.7,dz)*env;float fog=mb*exp(-dz*dz*.35)*smoothstep(.25,.85,fl)*.22*env;
- float gas=gz*exp(-pow((P.z-uGz)/(uDz*.45),2.))*smoothstep(.2,.8,fl)*1.6*env;if(body+gas+fog<.002)continue;
+ float gas=gz*exp(-pow((P.z-uGz)/(uDz*.45),2.))*smoothstep(.2,.8,fl)*1.6*env;if(uIn>0.){float cl=smoothstep(.04,1.,t/(uDz*uDz*2.2)+(fn-.5)*.5)*smoothstep(.44,.62,vn3(P*6.+uSeed*2.)*.55+fl*.45);cl=mix(1.,cl,uIn);body*=cl*(1.-.45*uIn);gas*=cl;fog*=cl*(1.-.5*uIn);}if(body+gas+fog<.002)continue;
  float sh=1.,lod=0.;if(body>.02){float e=.008;float tx=textureLod(uMap,uv+vec2(e,0.),1.).r-textureLod(uMap,uv-vec2(e,0.),1.).r,ty=textureLod(uMap,uv-vec2(0.,e),1.).r-textureLod(uMap,uv+vec2(0.,e),1.).r;
   float sg=P.z>zc?1.:-1.,dx=tx*uDz/(4.*e),dy=ty*uDz*uAsp/(4.*e);vec3 n=normalize(vec3(-sg*dx*1.4,-sg*dy*1.4,sg));float fz=max(smoothstep(.2,.7,abs(n.z))*smoothstep(.55,.85,abs(rd.z)),smoothstep(.8,.96,abs(rd.z)));lod=mix(6.5,0.,fz);
-  float f2=uQ>.5?vn3(P*26.+uSeed*3.):.5;sh=(lz>0.?mix(.38+.68*max(dot(n,uL),0.),.9+.2*max(dot(n,uL),0.),fz*.7):1.)*mix(.45+.55*fl+.5*f2,1.,fz);}
- vec2 uc=mix(uv,uv0,wf);vec3 c=textureLod(uTex,uc,lod*(1.-wf)).rgb;c=pow(c,vec3(1.25))*1.15;if(body>.02&&lz>0.)c=mix(mix(uBC*.85,c,.5),c,smoothstep(1.5,0.,lod));
+  float f2=uQ>.5?vn3(P*26.+uSeed*3.):.5;sh=mix(1.,.12+2.6*fl*f2+.3*fn,uIn)*(lz>0.?mix(.38+.68*max(dot(n,uL),0.),.9+.2*max(dot(n,uL),0.),fz*.7):1.)*mix(.45+.55*fl+.5*f2,1.,fz);}
+ vec2 uc=mix(uv,uv0,wf);vec3 c=textureLod(uTex,uc,lod*(1.-wf)*(1.-.75*uIn)).rgb;c=pow(c,vec3(1.25))*1.15;if(body>.02&&lz>0.)c=mix(mix(uBC*.85,c,.5),c,smoothstep(1.5,0.,lod));
  vec3 cb=textureLod(uTex,uc,3.).rgb;acc+=Tr*(c*sh*body*uKE+cb*gas*4.+pow(cb,vec3(1.2))*fog*uKE*.9)*ds;Tr*=exp(-(body*uKA+gas*.8+fog*uKA*.35)*ds);if(Tr<.008)break;}
 o=vec4(acc*uA,(1.-Tr)*uA);}`);
 /* 星系立體盤面：實拍轉成正面後分成「星光 uA2」與「塵埃 uD」兩層，在有厚度的盤裡逐步累加；核球是真正的立體球 */
@@ -3148,7 +3151,7 @@ let AUTOV=0,yawT=0,pitchT=.35,vel=[0,0],vEMA=[0,0],lastMv=0,dragging=false;
 let FLC=false;let tgt=earthO,yaw=0,pitch=.35,logd=Math.log10(2.6e7),zt=logd,fly=null,auto=true,inertia=[0,0];
 const FOV=50*D;
 /* v49 平移：PAN 是畫面中心相對於目標的位移（公尺）；目標還在畫面內時旋轉以目標為軸，否則以畫面中心為軸 */
-let PAN=[0,0,0],PANT=[0,0,0],SPC=false;const panReset=()=>{PAN=[0,0,0];PANT=[0,0,0]},panOn=()=>!!(PAN[0]||PAN[1]||PAN[2]);
+let PAN=[0,0,0],PANT=[0,0,0],SPC=false;let PAS=null,PASA=0;const panReset=()=>{PAN=[0,0,0];PANT=[0,0,0];PAS=null},panOn=()=>!!(PAN[0]||PAN[1]||PAN[2]);
 function camAxes(y,p){const f=[-Math.cos(p)*Math.cos(y),-Math.cos(p)*Math.sin(y),-Math.sin(p)],s=nrm(cross(f,[0,0,1]));return[s,cross(s,f),f]}
 function panBy(dx,dy){const k=2*10**logd*Math.tan(FOV/2)/H,[s,u]=camAxes(yaw,pitch);PANT=add(PANT,add(mul(s,-dx*k),mul(u,dy*k)))}
 function panTurn(y0,p0){if(!panOn()||(y0===yaw&&p0===pitch)||len(PAN)>1.2*10**logd)return;const A=camAxes(y0,p0),B=camAxes(yaw,pitch),t=v=>add(add(mul(B[0],dot(v,A[0])),mul(B[1],dot(v,A[1]))),mul(B[2],dot(v,A[2])));PAN=t(PAN);PANT=t(PANT)}
@@ -3249,15 +3252,15 @@ function flyTo(o,d,y1,p1,instant){if(y1===undefined){y1=yaw;p1=pitch}
  const a=fly?fly.cur:add(tgt.pos(),PAN),b=o.pos();panReset();const l1=Math.log10(d),dist=len(sub(a,b));const dy=((y1-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
  document.body.classList.add('flying');fly={t0:performance.now(),dur:2800,a,o,l0:logd,l1,lm:Math.max(logd,l1,Math.log10(Math.max(dist*1.6,1))),y0:yaw,dy,p0:pitch,p1,cur:a};tgt=o}
 /* v58 對準：點開天體的說明時，鏡頭留在原地、轉向它並改成以它為中心。HOLD 讓標題維持在這個天體，直到拉遠 */
-let HOLD=null;const minR=o=>o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:Math.max(o.R*(o.mdl||XRS?1.6:1.03),2e4);
+let HOLD=null;const minR=o=>o.ph!=null?PHO[o.ph].half*LY*(XRS?1.6:1.03):o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:Math.max(o.R*(o.mdl||XRS?1.6:1.03),2e4);
 function aimAt(o){const p=o.pos(),v=sub(eye,p),l=len(v),mn=minR(o);lockO=o;
- if(tgt===o&&!(fly&&fly.o!==o)){if(!fly)PANT=[0,0,0];HOLD={o,l:logd+1.6};showLock(o);return}
+ if(tgt===o&&!(fly&&fly.o!==o)){if(!fly&&!PAS)PANT=[0,0,0];HOLD={o,l:logd+1.6};showLock(o);return}
  if(!(l>mn*1.02)){flyTo(o,mn*1.4,yaw,pitch);HOLD={o,l:fly.l1+1.6};showLock(o);return}
  let[y1,p1]=yp(mul(v,1/l));p1=Math.max(-1.5,Math.min(1.5,p1));const dy=((y1-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,E=[...eye],l1=Math.log10(l);
  panReset();vel=[0,0];fly={aim:1,E,p,t0:performance.now(),dur:XRS?1800:900,o,l0:logd,l1,y0:yaw,dy,p0:pitch,p1,cur:sub(E,mul(camDir(),10**logd))};tgt=o;HOLD={o,l:l1+1.6};showLock(o)}
 function aimStep(e){logd=zt=fly.l0+(fly.l1-fly.l0)*e;yaw=yawT=fly.y0+fly.dy*e;pitch=pitchT=fly.p0+(fly.p1-fly.p0)*e;fly.cur=add(sub(fly.E,mul(camDir(),10**logd)),mul(sub(fly.o.pos(),fly.p),e))}
 /* 往畫面上的 (x,y) 拉近，那一點留在手指下 */
-let ZAT=0;function zoomAt(x,y,k=2.4){if(fly){if(!fly.aim)return;aimStep(1);fly=null}const nz=Math.max(Math.log10(minR(tgt)),zt-Math.log10(k)),f=10**(logd-nz);if(f<1.03){toast(_t('已經拉到最近了'),1500);return}
+let ZAT=0;function zoomAt(x,y,k=2.4){if(fly){if(!fly.aim)return;aimStep(1);fly=null}if(PAS){const c=XRS?null:proj(add(tgt.pos(),PAN)),g=1-1/k;if(c)panBy(-(x-c[0])*g,-(y-c[1])*g);zt-=Math.log10(k);return}const nz=Math.max(Math.log10(minR(tgt)),zt-Math.log10(k)),f=10**(logd-nz);if(f<1.03){toast(_t('已經拉到最近了'),1500);return}
  const c=XRS?null:proj(add(tgt.pos(),PAN));if(c){const g=1-1/f;panBy(-(x-c[0])*g,-(y-c[1])*g)}zt=nz;ZAT=performance.now()+1200}
 /* 是否已經到了這個天體面前（決定要不要顯示「飛過去」） */
 function visitD(o){if(o.vd)return o.vd;const p=PRE.find(q=>q.body&&bodyObj(q.body)===o);return p?p.d:o.fd||o.R*4}
@@ -3286,14 +3289,14 @@ function post(){const F=FBS;gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bi
  lv(F.l1,F.sT);lv(F.l2,F.l1.a);
  const prev=F.hs[F.hi],nx=F.hs[1-F.hi];gl.bindFramebuffer(gl.FRAMEBUFFER,nx.f);gl.viewport(0,0,F.w,F.h);gl.useProgram(P_CO.p);const u=P_CO.u;
  [[F.sT,'uS'],[F.l1.a,'uB1'],[F.l2.a,'uB2'],[prev.t,'uH']].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u[n],i)});
- gl.uniform1f(u.uK,.85);gl.uniform1f(u.uE,1.3);gl.uniform1f(u.uV,RIDE&&RIDE.bh&&RIDE.bh.in?1-RIDE.bh.w:1);gl.uniform1f(u.uMix,F.fresh?1:TMIX);F.fresh=0;gl.drawArrays(gl.TRIANGLES,0,3);F.hi=1-F.hi;
+ gl.uniform1f(u.uK,.85);gl.uniform1f(u.uE,1.3);gl.uniform1f(u.uV,RIDE&&RIDE.bh&&RIDE.bh.in?1-RIDE.bh.w:PAS?PAS.f:1);gl.uniform1f(u.uMix,F.fresh?1:TMIX);F.fresh=0;gl.drawArrays(gl.TRIANGLES,0,3);F.hi=1-F.hi;
  gl.bindFramebuffer(gl.FRAMEBUFFER,XRV?XRV.fb:null);if(XRV)gl.viewport(XRV.vp.x,XRV.vp.y,XRV.vp.width,XRV.vp.height);gl.useProgram(P_CP.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,nx.t);gl.uniform1i(P_CP.u.uS,0);gl.drawArrays(gl.TRIANGLES,0,3)}
 
 /* ---------- render ---------- */
 const fade=(d,a,b)=>Math.max(0,Math.min(1,Math.log10(d/a)*2,Math.log10(b/d)*2));
 let IMM=0,VIEWI=-1,CAM=null,PV,V,P,eye,dd,focal,DOF=0,TMIX=.5,lastCam=null;
 function render(now){
- const d=RIDE?RIDE.d:10**logd;dd=d;const Tg=RIDE?RIDE.c:fly?fly.cur:panOn()&&!XRS?add(tgt.pos(),PAN):tgt.pos();eye=RIDE?RIDE.p:add(Tg,mul(camDir(),d));if(!RIDE&&!fly&&!XRS&&panOn()){const o=tgt.pos(),e=sub(eye,o),l=len(e),mn=minR(tgt);if(l<mn&&l>0)eye=add(o,mul(e,mn/l))}
+ const d=RIDE?RIDE.d:10**logd;dd=d;const Tg=RIDE?RIDE.c:fly?fly.cur:panOn()&&(!XRS||PAS)?add(tgt.pos(),PAN):tgt.pos();eye=RIDE?RIDE.p:add(Tg,mul(camDir(),d));if(!RIDE&&!fly&&!XRS&&!PAS&&panOn()){const o=tgt.pos(),e=sub(eye,o),l=len(e),mn=minR(tgt);if(l<mn&&l>0)eye=add(o,mul(e,mn/l))}
  const f=RIDE?RIDE.V[2]:nrm(mul(camDir(),-1)),s=RIDE?RIDE.V[0]:nrm(cross(f,[0,0,1])),u=RIDE?RIDE.V[1]:cross(s,f);
  CAM={s,u,f};V=new Float32Array([s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,0,0,0,1]);
  const fv=RIDE?RIDE.fov:FOV;P=persp(fv,W/H,.004,4e6);if(!!(fly&&!fly.aim)!==FLC){FLC=!FLC;document.body.classList.toggle('flying',FLC)}if(!XRV)layout();{const tx=LAY.dw/W,ty=W<H?-(Math.round(H/3)+LAY.bh-(IMM?0:LAY.tb||0))/H:-(LAY.dh+LAY.bh*.6)/H;const lk=Math.min(1,(RDT||.016)*6);LS.x+=(tx-LS.x)*lk;LS.y+=(ty-LS.y)*lk;if(RIDE)LS={x:0,y:RDOY()};P[8]=LS.x;P[9]=LS.y}PV=mm(P,V);focal=H*DPR/2/Math.tan(fv/2);VORB=V;if(XRV){V=mm(XRV.v,V);P=XRV.p;PV=mm(P,V);focal=XRV.vh/2*P[5]}
@@ -3353,7 +3356,7 @@ function render(now){
   if(dt)gl.enable(gl.DEPTH_TEST)};
  {const L=[];GALS.forEach((g,i)=>{const c=g.gv;if(!c)return;const a=fade(d,2e19,3e24)*(len(rel(g.p))*d>30*c.ph?fade(d,3e20,1e30):1);if(a<=0)return;c.a.need();c.d.need();c.w0=c.w0||now;if(!gvOk(g))return;c.t0=c.t0||now;
    const rp=rel(g.p),B=c.B||g.B,sc=c.ph/d,ds=len(rp),px=sc/ds*focal;if(px<.7)return;const e=sub(EYE,rp);L.push({c,a:a*Math.min(1,(now-c.t0)/500+.02),sc,ds,px,M:mm(PV,m4(B,[sc,sc,sc],rp)),cm:[dot(B[0],e)/sc,dot(B[1],e)/sc,dot(B[2],e)/sc]})});gvDraw(L)}
- GALS.forEach((g,i)=>{const a=fade(d,i?1e20:2e19,i?3e24:3e25)*(g.n===_t('銀河系')&&DWON?.3:1),a0=i?a:fade(d,3e18,3e25)*(DWON?.3:1);if(a0<=0)return;const gv=gvOk(g);if(g.photo&&!gv&&!(g.gv&&!g.gv.a.bad&&!g.gv.d.bad&&now-(g.gv.w0||now)<2500)){gl.useProgram(P_DK.p);gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(g.B,g.ph,g.p));TEX[g.photo].need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[g.photo]);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uA,(i?1.1:.7)*a*(i?fade(d,3e20,1e30):Math.max(0,Math.min(1,(logd-19.9)/1.2)))*1.);gl.uniform1f(P_DK.u.uCirc,g.circ?1:0);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!g.g||(gv&&i))return;cloud(g.g,g.B,g.s,g.p,(i?(g.photo?(g.pc!=null?g.pc:.1):.35):(d>3e20?(TEX.mw.ok?.008:.06):.07))*a0,1,i||d>3e20?32:4);if(a<=0)return;
+ GALS.forEach((g,i)=>{if(PAS&&PAS.ph===PHO[0]&&g.photo==='cena')return;const a=fade(d,i?1e20:2e19,i?3e24:3e25)*(g.n===_t('銀河系')&&DWON?.3:1),a0=i?a:fade(d,3e18,3e25)*(DWON?.3:1);if(a0<=0)return;const gv=gvOk(g);if(g.photo&&!gv&&!(g.gv&&!g.gv.a.bad&&!g.gv.d.bad&&now-(g.gv.w0||now)<2500)){gl.useProgram(P_DK.p);gl.uniformMatrix4fv(P_DK.u.uMVP,false,MVP(g.B,g.ph,g.p));TEX[g.photo].need();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX[g.photo]);gl.uniform1i(P_DK.u.uTex,0);gl.uniform1f(P_DK.u.uA,(i?1.1:.7)*a*(i?fade(d,3e20,1e30):Math.max(0,Math.min(1,(logd-19.9)/1.2)))*1.);gl.uniform1f(P_DK.u.uCirc,g.circ?1:0);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!g.g||(gv&&i))return;cloud(g.g,g.B,g.s,g.p,(i?(g.photo?(g.pc!=null?g.pc:.1):.35):(d>3e20?(TEX.mw.ok?.008:.06):.07))*a0,1,i||d>3e20?32:4);if(a<=0)return;
   if(g.neb&&!gv)spr(g.neb,g.s,g.p,(i?.55:TEX.mw.ok?.03:.4)*a,{B:g.B,neb:1,rot:1,noDof:1});
   if(g.dust&&!gv){gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_COLOR);spr(g.dust,g.s,g.p,(i?.35:.12)*a,{B:g.B,neb:1,rot:1,noDof:1});gl.blendFunc(gl.ONE,gl.ONE)}
   if(i===0){if(!gv)spr(MW_CORE,g.s,g.p,.8*a*Math.max(0,Math.min(1,(logd-19.9)/1.2)),{B:g.B,neb:1,rot:1,noDof:1});if(!IMM||RIDE){if(ASEL>=0)spr(ARMHL[ASEL],g.s,g.p,a*(.8+.2*Math.sin(now/260)),{B:g.B,mn:2,fl:1,noDof:1});if(HOV&&HOV.i>=0&&HOV.i!==ASEL)spr(ARMHL[HOV.i],g.s,g.p,a*.6,{B:g.B,mn:2,fl:1,noDof:1})}}});
@@ -3375,17 +3378,17 @@ function render(now){
  if(d<3e13&&!IMM||d<3e13){const sp=rel(sunP),dist=len(sp);if(SUNR/d*focal/dist>3){gl.useProgram(P_COR.p);const u=P_COR.u;const pv=[V[0]*SUNB[2][0]+V[4]*SUNB[2][1]+V[8]*SUNB[2][2],V[1]*SUNB[2][0]+V[5]*SUNB[2][1]+V[9]*SUNB[2][2]];gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform3fv(u.uC,sp);gl.uniform1f(u.uS,SUNR*1.6/d);gl.uniform1f(u.uTime,now/1e3);gl.uniform1f(u.uPA,Math.atan2(pv[1],pv[0]));gl.uniform1f(u.uA,1);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
  spr(STS,1e15,sunP,fade(d,3e14,5e19),{mn:3,fl:.6});
  SOLK=0;SOL.forEach(sv=>{const rp=rel(sv.p),dist=len(rp)*d,S=sv.hw*LY,px=S/dist*focal;sv.px=px;SOLK=Math.max(SOLK,Math.min(1,Math.max(0,(px-20)/70)));if(px<1.2)return;const a=Math.min(1,(px-1.2)/6);sv.t.need();sv.m.need();
-  const sc=S/d,M=mm(PV,m4(sv.B,[sc,sc,sc],rp)),er=sub(EYE,rp),cm=[dot(sv.B[0],er)/sc,dot(sv.B[1],er)/sc,dot(sv.B[2],er)/sc],dt=gl.isEnabled(gl.DEPTH_TEST);if(dt)gl.disable(gl.DEPTH_TEST);const slo=RIDE&&px>200?xrLo(LQ||XRV?2:WEAK?1.8:1.4):null;
+  const sc=S/d,M=mm(PV,m4(sv.B,[sc,sc,sc],rp)),er=sub(EYE,rp),cm=[dot(sv.B[0],er)/sc,dot(sv.B[1],er)/sc,dot(sv.B[2],er)/sc],dt=gl.isEnabled(gl.DEPTH_TEST);if(dt)gl.disable(gl.DEPTH_TEST);const nr=RIDE||PAS&&dist<2*S,slo=nr&&px>200?xrLo(LQ||XRV?2:WEAK?1.8:1.4):null;
   gl.useProgram(P_SOL.p);const v=P_SOL.u;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sv.m);gl.uniform1i(v.uMap,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sv.t);gl.uniform1i(v.uTex,0);
-  gl.uniform1i(v.uN,XRV?(LQ?40:64):LQ?(RIDE?44:56):(px>300?(RIDE?84:120):80));gl.uniform1f(v.uQ,LQ&&px<200?0:1);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1,1/sv.asp,sv.dz]);gl.uniform3fv(v.uL,sv.L);gl.uniform3fv(v.uBC,sv.bc||[0,0,0]);
-  gl.uniform1f(v.uA,a);gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uSeed,sv.seed);gl.uniform1f(v.uAsp,sv.asp);gl.uniform1f(v.uDz,sv.dz);gl.uniform1f(v.uGz,sv.gz);gl.uniform1f(v.uKA,sv.ka);gl.uniform1f(v.uKE,sv.ke);
+  gl.uniform1i(v.uN,XRV?(LQ?40:64):LQ?(nr?44:56):(px>300?(nr?84:120):80));gl.uniform1f(v.uQ,LQ&&px<200?0:1);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1,1/sv.asp,sv.dz]);gl.uniform3fv(v.uL,sv.L);gl.uniform3fv(v.uBC,sv.bc||[0,0,0]);
+  gl.uniform1f(v.uA,a);gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uSeed,sv.seed);gl.uniform1f(v.uAsp,sv.asp);gl.uniform1f(v.uDz,sv.dz);gl.uniform1f(v.uGz,sv.gz);{const m=Math.max(Math.abs(cm[0])-1,Math.abs(cm[1])-1/sv.asp,0),q=PAS&&PAS.sv===sv?Math.max(0,1-m*3)*Math.max(0,Math.min(1,(1.2-Math.abs(cm[2])/(sv.dz*1.7))/.65)):0;gl.uniform1f(v.uIn,q*q*(3-2*q)*Math.min(1,sv.dz/.35))}gl.uniform1f(v.uKA,sv.ka);gl.uniform1f(v.uKE,sv.ke);
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.CULL_FACE);gl.bindVertexArray(CUBEV);gl.drawArrays(gl.TRIANGLES,0,36);if(slo)xrLoPut(FBS.ms||FBS.s,0,0,FBS.w,FBS.h,1);gl.blendFunc(gl.ONE,gl.ONE);if(dt)gl.enable(gl.DEPTH_TEST);
   spr(sv.sp,S,sv.p,a,{B:sv.B,mn:1.2,fl:.8,noDof:1});if(sv.k==='m42')spr(M42.st,LY,M42.p,a*.6,{B:M42.B,mn:1.4,fl:.75,noDof:1})});
  if(RIDE)rdCluD(d,rel,spr);
  {const cs=SOL.find(q=>q.k==='ph10');if(CARBR&&cs&&cs.px>4&&!IMM){const a=Math.min(1,(cs.px-4)/40)*(1-Math.min(1,Math.max(0,(cs.px-2500)/2500)));spr(CARBR.hz,LY,CARBR.p,.4*a,{B:CARBR.B,neb:1,rot:1,noDof:1})}}
  if(d<3e22&&!DIVE)LGD.forEach(g=>{g.ca=0;const dist=len(rel(g.p))*d;if(dist>4e22)return;const px=g.rh/dist*focal/DPR,a=Math.max(0,Math.min(1,(px-3)/14));g.ca=a;if(a<=0)return;if(!g.sc)g.sc=dwBuild(g);if(g.sc.hz)spr(g.sc.hz,g.rh,g.p,.9*a,{B:g.sc.B,neb:1,rot:1,noDof:1});spr(g.sc.st,g.rh,g.p,a,{B:g.sc.B,mn:1.3,fl:.75,noDof:1})});
  PHO.forEach((ph,i)=>{const rp=rel(ph.p),dist=len(rp)*d,a=(i===VIEWI?1:fade(d,ph.half*LY*.2,ph.ly*LY*30))*(IMM?1:.9)*(HOVO===ph.o?1.7:1);if(a<=0)return;const S=Math.max(ph.half*LY,dist*.045);ph.o.R=S;if(ph.sol)return;
-  if(S/dist*focal>3){ph.t.need();ph.ts.need()}const M=mm(PV,m4(ph.B,[S/d,S/d,S/d],rp)),px=S/dist*focal,k0=Math.max(0,Math.min(1,(px-25)/60)),cd=dot(nrm(mul(rp,-1)),ph.B[2]),al=k0*Math.max(0,Math.min(1,(cd-.985)/.012)),fP=i===VIEWI||lockO===ph.o||tgt===ph.o,k=(LQ&&!fP)?k0:k0*(1-al*.8),kq=(LQ&&!fP)?1:1-k0+k0*al;
+  if(S/dist*focal>3){ph.t.need();ph.ts.need()}const M=mm(PV,m4(ph.B,[S/d,S/d,S/d],rp)),px=S/dist*focal,k0=Math.max(0,Math.min(1,(px-25)/60)),cd=dot(nrm(mul(rp,-1)),ph.B[2]),al=k0*Math.max(0,Math.min(1,(cd-.985)/.012))*(PAS&&PAS.ph===ph?Math.max(0,Math.min(1,dist/S-.45)):1),fP=i===VIEWI||lockO===ph.o||tgt===ph.o,k=(LQ&&!fP)?k0:k0*(1-al*.8),kq=(LQ&&!fP)?1:1-k0+k0*al;
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ph.t);
   if(kq>0){gl.useProgram(P_PH.p);gl.uniform1i(P_PH.u.uTex,0);gl.bindVertexArray(QUADV);gl.uniformMatrix4fv(P_PH.u.uMVP,false,mm(PV,m4(ph.B,[S/d,S/ph.asp/d,S/d],rp)));gl.uniform1f(P_PH.u.uA,a*kq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
   if(k>0){if(!ph.pc){ph.pc=pcBuf(ph.asp,PCG,1)}gl.useProgram(P_PC.p);const u=P_PC.u;gl.uniform1i(u.uTex,0);gl.uniformMatrix4fv(u.uMVP,false,M);gl.uniform1f(u.uAsp,ph.asp);gl.uniform1f(u.uDep,3.4*ph.half*LY/S);gl.uniform1f(u.uA,a*k);
@@ -3505,7 +3508,7 @@ function labels(){oc.clearRect(0,0,W,H);HITS=[];const L=[];const d=dd;
  /* 天體佔的圓形範圍，名稱要讓開；大到佔滿畫面的（人已經在裡面）不算 */
  const KO=[],ko=(x,y,r,n)=>{if(r>9&&r<Math.min(W,H)*.6&&x>-r&&x<W+r&&y>-r&&y<H+r)KO.push([x,y,r,n])};HITS.forEach(h=>{const o=h.o;if(h.br&&!(o.kind==='p'&&d>o.fd*30)&&o!==lgO&&o!==vsO&&o!==lanO&&o!==xdfO)ko(h.x,h.y,h.br,o.n)});if(d>3e20&&d<3e22){const s=proj(GCP);if(s)ko(s[0],s[1],3.2*KPC/dd*focal/DPR/s[2])}
  const hitK=b=>KO.some(([x,y,r])=>{const dx=x-Math.max(b[0],Math.min(x,b[0]+b[2])),dy=y-Math.max(b[1],Math.min(y,b[1]+b[3]));return dx*dx+dy*dy<r*r*.92}),hitB=b=>box.some(q=>b[0]<q[0]+q[2]&&b[0]+b[2]>q[0]&&b[1]<q[1]+q[3]&&b[1]+b[3]>q[1]);
- if(performance.now()-UIT>400){UIT=performance.now();UIB=XRV?[]:['#top','#menuBtn','#narB'].map(q=>{const e=$(q),b=e&&e.getBoundingClientRect();return b&&b.width?[b.left-4,b.top-4,b.width+8,b.height+8]:null}).filter(Boolean)}if(!IMM)box.push(...UIB);const Y1=H-4-(XRV||IMM?0:LAY.bh+(W<H?LAY.dh:0)),NMX=UIB.length+(W<700?14:26);for(const l of L){if(!l.t)continue;if(IMM)continue;if(box.length>=NMX&&l.rank<6&&!LAB.has(l.t))continue;const w=oc.measureText(l.t).width,isZ=l.o&&l.o.zod!=null,isA=l.o&&(l.o.arm!=null||isZ),hv=l.o&&(l.o===HOVO||(isZ&&ZSEL===l.o.zod)||(isA&&((HOV&&HOV.i===l.o.arm)||ASEL===l.o.arm)));
+ if(performance.now()-UIT>400){UIT=performance.now();UIB=XRV?[]:['#top','#menuBtn','#narB'].map(q=>{const e=$(q),b=e&&e.getBoundingClientRect();return b&&b.width?[b.left-4,b.top-4,b.width+8,b.height+8]:null}).filter(Boolean)}if(!IMM)box.push(...UIB);const Y1=H-4-(XRV||IMM?0:LAY.bh+(W<H?LAY.dh:0)),NMX=UIB.length+(W<700?14:26);for(const l of L){if(!l.t)continue;if(IMM||PAS&&Math.abs(PAS.z)<2.6*PAS.S)continue;if(box.length>=NMX&&l.rank<6&&!LAB.has(l.t))continue;const w=oc.measureText(l.t).width,isZ=l.o&&l.o.zod!=null,isA=l.o&&(l.o.arm!=null||isZ),hv=l.o&&(l.o===HOVO||(isZ&&ZSEL===l.o.zod)||(isA&&((HOV&&HOV.i===l.o.arm)||ASEL===l.o.arm)));
   const cd=[[l.x,l.y]];if(!l.city){if(l.ax!=null){const r=Math.min(Math.max(l.ar,7),Math.min(W,H)*.6)+7;cd.push([l.ax+r,l.ay+4],[l.ax-w/2,l.ay+r+12],[l.ax-r-w,l.ay+4],[l.ax-w/2,l.ay-r-2])}else cd.push([l.x-w-14,l.y],[l.x,l.y+20],[l.x,l.y-20],[l.x-w-14,l.y+20]);if(l.o===gcO||!l.o||isA)KO.forEach(([x,y,r])=>{if(Math.hypot(l.x-x,l.y-y)<r+w*.6)cd.push([x-w/2,y+r+14],[x-w/2,y-r-5],[x+r+6,y+4])})}
   let b=null,x,y;for(const c of cd){x=Math.min(c[0],W-w-8);y=c[1];if(x<4||y<16||y>Y1)continue;const q=[x-3,y-12,w+6,17];if(hitB(q)||!l.city&&!hv&&hitK(q))continue;b=q;break}if(!b)continue;
   box.push(b);shown.add(l.t);if(l.o&&l.o.n)HITS.push({o:l.o,x:x+w/2,y:y-4,r:Math.max(12,w/2),rect:isA?[b[0]-4,b[1]-6,b[2]+8,b[3]+12]:b});
@@ -3651,11 +3654,12 @@ function hud(){const d=10**logd;if(document.body.classList.contains('sumon')){if
 
 /* ---------- loop ---------- */
 let last=performance.now(),hudT=0,lastR=0,actT=0;['pointerdown','pointermove','wheel','keydown','touchmove'].forEach(e=>addEventListener(e,()=>{actT=performance.now()},{passive:true}));
-let FIRST=1;function frame(now,xf){if(XRS&&!xf)return;if(FIRST){FIRST=0;requestAnimationFrame(()=>{const b=$('#boot');if(b){b.classList.add('done');setTimeout(()=>b.remove(),700)}if(window.__CRASHED)setTimeout(()=>toast(_t('上次開啟時電腦似乎卡住了，這次已自動改用省電畫質。想恢復高畫質可在右上選單關閉「省電畫質」。'),9000),800);else if(SWR)setTimeout(()=>toast(_t('偵測到瀏覽器未使用顯示卡加速，已自動降低畫質。若要更流暢，請開啟瀏覽器的「使用圖形加速」並重新啟動瀏覽器。'),8000),800)})}{const mv=RIDE||TOUR||fly||dragging||vel[0]||vel[1]||AUTOV>1e-3||Math.abs(yawT-yaw)>1e-4||Math.abs(pitchT-pitch)>1e-4||Math.abs(zt-logd)>1e-4||(!paused&&Math.abs(rate)>600)||now-actT<1500||(FBS&&FBS.fresh)||(ANTD&&!ANTD.pause);MVF=!!mv;const iv=!TOUR&&!NAR&&lvOn()?1e9:mv?(LP&&!RIDE?32:0):(LP?120:50);if(!xf&&now-lastR<iv-2){requestAnimationFrame(frame);return}lastR=now}
+let FIRST=1;function frame(now,xf){if(XRS&&!xf)return;if(FIRST){FIRST=0;requestAnimationFrame(()=>{const b=$('#boot');if(b){b.classList.add('done');setTimeout(()=>b.remove(),700)}if(window.__CRASHED)setTimeout(()=>toast(_t('上次開啟時電腦似乎卡住了，這次已自動改用省電畫質。想恢復高畫質可在右上選單關閉「省電畫質」。'),9000),800);else if(SWR)setTimeout(()=>toast(_t('偵測到瀏覽器未使用顯示卡加速，已自動降低畫質。若要更流暢，請開啟瀏覽器的「使用圖形加速」並重新啟動瀏覽器。'),8000),800)})}{const mv=RIDE||TOUR||fly||dragging||vel[0]||vel[1]||AUTOV>1e-3||Math.abs(yawT-yaw)>1e-4||Math.abs(pitchT-pitch)>1e-4||Math.abs(zt-logd)>1e-4||(!paused&&Math.abs(rate)>600)||now-actT<1500||(FBS&&FBS.fresh)||(ANTD&&!ANTD.pause)||(PAS&&(PAS.k>1e-3||PAS.f<1||Math.abs(PAS.q)>1e-4));MVF=!!mv;const iv=!TOUR&&!NAR&&lvOn()?1e9:mv?(LP&&!RIDE?32:0):(LP?120:50);if(!xf&&now-lastR<iv-2){requestAnimationFrame(frame);return}lastR=now}
  const dt=Math.min(.1,(now-last)/1e3);last=now;RDT=dt;{const A=ADQ,raw=now-(A.lr||now);A.lr=now;if(!XRS&&!document.hidden&&raw>350&&raw<5000&&QS>QMIN&&!/[?&]noadq/.test(location.search)){if(now-(A.st||0)>4000)A.sp=0;A.st=now;A.sp=(A.sp||0)+1;if(A.sp>=3&&now-GVT<1500&&GVQ>.2){A.sp=0;GVQ=Math.max(.2,GVQ*.4)}else if(A.sp>=3){A.sp=0;QS=Math.max(QMIN,QS*.6);MSA=0;resize();if(!A.tw){A.tw=1;toast(_t('這台電腦的顯示卡較吃力，已自動降低畫質讓畫面順暢。'),5000)}}}if(MVF&&!document.hidden){A.n++;A.s+=dt}if(now-A.t>2500){const av=A.s/A.n;if(A.n>8&&!XRS){if(av>.045&&now-GVT<1500&&GVQ>.2){GVQ=Math.max(.2,GVQ*(av>.09?.45:.65))}else if(av>.045&&QS>QMIN&&!/[?&]noadq/.test(location.search)){A.lo=now;A.wt=Math.min(48e4,(A.wt||15e3)*2);QS=Math.max(QMIN,QS*(av>.09?.65:.8));if(QS<.6&&MSA){MSA=0}resize()}else if((av<.0178||av>.031&&av<.0352)&&QS<1&&now-(A.lo||0)>(A.wt||30000)){QS=Math.min(1,QS*1.1);if(QS>=1)MSA=MSA0;resize()}}A.t=now;A.n=0;A.s=0}}if(!paused)sim+=dt*1e3*rate;update();if(SCH)schem();
  if(RIDE){RIDE.rdt=dt;RIDE.dist+=dt*(6+RIDE.I*RIDE.I*150);rideTick(now,dt)}else if(TOUR)tourTick(now,dt);else if(fly){const t=Math.min(1,(now-fly.t0)/fly.dur),e=ease(t),b=fly.o.pos();if(fly.aim)aimStep(e);else{fly.cur=add(fly.a,mul(sub(b,fly.a),e));logd=(1-t)**2*fly.l0+2*t*(1-t)*fly.lm+t*t*fly.l1;yaw=yawT=fly.y0+fly.dy*e;pitch=pitchT=fly.p0+(fly.p1-fly.p0)*e;zt=logd}if(t>=1){const cb=fly.onEnd;fly=null;cb&&cb()}}
- else{if(!dragging){yawT+=vel[0]*dt;pitchT=Math.max(-1.5,Math.min(1.5,pitchT+vel[1]*dt));const fr=Math.exp(-dt*3.4);vel=vel.map(v=>Math.abs(v)<2e-3?0:v*fr);{const dd=10**logd,sp=dd<1e8?.012:dd<1e11?.02:dd<1e17?.03:.045;AUTOV+=((auto&&!(VIEW&&VIEW.img&&$('#pv').classList.contains('open'))?sp:0)-AUTOV)*Math.min(1,dt*.6)}yawT+=AUTOV*dt}
-  const sm=1-Math.exp(-dt/.09),y0=yaw,p0=pitch;yaw+=(yawT-yaw)*sm;pitch+=(pitchT-pitch)*sm;panTurn(y0,p0);{const q=sub(PANT,PAN);PAN=len(q)<1e-5*10**logd?PANT:add(PAN,mul(q,1-Math.exp(-dt*(now<ZAT?5.5:20))))}logd+=(zt-logd)*(1-Math.exp(-dt*5.5))}
+ else{if(!dragging){yawT+=vel[0]*dt;pitchT=Math.max(-1.5,Math.min(1.5,pitchT+vel[1]*dt));const fr=Math.exp(-dt*3.4);vel=vel.map(v=>Math.abs(v)<2e-3?0:v*fr);{const dd=10**logd,sp=dd<1e8?.012:dd<1e11?.02:dd<1e17?.03:.045;AUTOV+=((auto&&!PAS&&!(VIEW&&VIEW.img&&$('#pv').classList.contains('open'))?sp:0)-AUTOV)*Math.min(1,dt*.6)}yawT+=AUTOV*dt}
+  const sm=1-Math.exp(-dt/.09),y0=yaw,p0=pitch;yaw+=(yawT-yaw)*sm;pitch+=(pitchT-pitch)*sm;if(!PAS)panTurn(y0,p0);if(!PAS){const q=sub(PANT,PAN);PAN=len(q)<1e-5*10**logd?PANT:add(PAN,mul(q,1-Math.exp(-dt*(now<ZAT?5.5:20))))}if(!PAS)logd+=(zt-logd)*(1-Math.exp(-dt*5.5))}
+ passTick(dt);
  const mn=Math.log10(minR(tgt));zt=Math.max(mn,Math.min(27.4,zt));if(logd<mn)logd=mn;if(logd>27.4)logd=27.4;
  antTick(dt);if(xf)xrDraw(now,xf,dt);else render(now);if(!window.BOOTED){window.BOOTED=1;window.__STAGE=_t('完成');TEX.atlas.need();TEX.mw.need()}if(now-hudT>150){hudT=now;if(!RIDE){{const sc=solarCtx()&&!TOUR;if(!sc&&SCH)setSch(0,true);const b=$('#sch');if(b.hidden===sc)b.hidden=!sc}hud()}}if(XRS)XRS.requestAnimationFrame(frame);else requestAnimationFrame(frame)}
 
@@ -3698,6 +3702,7 @@ let DT=null;function dblTap(x,y,pk){const o=pk.o;tapHide();if(pk.arm!=null){if(A
  visit(o)}
 function tap(x,y,force){const nw=performance.now(),q=DT;DT=null;if(q&&nw-q.t<400&&!TOUR){const n=pick(x,y);if(XRS?n.o===q.pk.o&&n.arm===q.pk.arm:Math.hypot(x-q.x,y-q.y)<44){dblTap(x,y,q.pk.o||q.pk.arm!=null?q.pk:n);return}}
  const pk=force&&TPEND?TPEND.pk:pick(x,y);DT={t:nw,x,y,pk};const two=!XRS&&!IMM&&(LASTPT==='touch'||document.body.classList.contains('mob'));
+ if(PAS&&!XRS&&!pk.o&&pk.arm==null){tapHide();passTap();return}
  if(two){const key=pk.arm!=null?'arm'+pk.arm:pk.o;if(!key){tapHide()}else if(!TPEND||TPEND.key!==key){TPEND={key,pk};TPXY=[x,y];tapTag(x,y,pk.arm!=null?ARMD[pk.arm].n:pk.o.n);if(pk.o)HOVO=pk.o;return}else tapHide()}
  if((pk.arm!=null&&!IMM)||(pk.o&&!(IMM&&!TOUR)))clearInfo();if(pk.arm!=null&&!IMM){HOV=null;if(tgt!==gcO&&!fly){aimAt(gcO);lockO=HOLD=null}openArm(pk.arm);return}const best=pk.o;if(IMM&&!TOUR){if(!best){IMMSEL=null;if(VIEW)closePhoto();closeAll();return}IMMSEL=best}if(best){if(best.zod!=null){openZod(best.zod);return}if(best.ph!=null){openPhoto(best.ph);return}if(best.si!=null){aimAt(best);openStar(best.si);return}if(best===xdfO){go('xdf');return}if(best.bk){openBody(best.bk);return}aimAt(best);openInfo(best);return}if(IMM)return;ASEL=-1;closeAll()}
 function immShow(o){if(o.bk&&BODY[o.bk]){openBody(o.bk,true);return}if(o===xdfO){openBody('xdf',true);return}
@@ -3843,7 +3848,25 @@ function openStar(i,goFly){const st=STARS[i],x=SDET[st.n]||{rows:[],secs:[]};
   list:_t`<div id="snav"><h3>其他恆星</h3><div class="cb">${STARS.map((p,j)=>`<button data-si="${j}" class="${j===i?'on':''}">${p.n}</button>`).join('')}</div></div>`,cr:_t('數值：常用觀測值（NASA、ESO 等）；距離取最新視差測量')});
  PVO=st.o;if(goFly)flyStar(st);flyBtn()}
 $('#pvS').addEventListener('click',e=>{if(e.target.closest('[data-demo]')&&VIEW&&VIEW.demo){VIEW.demo();return}const ab=e.target.closest('[data-arm]');if(ab){openArm(+ab.dataset.arm);return}const zb=e.target.closest('[data-zod]');if(zb){openZod(+zb.dataset.zod);return}const zt=e.target.closest('[data-zturn]');if(zt){zodTurn(+zt.dataset.zturn);return}const f=e.target.closest('[data-sfly]');if(f){flyStar(STARS[+f.dataset.sfly]);return}const b=e.target.closest('[data-si]');if(b)openStar(+b.dataset.si,true)});
-function openPhoto(i){const ph=PHO[i];VIEWI=i;if(GAL.on)galSync();
+/* ---------- v72 賞析星圖：緩慢飛近、從中穿越，穿過後淡出回到正面再來一次 ----------
+   視距 logd 固定，改移動 PAN：眼睛＝天體中心＋視線方向×z，z 由正到負就是從正面穿到背後；拖曳仍以天體為軸 */
+function passTick(dt){const ph=tgt&&tgt.ph!=null?PHO[tgt.ph]:null;if(!ph||fly||TOUR||RIDE||DIVE||SCH){PAS=null;return}
+ const S=ph.half*LY,d=10**logd;let P=PAS;
+ if(!P){if(d>S*5.9)return;P=PAS={ph,S,z:d,z0:Math.max(2.5*S,Math.min(3.4*S,d)),y:yaw,p:pitch,off:[...PANT],last:[...PANT],q:0,w:1.2,k:0,f:1,s:0,sw:0,pause:0,end:0,sv:SOL.find(v=>v.ph===tgt.ph)}}
+ {const g=sub(PANT,P.last);if(g[0]||g[1]||g[2])P.off=add(P.off,mul(g,Math.min(1,(Math.abs(P.z)+.3*S)/d)))}
+ const dq=zt-logd;zt=logd;if(dq){P.q+=dq;if(dq>.002)PASA=0;else if(dq<-.002){PASA=1;if(P.pause){P.pause=0;toast(_t('繼續飛近'),1200)}}}
+ const e=P.q*(1-Math.exp(-dt*5.5));P.q-=e;P.z+=e*2.3026*(Math.abs(P.z)+.45*S);
+ const on=PASA&&!P.pause&&!NAR&&!P.end&&!$('#lb').classList.contains('open');if(on)P.w-=dt;
+ P.k+=((on&&P.w<=0?1:0)-P.k)*Math.min(1,dt*1.1);if(P.k<1e-3&&!on)P.k=0;P.z-=P.k*.065*(Math.abs(P.z)+.5*S)*dt;
+ if(P.k>.5&&!window.__pasT){window.__pasT=1;toast(_t('正緩慢飛近並穿越，點一下畫面可暫停'),4500)}
+ if(!RDCALM){P.s+=dt*P.k;const w=.1*Math.sin(P.s*.17);yaw+=w-P.sw;yawT+=w-P.sw;P.sw=w}
+ const c=add(P.off,mul(camDir(),P.z)),b=[0,1,2].map(i=>Math.abs(dot(ph.B[i],c))/S),out=Math.max(b[0]-1,b[1]-1/ph.asp,b[2]-(P.sv?P.sv.dz:1.2));
+ if(P.z<0&&out>.06&&(on||P.q<-1e-3))P.end=1;
+ if(P.end){P.f=Math.max(0,P.f-dt/1.4);if(!P.f){P.end=0;P.z=P.z0;P.off=[0,0,0];P.q=0;P.w=2;P.k=P.s=P.sw=0;yaw=yawT=P.y;pitch=pitchT=P.p;vel=[0,0];if(FBS)FBS.fresh=1}}else P.f=Math.min(1,P.f+dt/1.8);
+ if(P.z>6*S){logd=zt=Math.log10(P.z);PAN=PANT=P.off;PAS=null;return}
+ PAN=PANT=P.last=add(P.off,mul(camDir(),P.z-d))}
+function passTap(){const P=PAS;if(!PASA||P.pause){PASA=1;P.pause=0;P.w=0;toast(_t('繼續飛近'),1500)}else{P.pause=1;toast(_t('已暫停，再點一下繼續'),2200)}}
+function openPhoto(i){const ph=PHO[i];VIEWI=i;PASA=1;if(GAL.on)galSync();
  showPanel({n:ph.n,en:ph.en,img:'img/ph'+(i+1)+'.jpg',diag:svgLadder(ph.ly,ph.n),rows:[[_t('望遠鏡'),ph.tel],[_t('解析度'),ph.res],[_t('觀測'),ph.obs],[_t('發布'),ph.pub],[_t('方向'),ph.dir],[_t('距離'),ph.dist]].filter(r=>r[1]),secs:[[_t('特色'),ph.feat],[_t('簡介'),ph.intro],[_t('顏色怎麼來的'),ph.col]],
   cr:_t('影像署名：')+ph.cr+_t('<br>來源：<a href="')+ph.src+'" target="_blank" rel="noopener">'+ph.src+_t('</a><br>位置：')+ph.dir+_t('方向、')+ph.dist+_t('（星圖中的大小為估計）'),noNav:1,list:GAL.on?'':_t`<div id="cnav"><h3>望遠鏡影像</h3><div class="cb">${PHO.map((p,j)=>`<button data-pi="${j}" class="${j===i?'on':''}">${p.n}</button>`).join('')}</div></div>`,prev:()=>openPhoto((i+PHO.length-1)%PHO.length),next:()=>openPhoto((i+1)%PHO.length),d3:()=>{lockO=ph.o;const fd=ph.half*LY*3.4;flyTo(ph.o,fd*1.7,yaw+.75,Math.min(1.2,pitch+.3))}});
  const[y1,p1]=yp(mul(nrm(ph.p),-1));lockO=ph.o;if(FBS)FBS.fresh=1;flyTo(ph.o,ph.half*LY*3.4,y1,p1);{const id=chipFor(ph.o);chips.querySelectorAll('button').forEach(x=>{const on=x.dataset.id===id;x.classList.toggle('on',on);if(on){chips.scrollTo({left:x.offsetLeft-chips.clientWidth/2+x.offsetWidth/2,behavior:'smooth'})}})}}
