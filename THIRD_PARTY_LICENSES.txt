@@ -13,6 +13,8 @@
    NASA 與 STScI 不主張著作權。本系統未獲 NASA、ESA、CSA、STScI、JPL 或 Caltech 背書。
    船底座星雲（img/ph10.jpg、img/pt10.jpg、img/sol_ph10*）：ESO/J. Emerson/M. Irwin/J. Lewis，eso1828a（https://www.eso.org/public/images/eso1828a/），
    授權 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；sol_ph10 為去除星點並推算深度後的衍生圖。本系統未獲 ESO 背書。
+   宇宙懸崖周圍的 Gum 31 氣泡（img/sol_rom*）：NASA、STScI、Caltech/IPAC，羅曼太空望遠鏡 Carina Nebula Complex（https://science.nasa.gov/asset/roman/carina-nebula-complex/），
+   影像處理 J. DePasquale、A. Pagan、R. Hurt、D. Fadda、M. Rizzo；sol_rom 為縮小並推算深度後的衍生圖。
    賞析列縮圖 img/pt*.jpg 由各影像縮小裁切而成。
 
 3b. 星系立體盤面（img/gv_*.webp，皆為衍生圖：去除前景星、依傾角攤平、拆成星光與塵埃兩層）
