@@ -286,7 +286,7 @@ html.en body.sumon:not(.port) #sumD .sumL .a{font-size:12px}html.en body.sumon:n
   <button id="fs" class="t" hidden aria-label="全螢幕">全螢幕</button>
   <button id="tour" class="t" aria-label="漫遊：從地球一路縮放到可觀測宇宙">漫遊</button>
   <button id="dw" class="t" hidden aria-label="旋臂密度波示意" title="旋臂如何形成：密度波示意">旋臂</button>
-  <button id="sch" class="t" aria-label="太陽系示意模式：縮小軌道比較大小">示意</button>
+  <button id="sch" class="t" aria-label="太陽系軌道縮小示意：比較太陽與行星大小">太陽系軌道縮小示意</button>
   <button id="zodB" class="t" aria-label="黃道與十二星座：開關" title="黃道十二宮與十二星座">黃道星座</button>
   <button id="qB" class="t" aria-label="省電畫質：較舊或沒有獨立顯示卡的電腦建議開啟" title="省電畫質（較舊電腦建議開啟）">省電畫質</button>
   <div class="sp"></div>
@@ -1126,7 +1126,7 @@ html.en body.sumon:not(.port) #sumD .sumL .a{font-size:12px}html.en body.sumon:n
 "停止旋臂運動":"Stop spiral arm motion",
 "▶ 旋臂運動模式":"▶ Spiral arm motion",
 "展開":"Expand",
-"示意模式：軌道距離大幅縮小，太陽與行星的大小維持真實比例":"Schematic mode: orbits are greatly shrunk, while the Sun and planets keep their true relative sizes",
+"太陽系軌道縮小示意：太陽與行星的大小維持真實比例":"Shrunken orbits: the Sun and planets keep their true relative sizes",
 "已回到真實距離":"Back to true distances",
 "地球到月球":"To the Moon",
 "38 萬公里":"380,000 km",
@@ -2187,7 +2187,8 @@ html.en body.sumon:not(.port) #sumD .sumL .a{font-size:12px}html.en body.sumon:n
 "旋臂密度波示意":"Spiral density wave demo",
 "旋臂如何形成：密度波示意":"How spiral arms form: density wave demo",
 "旋臂":"Spiral arms",
-"太陽系示意模式：縮小軌道比較大小":"Solar System schematic mode: shrink the orbits to compare sizes",
+"太陽系軌道縮小示意：比較太陽與行星大小":"Solar System with shrunken orbits: compare the sizes of the Sun and planets",
+"太陽系軌道縮小示意":"Shrunken orbits",
 "黃道與十二星座：開關":"Ecliptic and zodiac constellations: on/off",
 "黃道十二宮與十二星座":"Ecliptic and zodiac constellations",
 "省電畫質：較舊或沒有獨立顯示卡的電腦建議開啟":"Power-saving graphics: recommended for older computers or those without a dedicated graphics card",
@@ -2298,7 +2299,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='74',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='75',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -3523,7 +3524,7 @@ function schem(){const E0=ST.ea;PL.forEach(p=>{const v=ST[p.k];const h=Math.hypo
 {const dwUp=()=>{const d=10**logd,on=!IMM&&d>2e19&&d<2e22;document.body.classList.toggle('dwon',!!DWON&&on);if(DWON){const T=DWMyr();$('#dwT').textContent=_t`銀河時間 +${T<1000?Math.round(T)+_t(' 百萬年'):EN?(T/1000).toFixed(2)+' billion years':(T/100).toFixed(1)+_t(' 億年')}（1 秒 ≈ 1,000 萬年）· 太陽已繞 ${(T/219).toFixed(2)} 圈`}{const mw=on&&(VIEW?VIEWK==='mw'||ASEL>=0||VIEW.n===_t('旋臂怎麼形成？'):!!cur&&cur.id==='milkyway'),bar=mw&&$('#notesBtn').classList.contains('on');document.querySelectorAll('.dwBar').forEach(b=>{b.hidden=!mw;const g=b.firstElementChild,t=DWON?_t('停止旋臂運動'):_t('▶ 旋臂運動模式');if(g.textContent!==t){g.textContent=t;g.classList.toggle('on',!!DWON)}});$('#dw').hidden=!on||bar}if(!on&&DWON&&(d<1e19||d>5e22)){DWON=0;$('#dw').classList.remove('on')}};setInterval(dwUp,300);document.querySelectorAll('.dwGo').forEach(g=>g.addEventListener('click',()=>{$('#dw').click();dwUp()}))}
 const SOLAR=new Set(['taiwan','earth','moon','sun','mercury','venus','mars','jupiter','saturn','uranus','neptune','inner']);
 function solarCtx(){if(logd>Math.log10(5.5e11)+.35)return false;if(lockO)return lockO===sunO||lockO===(typeof moonO!=='undefined'?moonO:null)||PL.some(p=>p.o===lockO);return !!(cur&&SOLAR.has(cur.id))}
-function setSch(on,quiet){SCH=on?1:0;document.body.classList.toggle('sch',!!SCH);$('#sch').classList.toggle('on',!!SCH);$('#szs').classList.toggle('on',!!SCH);if(SCH){drawSz();const t=$('#top');if(!t.classList.contains('min')){t.classList.add('min');$('#fold').textContent=_t('展開')}}if(FBS)FBS.fresh=1;if(SCH){update();schem();const asp=W/H,dd=4.15*SUNR/(Math.tan(FOV/2)*Math.min(1,asp));lockO=sunO;flyTo(sunO,dd,yaw,.55);toast(_t('示意模式：軌道距離大幅縮小，太陽與行星的大小維持真實比例'),3600)}else if(!quiet){toast(_t('已回到真實距離'),1600);go('inner')}}
+function setSch(on,quiet){SCH=on?1:0;document.body.classList.toggle('sch',!!SCH);$('#sch').classList.toggle('on',!!SCH);$('#szs').classList.toggle('on',!!SCH);if(SCH){drawSz();const t=$('#top');if(!t.classList.contains('min')){t.classList.add('min');$('#fold').textContent=_t('展開')}}if(FBS)FBS.fresh=1;if(SCH){update();schem();const asp=W/H,dd=4.15*SUNR/(Math.tan(FOV/2)*Math.min(1,asp));lockO=sunO;flyTo(sunO,dd,yaw,.55);toast(_t('太陽系軌道縮小示意：太陽與行星的大小維持真實比例'),3600)}else if(!quiet){toast(_t('已回到真實距離'),1600);go('inner')}}
 const SUMR=[[_t('地球到月球'),_t('38 萬公里'),'moon'],[_t('歐特雲外緣'),_t('約 1.6 光年'),'oort'],[_t('最近的恆星'),_t('4.24 光年'),'stars'],[_t('銀河系直徑'),_t('10 萬光年'),'milkyway'],[_t('仙女座星系'),_t('254 萬光年'),'localgroup'],[_t('拉尼亞凱亞超星系團'),_t('5.2 億光年'),'laniakea'],[_t('可觀測宇宙'),_t('930 億光年'),'universe']];
 var SUMZ=null;function openSum(){SUMZ=null;const L=$('#sumD .sumL');if(!L.innerHTML)L.innerHTML=SUMR.map(([a,b,id])=>`<button data-go="${id}"><span class="a">${a}</span><span class="s"></span><span class="b">${b}</span></button>`).join('');if(DKC)DKC=false;document.body.classList.add('sumon');$('#sumD').hidden=false;$('#dkT').textContent=_t('尺度總覽');$('#dock').scrollTop=0;$('#chipW .cgt').classList.add('on')}
 $('#chipW .cgt').addEventListener('click',()=>{$('#sumD').hidden?openSum():closeSum()});
