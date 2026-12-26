@@ -2298,7 +2298,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='73',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='74',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -3857,9 +3857,9 @@ function passTick(dt){const ph=tgt&&tgt.ph!=null?PHO[tgt.ph]:null;if(!ph||fly||T
  const dq=zt-logd;zt=logd;if(dq){P.q+=dq;if(dq>.002)PASA=0;else if(dq<-.002){PASA=1;if(P.pause){P.pause=0;toast(_t('繼續飛近'),1200)}}}
  const e=P.q*(1-Math.exp(-dt*5.5));P.q-=e;P.z+=e*2.3026*(Math.abs(P.z)+.45*S);
  const on=PASA&&!P.pause&&!NAR&&!P.end&&!$('#lb').classList.contains('open');if(on)P.w-=dt;
- P.k+=((on&&P.w<=0?1:0)-P.k)*Math.min(1,dt*1.1);if(P.k<1e-3&&!on)P.k=0;P.z-=P.k*.065*(Math.abs(P.z)+.5*S)*dt;
+ P.k+=((on&&P.w<=0?1:0)-P.k)*Math.min(1,dt*1.1);if(P.k<1e-3&&!on)P.k=0;P.z-=P.k*.0325*(Math.abs(P.z)+.5*S)*dt;
  if(P.k>.5&&!window.__pasT){window.__pasT=1;toast(_t('正緩慢飛近並穿越，點一下畫面可暫停'),4500)}
- if(!RDCALM){P.s+=dt*P.k;const w=.1*Math.sin(P.s*.17);yaw+=w-P.sw;yawT+=w-P.sw;P.sw=w}
+ if(!RDCALM){P.s+=dt*P.k;const w=.1*Math.sin(P.s*.085);yaw+=w-P.sw;yawT+=w-P.sw;P.sw=w}
  const c=add(P.off,mul(camDir(),P.z)),b=[0,1,2].map(i=>Math.abs(dot(ph.B[i],c))/S),out=Math.max(b[0]-1,b[1]-1/ph.asp,b[2]-(P.sv?P.sv.dz:1.2));
  if(P.z<0&&out>.06&&(on||P.q<-1e-3))P.end=1;
  if(P.end){P.f=Math.max(0,P.f-dt/1.4);if(!P.f){P.end=0;P.z=P.z0;P.off=[0,0,0];P.q=0;P.w=2;P.k=P.s=P.sw=0;yaw=yawT=P.y;pitch=pitchT=P.p;vel=[0,0];if(FBS)FBS.fresh=1}}else P.f=Math.min(1,P.f+dt/1.8);
