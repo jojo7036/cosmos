@@ -2364,7 +2364,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='80',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='81',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -4497,9 +4497,10 @@ function rdDynW(post,geo){
  const pix=async b=>{const m=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'}),w=m.width,h=m.height;let c;if(typeof OffscreenCanvas!=='undefined')c=new OffscreenCanvas(w,h);else{c=document.createElement('canvas');c.width=w;c.height=h}const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);return{w,h,d:g.getImageData(0,0,w,h).data}};
  const get=async(u,o,ms=15e3)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);try{const r=await fetch(u,{...o,signal:a.signal});if(!r.ok)throw new Error(r.status+' '+u);return o&&o.text?await r.text():o&&o.json?await r.json():o&&o.headers?await r.arrayBuffer():await r.blob()}finally{clearTimeout(t)}};
  const enc=l=>Math.sqrt(lim(l,0,1.4)/1.42)*255;
+ /* 圖磚每 30 度合成一包：前 36 個位元組是九張的長度 */const PK={},tile=async(r,c)=>{const k=(r/3|0)+'_'+(c/3|0),b=await(PK[k]=PK[k]||get(base+'img/wp/'+k+'.bin',{headers:{}})),n=new Uint32Array(b.slice(0,36)),i=r%3*3+c%3;let o=36;for(let j=0;j<i;j++)o+=n[j];if(!n[i])throw 0;return new Blob([b.slice(o,o+n[i])],{type:'image/webp'})};
  /* 外圈顏色 */
  const color=async()=>{const N=1024,P=120,o=new Uint8ClampedArray(N*N*4),T={},J=[],L=new Uint8Array(256);for(let i=0;i<256;i++)L[i]=enc((i/255)**1.1)+.5;
-  const pa=new Float32Array(N*N*2);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const[a,b]=inv((x+.5)/2-256,256-(y+.5)/2),i=(y*N+x)*2;pa[i]=(90-a)*P;pa[i+1]=(wrap(b)+180)*P;const k=Math.min(17,pa[i]/1200|0)+'_'+Math.min(35,pa[i+1]/1200|0);if(!(k in T)){T[k]=null;const[r,c]=k.split('_').map(Number);if(have[r*36+c]==='1')J.push(get(base+'img/w/'+k+'.webp').then(pix).then(p=>T[k]=p).catch(()=>{}))}}
+  const pa=new Float32Array(N*N*2);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const[a,b]=inv((x+.5)/2-256,256-(y+.5)/2),i=(y*N+x)*2;pa[i]=(90-a)*P;pa[i+1]=(wrap(b)+180)*P;const k=Math.min(17,pa[i]/1200|0)+'_'+Math.min(35,pa[i+1]/1200|0);if(!(k in T)){T[k]=null;const[r,c]=k.split('_').map(Number);if(have[r*36+c]==='1')J.push(tile(r,c).then(pix).then(p=>T[k]=p).catch(()=>{}))}}
   await Promise.all(J);const px=(r,c,z)=>{r=lim(r,0,21599);c=(c+43200)%43200;const t=T[(r/1200|0)+'_'+(c/1200|0)];return t?t.d[((r%1200)*t.w+c%1200)*4+z]:t===undefined?-1:[2,5,20][z]};
   for(let i=0;i<N*N;i++){const r=pa[i*2]-.5,c=pa[i*2+1]-.5,a=Math.floor(r),b=Math.floor(c),u=r-a,v=c-b;for(let z=0;z<3;z++){let q=px(a,b,z),w=px(a,b+1,z),e=px(a+1,b,z),t=px(a+1,b+1,z);const f=q>=0?q:w>=0?w:e>=0?e:t>=0?t:20;if(q<0)q=f;if(w<0)w=f;if(e<0)e=f;if(t<0)t=f;o[i*4+z]=L[((q*(1-v)+w*v)*(1-u)+(e*(1-v)+t*v)*u)+.5|0]}o[i*4+3]=255}return o};
  /* 周圍 3,000 公里（正射投影，3 公里一格），給 100～800 公里高度看 */
@@ -4672,7 +4673,7 @@ vec3 N0=normalize(vec3(tg*rd.x,uR+uH+tg*rd.y,tg*rd.z));
    if(uG==2)al=vec3(.40,.34,.29)*(.72+.5*n2(p/3.,0.))*(.8+.35*textureLod(uCr,p/.9,min(8.,log2(max(1.,fp*512./.9)))).g);
    float dv=n2(p/.6,0.)*.5+n2(p/6.,0.)*.5;al*=mix(1.,.72+.56*dv,1.-smoothstep(.5,6.,fp));if(uG==1||uG==4)al*=(uG==1?.80:1.25)+.35*clamp(ho*.6,-.6,.8);
    if(uG==4)al=mix(al,al*vec3(.62,.60,.66),smoothstep(.10,.42,1.-n.y)*(1.-smoothstep(.3,3.,fp)));
-   float se=dot(N0,uSun),up=max(uG==3?.10:.045,smoothstep(-.10,.16,se)),la=max(max(dot(n,uSun),0.),.05*max(n.y,0.)),sd=1.;
+   float se=dot(N0,uSun),up=max(uG==3?.10:.045,smoothstep(-.10,.16,se)),la=max(max(dot(n,uSun),0.)*smoothstep(-.07,.02,se),.05*max(n.y,0.)),sd=1.;
    if(uH<40.&&la>0.&&uQ<2){float s=.02+fp*3.,k=1.;vec3 o0=vec3(p.x,hgt(p,ld),p.y);for(int i=0;i<uN/2+2;i++){vec3 x=o0+uSun*s;k=min(k,1.+(x.y-hgt(x.xz,ld)-.004)*14./s*.35);s*=1.75;if(k<0.)break;}sd=smoothstep(0.,1.,clamp(k,0.,1.));}
    vec3 sky=(uAir.rgb*2.2+uMie.rgb*uMie.w*.55)*uSc*.62*up;if(uG==1)sky=vec3(.055);
    if(uG==3){float oc=1.-smoothstep(.35,.65,lm+.35*(n2(p/3.,0.)-.5)*(1.-smoothstep(1.,20.,fp)));float sn=0.;
@@ -4693,7 +4694,7 @@ al=mix(al,vec3(.86,.9,.95),sn);
    col+=al*vec3(1.,.95,.85)*uHd*cone*max(dot(n,-rd),0.)/(1.+pow(tg/.45,2.));
    
 #if EA
-   /* 夜間的城市燈光：NASA Black Marble 2016 的實際分布；很近的時候散成一點一點 */{float ng=1.-smoothstep(-.14,.03,se);if(ng>0.){vec3 rq=normalize(vec3(tg*rd.x,uR+uH+tg*rd.y,tg*rd.z)),g=uBx*rq.x+uBy*rq.y+uBz*rq.z;float v=textureLod(uS7,vec2(atan(g.y,g.x)/6.2831853+.5,.5-asin(clamp(g.z,-1.,1.))/3.14159265),log2(max(tg*uPx/sqrt(max(-m,.03))/7.4,.5))).r;v=v*v*v*(.6+.4*v)*uNi;float s=smoothstep(.70,.93,n2(p/.045,0.))*smoothstep(.40,.75,n2(p/.5,0.))*3.,bl=.35+1.3*smoothstep(.35,.8,.6*n2(p/2.3,0.)+.4*n2(p/.8,0.));bl=mix(bl,1.,smoothstep(1.,6.,fp))*mix(.09,.62,smoothstep(4.,70.,uH));col+=vec3(1.,.70,.36)*v*ng*uIn*mix(s,bl,smoothstep(.015,.14,fp));}}
+   /* 夜間的城市燈光：NASA Black Marble 2016 的實際分布；很近的時候散成一點一點 */{float ng=1.-smoothstep(-.14,.03,se);if(ng>0.){vec3 rq=normalize(vec3(tg*rd.x,uR+uH+tg*rd.y,tg*rd.z)),g=uBx*rq.x+uBy*rq.y+uBz*rq.z;float v=textureLod(uS7,vec2(atan(g.y,g.x)/6.2831853+.5,.5-asin(clamp(g.z,-1.,1.))/3.14159265),log2(max(tg*uPx/sqrt(max(-m,.03))/7.4,.5))).r;v=v*v*v*(.6+.4*v)*uNi;float s=smoothstep(.70,.93,n2(p/.045,0.))*smoothstep(.40,.75,n2(p/.5,0.))*3.,bl=.35+1.3*smoothstep(.35,.8,.6*n2(p/2.3,0.)+.4*n2(p/.8,0.));bl=mix(bl,1.,smoothstep(1.,6.,fp))*mix(.09,.62,smoothstep(4.,70.,uH));/* 近看時陡坡上沒有燈 */v*=mix(smoothstep(.90,.985,dot(n,N0)),1.,smoothstep(.5,3.,fp));col+=vec3(1.,.70,.36)*v*ng*uIn*mix(s,bl,smoothstep(.015,.14,fp));}}
 #endif
    col=aer(col,min(t0,tg),tg,m,mu,up,uLc);}}
  if(!hit){float far=top.y>0.?top.y:0.;

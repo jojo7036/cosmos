@@ -56,10 +56,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 9. 飛車模式
    車輛造型、座艙、尺度球、電弧與曲速特效、引擎聲、音效與配樂皆為原創，於瀏覽器內即時繪製與合成，未使用任何錄音、影片或他人車款。
 
-10. 飛車地球降落的地形、影像與地名（img/e_*、img/w/、img/w2/，以及飛行時連線讀取的資料；皆經重新投影、縮小、調色，屬衍生圖）
+10. 飛車地球降落的地形、影像與地名（img/e_*、img/wp/、img/w2/，以及飛行時連線讀取的資料；皆經重新投影、縮小、調色，屬衍生圖）
    衛星影像：Copernicus Sentinel-2 L2A。Contains modified Copernicus Sentinel data 2021–2024。
      飛行時由 AWS 開放資料 sentinel-cogs 讀取（https://registry.opendata.aws/sentinel-2-l2a-cogs/）。
-   全球地表顏色（img/w/、img/w2/）：NASA Earth Observatory，Blue Marble Next Generation（Reto Stöckli）。公有領域。
+   全球地表顏色（img/wp/、img/w2/）：NASA Earth Observatory，Blue Marble Next Generation（Reto Stöckli）。公有領域。
    夜間城市燈光（img/e_night.webp）：NASA Earth Observatory，Black Marble 2016（Joshua Stevens，Suomi NPP VIIRS 資料由 Miguel Román，NASA GSFC 提供）。公有領域。
    地名與國界判定（img/e_name.png）：Natural Earth（https://www.naturalearthdata.com/）。公有領域。
    高度資料：Terrain Tiles（Mapzen／Tilezen，AWS 開放資料 https://registry.opendata.aws/terrain-tiles/），各來源的標示如下：
