@@ -15,6 +15,8 @@
    授權 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；sol_ph10 為去除星點並推算深度後的衍生圖。本系統未獲 ESO 背書。
    宇宙懸崖周圍的 Gum 31 氣泡（img/sol_rom*）：NASA、STScI、Caltech/IPAC，羅曼太空望遠鏡 Carina Nebula Complex（https://science.nasa.gov/asset/roman/carina-nebula-complex/），
    影像處理 J. DePasquale、A. Pagan、R. Hurt、D. Fadda、M. Rizzo；sol_rom 為縮小並推算深度後的衍生圖。
+   三裂、貓掌、蛇夫座 ρ、宇宙懸崖、沙漏星雲的立體雲氣（img/nv_2*、nv_3*、nv_5*、nv_7*、nv_9*）：由上述對應的 img/ph*.jpg 去除星點並推算厚度後的衍生圖。
+   船底座星雲的立體雲氣（img/nv_10*）：由上述 ESO eso1828a（CC BY 4.0）去除星點並推算厚度後的衍生圖，未獲 ESO 背書。
    創生之柱立體柱體（img/sol_pil*）：NASA、ESA/Hubble 與哈伯傳承團隊（Hubble Heritage Team），heic1501a（https://esahubble.org/images/heic1501a/），
    授權 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）；為去除星點、分層並推算深度與光照後的衍生圖。本系統未獲 ESA/Hubble 背書。
    獵戶座大星雲立體雲氣（img/sol_m42.jpg、img/sol_ori*）：NASA、ESA、M. Robberto（Space Telescope Science Institute/ESA）與 Hubble Space Telescope Orion Treasury Project Team，heic0601a（https://esahubble.org/images/heic0601a/），
