@@ -1059,9 +1059,8 @@ html.en #ride #rdCon #rdMw button{font-size:10px;letter-spacing:-.02em}
 "巨蛇座":"Serpens",
 "約 6,500 光年":"About 6,500 light-years",
 "像峭壁般的塵埃柱與新生恆星":"Cliff-like pillars of dust and newborn stars",
-"<br>立體柱體素材：哈伯可見光照片 heic1501a（NASA、ESA/Hubble、Hubble Heritage 團隊，CC BY 4.0），已去除星點並改作":"<br>3D pillar source: Hubble visible-light image heic1501a (NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0), stars removed and adapted",
-"星圖裡的立體柱體依哈伯可見光照片製作：左柱在照亮它的星團後方、柱頂朝向我們，其他柱子在前方、柱頂朝外；柱身厚度與背面為推估。":" The 3D pillars in the star map are built from Hubble's visible-light photo: the left pillar stands behind the star cluster that lights it, with its tip facing us, while the others stand in front with their tips pointing away. Thickness and the far side are estimates.",
 "柱狀結構是氣體與塵埃，不是固體山峰。近紅外線揭露更多新生恆星，幫助研究者估計恆星數量，理解恆星形成與侵蝕雲氣的過程。":"The pillars are gas and dust, not solid mountains. Near-infrared light reveals more newborn stars, helping researchers count them and understand how stars form and wear away the clouds.",
+"星圖裡的立體柱體依哈伯可見光照片製作：左柱在照亮它的星團後方、柱頂朝向我們，其他柱子在前方、柱頂朝外；柱身厚度與背面為推估。":" The 3D pillars in the star map are built from Hubble's visible-light photo: the left pillar stands behind the star cluster that lights it, with its tip facing us, while the others stand in front with their tips pointing away. Thickness and the far side are estimates.",
 "半透明的鏽紅、橘褐色柱體是氣體與塵埃。柱尖附近的波紋與年輕恆星噴流有關，亮紅圓點則可見新生恆星。":"The translucent rust-red and orange-brown columns are gas and dust. The ripples near the tips come from jets of young stars, and the bright red dots are newborn stars.",
 "宇宙懸崖":"Cosmic Cliffs",
 "船底座":"Carina",
@@ -2009,6 +2008,7 @@ html.en #ride #rdCon #rdMw button{font-size:10px;letter-spacing:-.02em}
 "<\/a><br>位置：":"<\/a><br>Position: ",
 "方向、":"direction and ",
 "（星圖中的大小為估計）":" (size in the star map is estimated)",
+"<br>立體柱體素材：哈伯可見光照片 heic1501a（NASA、ESA/Hubble、Hubble Heritage 團隊，CC BY 4.0），已去除星點並改作":"<br>3D pillar source: Hubble visible-light image heic1501a (NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0), stars removed and adapted",
 "<div id=\"cnav\"><h3>望遠鏡影像<\/h3><div class=\"cb\">{0}<\/div><\/div>":"<div id=\"cnav\"><h3>Telescope images<\/h3><div class=\"cb\">{0}<\/div><\/div>",
 "L2 與暈軌道數據：NASA":"L2 and halo orbit data: NASA",
 "↩ 回到賞析：":"↩ Back to gallery: ",
@@ -2581,7 +2581,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='99',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='100',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -6062,7 +6062,7 @@ function rdDpD(q){const D=rdDpL();if(!D)return;if(q.now-D.dt<(LQ||WEAK?110:75)&&
   g.font='700 '+z+'px '+F;const sw=g.measureText(st).width;if(sc==='#111'){g.fillStyle=AM;g.fillRect(x+W2-sw-8,y(0)-z*.72,sw+10,z*1.4)}tx(st,x+W2-(sc==='#111'?3:0),y(0),z,sc,'right',0,700);tx(T,x,y(0),z,AM,'left',W2-sw-14,700);
   const N=m&&(m.k==='belt'||m.k==='kbo')?rdAsG(m.k):10,on=m?m.k==='belt'||m.k==='kbo'?m.n||0:Math.round(m.p*10):0,nm=m?rdMsN(m):A?_t('自由飛行'):q.near||q.S.n;tx(nm,x,y(1),z,'#e9fff2','left',W2);
   let i=2;if(ro>3){cl(x,y(2)-rh*.27,W2,rh*.54,N,on,GR);i=3}
-  const o=A?null:rdMsO()||(q.hs&&q.hs.o)||null,tg=A?A.c?rdDs(A.l):'—':o?rdDs(Math.max(0,len(sub(o.pos(),q.p))-o.R)):'—';const lw=tx(A||!o?_t('距離'):rdHnm(o),x,y(i),z*.9,DM,'left',W2*.46);tx(tg,x+W2,y(i),z,'#e6f4ec','right',W2-lw-8);
+  const o=A?null:rdMsO()||(q.hs&&q.hs.o)||null,tg=A?A.c?rdDs(A.l):'—':o?rdDs(Math.max(0,len(sub(o.pos(),q.p))-(o.R<1e14?o.R:0))):'—';const lw=tx(A||!o?_t('距離'):rdHnm(o),x,y(i),z*.9,DM,'left',W2*.46);tx(tg,x+W2,y(i),z,'#e6f4ec','right',W2-lw-8);
   if(ro>4){const T0=Math.round(q.tp),tw=tx((hot?Math.round(T0/10)*10:T0).toLocaleString()+' °C',x+W2,y(4),z*.9,hot?bk?'#fff':'#ff6a4a':'#e6f4ec','right');const l2=tx(_t('船溫'),x,y(4),z*.9,DM);cl(x+l2+8,y(4)-rh*.2,Math.max(10,W2-tw-l2-18),rh*.4,8,RDCL(Math.round((q.tp+100)/175),0,8),i=>i>5?'#ff5a44':i>3?'#ffb03c':GR)}}
  /* 中：雷達 */{const X=D.C.x,Y=D.C.y,r=D.rr-5;g.save();g.beginPath();g.arc(X,Y,r,0,7);g.clip();const G=g.createRadialGradient(X,Y,0,X,Y,r);G.addColorStop(0,'#123420');G.addColorStop(1,'#06140c');g.fillStyle=G;g.fillRect(X-r,Y-r,2*r,2*r);
   const sa=t*2.1%6.2832;for(let i=0;i<16;i++){const a=sa-i*.07-1.5708;g.fillStyle='rgba(130,255,150,'+(.30*(1-i/16)**2)+')';g.beginPath();g.moveTo(X,Y);g.arc(X,Y,r,a-.075,a+.002);g.fill()}
