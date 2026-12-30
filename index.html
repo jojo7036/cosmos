@@ -2557,12 +2557,12 @@ html.en #ride #rdCon #rdMw button{font-size:10px;letter-spacing:-.02em}
 "2 分鐘":"2 min",
 "上一段":"Previous part",
 "✕ 結束":"✕ End",
-"單指拖曳旋轉，雙指拖曳平移":"Drag with one finger to rotate, two fingers to pan",
-"單指旋轉":"1 finger: rotate",
 "1 天文單位（AU）":"1 astronomical unit (AU)",
 "約 1 億 4,960 萬公里":"≈ 149.6 million km",
 "1 光年":"1 light-year",
 "約 9 兆 4,607 億公里":"≈ 9.46 trillion km",
+"單指拖曳旋轉，雙指拖曳平移":"Drag with one finger to rotate, two fingers to pan",
+"單指旋轉":"1 finger: rotate",
 "雙指平移":"2 fingers: pan",
 "目的地":"Places",
 "駕駛操作":"Flight controls",
@@ -2631,7 +2631,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='111',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='112',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -4894,6 +4894,7 @@ const HUPS={
  bo:[-1.30,0,0, .10,0,0, .92,0,0, -.20,0,-.42, .06,0,0, -.20,0,.42, .06,0,0, -.06,0,-.05, -.05,0,0, -1.1,0,0, -.02,0,.05, -.12,0,0, -1.1,0,0],
  wp:[-1.36,0,0, .06,0,0, .86,0,0, 2.86,0,-.62, .10,0,0, 2.86,0,.62, .10,0,0, -.06,0,-.06, -.04,0,0, -1.1,0,0, -.06,0,.06, -.04,0,0, -1.1,0,0],
  /* 雷射：挺胸、雙臂向後張開握拳、一腿微收 */lz:[-1.05,0,0, .26,0,0, .70,0,0, -.55,0,-.62, .55,0,0, -.55,0,.62, .55,0,0, -.22,0,-.12, -.30,0,0, -.95,0,0, .30,0,.10, -1.05,0,0, -.95,0,0],
+ /* 格鬥架式：上身挺起、雙腿前後站穩 */bx:[-.84,0,0, .16,0,0, .42,0,0, -.34,0,-.20, .30,0,0, -.34,0,.20, .30,0,0, .42,0,.10, -.95,0,0, -.6,0,0, -.12,0,-.14, -.42,0,0, -.8,0,0],
  st:[0,0,0, .02,0,0, -.04,0,0, -.05,0,-.26, .34,0,0, -.05,0,.26, .34,0,0, .05,0,.10, -.08,0,0, .03,0,-.10, .05,0,-.10, -.08,0,0, .03,0,.10],
  hu:[-.70,0,0, .30,.3,.1, .30,0,0, .9,0,.75, .9,0,0, .4,0,-.85, .7,0,0, .6,0,.2, -1.1,0,0, -.4,0,0, .1,0,-.3, -.8,0,0, -.4,0,0],
  pw:[-.80,-.18,.16, .16,-.72,.05, .50,.6,0, -.95,0,-.22, 2.15,0,0, 1.3,0,.20, 1.1,0,0, .75,0,.16, -1.45,0,0, -.7,0,0, -.10,0,-.10, -.45,0,0, -.9,0,0],
@@ -4904,6 +4905,10 @@ const HUPS={
 const huMir=a=>{const m=[0,1,2,5,6,3,4,10,11,12,7,8,9],o=[];m.forEach((k,i)=>{o[i*3]=a[k*3];o[i*3+1]=-a[k*3+1];o[i*3+2]=-a[k*3+2]});return o},huMix=(a,b,k)=>k<=0?a:a.map((v,i)=>v+(b[i]-v)*k);
 /* 出拳時間軸：單發＝收拳 .17 秒、打出 .10 秒；連打＝直接打出，.085 秒擊中 */
 const HUPT=.27,HUPF=.085,huPk=(a,now)=>{if(!a)return[0,0];const T=(now-a.t)/1e3;return a.f?[0,RDSM(.02,HUPF,T)*(1-RDSM(.10,.24,T))]:T<0||T>.9?[0,0]:[RDSM(0,.15,T)*(1-RDSM(.17,HUPT-.02,T)),RDSM(.17,HUPT,T)*(1-RDSM(.42,.85,T))]};
+/* 身後視角的出拳路徑。勾拳：收到身側蓄力 .15 秒、從側面橫掃到準心、頓住、掃過去；直拳：從下巴前直線打出再收回。f 往目標、x 往出拳那一側、y 往上 */
+const huHk=T=>T<.155?-RDSM(0,.135,T):T<HUPT?-1+2.15*((T-.155)/(HUPT-.155))**1.7:T<.40?1.15:1.15*(1-RDSM(.40,.78,T)),huEx=T=>T<HUPF?RDCL((T-.012)/(HUPF-.012),0,1)**1.6:1-RDSM(.115,.225,T),
+ huFs=(a,T,fr)=>{const L=(p,q,k)=>RDM3(p,q,k),G=[.25,.10,.07],s=fr||G;if(!a||T<0)return G;if(a.f){const K=[.66,.03,.30],g=[.20,.17,.06];return T<HUPF?L(fr||g,K,huEx(T)):T<.225?L(g,K,huEx(T)):L(g,G,RDSM(.225,.42,T))}
+  const W=[.12,.45,.01],B=[.46,.64,.08],K=[.58,-.02,.19],F=[.30,-.34,.02];if(T<.155)return L(s,W,RDSM(0,.14,T));if(T<HUPT){const u=((T-.155)/(HUPT-.155))**1.7;return L(L(W,B,u),L(B,K,u),u)}if(T<.335)return K;if(T<.45)return L(K,F,1-(1-(T-.335)/.115)**2);return L(F,G,RDSM(.45,.75,T))};
 /* 關節彈簧（角頻率、阻尼）：腿最軟，動作停了還會甩一下，看得出慣性 */
 const HUSP=[[9,.55],[15,.60],[13,.75],[15,.60],[17,.55],[15,.60],[17,.55],[9,.40],[8.5,.34],[10,.4],[9,.40],[8.5,.34],[10,.4]],
  huRB=(a,b,x)=>{/* 把 a 轉到 b 的最短旋轉，套用在 x */const v=cross(a,b),c=Math.max(-.98,dot(a,b)),k=dot(v,x)/(1+c),w=cross(v,x);return[x[0]*c+w[0]+v[0]*k,x[1]*c+w[1]+v[1]*k,x[2]*c+w[2]+v[2]*k]},
@@ -4916,22 +4921,26 @@ let HUA=null;const huAx=()=>{if(HUA)return HUA;const J=HUJ,ad=nrm(sub(J.el,J.sh)
 function huArm(M,sd,T,k,pole,h,sl){const J=HUJ,X=huAx(),m=v=>sd<0?[-v[0],v[1],v[2]]:v,u0=sd<0?5:3,ad=m(X.ad),fd=m(X.fd),hi=m(X.hi),sh=m(J.sh),el=m(J.el),wr=m(J.wr);let S=rdX(M[u0],sh),u=huDr(M[u0],ad),v=huDr(M[u0+1],fd),ph=huDr(M[u0+1],hi);const uf=u,vf=v;
  if(k>0){const dT=sub(T,S),lT=len(dT)||1,dn=mul(dT,1/lT),l=RDCL(lT-.05,.12,(X.L1+X.L2)*.992);if(sl&&lT-.05>l)S=add(S,mul(dn,(lT-.05-l)*k));const ca=RDCL((X.L1*X.L1+l*l-X.L2*X.L2)/(2*X.L1*l),-1,1),pe=huOr(dn,pole),ui=add(mul(dn,ca),mul(pe,Math.sqrt(1-ca*ca))),vi=nrm(sub(mul(dn,l),mul(ui,X.L1)));u=nrm(RDM3(u,ui,k));v=nrm(RDM3(v,vi,k));ph=RDM3(ph,h,k)}
  const E=add(S,mul(u,X.L1));M[u0]=huTn(M[u0],uf,u,sh,S);M[u0+1]=huTn(M[u0+1],vf,v,el,E);const W=add(E,mul(v,X.L2)),p2=huOr(v,ph),c2=cross(v,p2),c0=cross(fd,hi),col=i=>[0,1,2].map(j=>v[j]*fd[i]+p2[j]*hi[i]+c2[j]*c0[i]);M[sd<0?14:13]=huMt(col(0),col(1),col(2),wr,W)}
-function huPose(q,t,fp,L){const G=RDG,s=q.now-(G.hut||0),dt=RDCL(s/1e3,0,.05);G.hut=q.now;const Z=G.hus||(G.hus={up:0,bo:0,wp:0,hu:0,lz:0,fl:0,lu:0,lv:0,lx:0,hw:0,hd:[0,0,-1],x:HUPS.cr.slice(),v:new Array(39).fill(0),pn:0}),to=(k,v,r)=>Z[k]+=(v-Z[k])*(1-Math.exp(-dt*r));const ld=q.dv&&q.dv.md==='ld'&&q.st==='fly',A=q.as,now=q.now;
+function huPose(q,t,fp,L){const G=RDG,s=q.now-(G.hut||0),dt=RDCL(s/1e3,0,.05);G.hut=q.now;const Z=G.hus||(G.hus={up:0,cb:0,po:[0,0],fr:[0,0],fl2:[0,0],bo:0,wp:0,hu:0,lz:0,fl:0,lu:0,lv:0,lx:0,hw:0,hd:[0,0,-1],x:HUPS.cr.slice(),v:new Array(39).fill(0),pn:0}),to=(k,v,r)=>Z[k]+=(v-Z[k])*(1-Math.exp(-dt*r));const ld=q.dv&&q.dv.md==='ld'&&q.st==='fly',A=q.as,now=q.now;
  to('up',ld?1:0,4);to('wp',q.st==='chg'?RDSM(.2,1.2,q.t):q.st==='go'||q.st==='tun'?1:0,7);to('bo',q.boost?1:RDCL((q.thr-1)/2.5,0,.8),5);const h=q.hx&&q.hx.on?(now-q.hx.t0)/1e3:9;Z.hu=h<1?RDSM(0,.08,h)*(1-RDSM(.25,1,h))*Math.min(1,.4+q.hx.J*.6):0;
- const ey=!!(A&&A.bz);to('lz',ey||now-(q.eyT||-1e9)<450?1:0,ey?16:5);const pa=q.pnA||[0,0],pR=huPk(pa[0],now),pL=huPk(pa[1],now),fl=(q.pnN||0)>1&&now-(q.pnL||-1e9)<420;to('fl',fl?1:0,fl?22:6);
+ const ey=!!(A&&A.bz);to('lz',ey||now-(q.eyT||-1e9)<450?1:0,ey?16:5);const pa=q.pnA||[0,0],pR=huPk(pa[0],now),pL=huPk(pa[1],now),fl=(q.pnN||0)>1&&now-(q.pnL||-1e9)<420;to('fl',fl?1:0,fl?22:6);const cw=now-(q.pnL||-1e9)<(fl?480:760)?1:0;to('cb',cw,cw?20:4.5);const cb=Z.cb*(1-Z.up*.6);
  let a;if(fp)a=HUPS.f0.slice();else{a=huMix(HUPS.cr,HUPS.bo,Z.bo);a=huMix(a,HUPS.wp,Z.wp);a=huMix(a,HUPS.lz,Z.lz*(1-Z.wp)*(1-Z.up));a=huMix(a,HUPS.st,Z.up);a=huMix(a,HUPS.hu,Z.hu*(1-Z.up)*(1-Z.fl));
-  for(const[p,mi]of[[pR,0],[pL,1]]){const f=mi?huMir:x=>x;a=huMix(a,f(HUPS.pw),p[0]);a=huMix(a,f(HUPS.ps),p[1])}a=a.slice()}
+  a=huMix(a,HUPS.bx,cb*(1-Z.up)).slice();/* 力量從腰出來：骨盆先轉、胸口跟上，拳頭最後到 */
+  for(const[p,s]of[[pa[0],1],[pa[1],-1]])if(p){const T=(now-p.t)/1e3;if(T<0||T>.8)continue;if(p.f){const e=T<.24?huEx(T):0;a[1]+=.10*e*s;a[4]+=.40*e*s}else{const y=huHk(Math.min(.8,T+.018)),z=huHk(T),k=Math.max(0,z);a[1]+=.34*y*s;a[4]+=.62*z*s;a[2]-=.16*z*s;a[5]+=.14*z*s;a[0]-=.12*k;a[21]+=.22*z*s;a[30]-=.22*z*s;a[24]-=.25*k;a[33]-=.25*k}}}
  const n=fp?.5:1-Z.up*.7,sw=q.bk*.5+q.sx*.35,sy=q.sy*.5,b=Math.sin(t*1.7),e=Math.sin(t*2.3+1);/* 呼吸、氣流與轉向時的重心 */
  a[3]+=.02*b;a[5]+=sw*.22*n;a[4]+=sw*.14*n;a[6]+=.02*e+sy*.25*n;a[7]-=sw*.2*n;a[9]+=(.05*b-sw*.26)*n;a[11]+=.04*e*n;a[15]+=(.05*e+sw*.26)*n;a[17]-=.04*b*n;a[21]+=(.06*e+sy*.16-sw*.22)*n;a[24]+=(.08*b-Math.abs(sw)*.2)*n;a[30]+=(.06*b+sy*.16+sw*.22)*n;a[33]+=(.09*e-Math.abs(sw)*.2)*n;a[23]+=sw*.14*n;a[32]+=sw*.14*n;
  if(!fp&&L.look&&Z.lz>.02){/* 發射時胸口跟著頭轉 */const y=RDCL(Math.atan2(L.look[0],-L.look[2]-1),-.7,.7);a[4]-=y*.55*Z.lz;a[5]-=y*.25*Z.lz;a[2]-=y*.20*Z.lz}
- if(!fp){/* 打中的瞬間：腿往前甩、身體頓一下 */if((q.pnH||0)!==Z.pn){Z.pn=q.pnH||0;const r=Z.fl>.5?.45:1,o=q.pnS?-1:1;Z.v[0]+=1.6*r;Z.v[21]+=(3.4+1.6*o)*r;Z.v[30]+=(3.4-1.6*o)*r;Z.v[24]-=3.2*r;Z.v[33]-=3.2*r;Z.v[4]-=1.8*o*r;Z.lv-=3.5*r}
-  const N=2,d=dt/N,bs=Math.max(pR[0],pR[1],pL[0],pL[1]);for(let m=0;m<N;m++)for(let i=0;i<39;i++){const j=i/3|0,[w0,z]=HUSP[j],w=w0*(j<7?1+.9*bs:1+.25*bs);Z.v[i]+=((a[i]-Z.x[i])*w*w-2*z*w*Z.v[i])*d;Z.x[i]+=Z.v[i]*d}a=Z.x;
-  const lt=(pR[1]+pL[1])*(Z.fl>.5?.75:1)-(pR[0]+pL[0])*.38+Z.fl*.30-Z.lz*.10;to('lx',(pL[1]-pR[1])*(Z.fl>.5?.20:.36),16);for(let m=0;m<N;m++){Z.lv+=((lt-Z.lu)*380-26*Z.lv)*d;Z.lu+=Z.lv*d}}
+ if(!fp){/* 打中的瞬間：身體頓一下、腿順勢往前帶 */if((q.pnH||0)!==Z.pn){Z.pn=q.pnH||0;const r=Z.fl>.5?.12:1;Z.v[21]+=2.6*r;Z.v[30]+=2.6*r;Z.v[24]-=2.8*r;Z.v[33]-=2.8*r;Z.lv-=2.2*r}
+  const N=Math.max(1,Math.ceil(dt/.005)),d=dt/N/* 格數低時也分成小步算，關節才不會亂甩 */,bs=cb;for(let m=0;m<N;m++)for(let i=0;i<39;i++){const j=i/3|0,[w0,z0]=HUSP[j],w=RDMX(w0,j<7?40:17,bs),z=RDMX(z0,j<7?1:.72,bs);Z.v[i]+=((a[i]-Z.x[i])*w*w-2*z*w*Z.v[i])*d;Z.x[i]+=Z.v[i]*d}a=Z.x;
+  let lt=Z.fl*.62-Z.lz*.10;for(const p of pa)if(p){const T=(now-p.t)/1e3;if(T>=0&&T<.8)lt+=p.f?.16*(T<.24?huEx(T):0):T<.155?-.40*RDSM(0,.14,T):1.0*(T<.36?1:1-RDSM(.36,.75,T))}to('lx',0,16);for(let m=0;m<N;m++){Z.lv+=((lt-Z.lu)*380-26*Z.lv)*d;Z.lu+=Z.lv*d}}
  const J=HUJ,m=v=>[-v[0],v[1],v[2]],pv=[[0,.95,0],J.ch,J.nk,J.sh,J.el,m(J.sh),m(J.el),J.hp,J.kn,J.an,m(J.hp),m(J.kn),m(J.an)],pr=[-1,0,1,1,3,1,5,0,7,8,0,10,11],M=[],out=new Float32Array(15*16);
  for(let i=0;i<13;i++){const p=pv[i],K=mm(rdM(a[i*3],a[i*3+1],a[i*3+2],i?p:[0,0,0]),new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,-p[0],-p[1],-p[2],1]));M[i]=pr[i]<0?K:mm(M[pr[i]],K)}
  if(fp){/* 面罩視角：兩個拳頭在下方左右，出拳時打向準心 */const E=L.eye,F=L.f,x=L.x;for(const[sd,p]of[[1,pR],[-1,pL]]){const g=Z.fl,R=[E[0]+sd*(x-.05*g),E[1]-.235+.05*g+.008*(sd>0?b:e)-sy*.03,E[2]-.60+.10*g],w=add(R,[sd*.03,-.05,.24]),K=add(E,[F[0]*.72+sd*.012,F[1]*.72-.012,F[2]*.72]),T=RDM3(RDM3(R,w,p[0]),K,p[1]);
    M[sd>0?3:5]=huTn(M[sd>0?3:5],[0,0,1],[0,0,1],sd>0?J.sh:m(J.sh),[E[0]+sd*.24,E[1]-.34,E[2]-.02]);huArm(M,sd,T,1,[sd*.8,-1,0],RDM3([-sd*.55,-1,0],[0,-1,0],p[1]),1)}}
- else{for(const[sd,p]of[[1,pR],[-1,pL]]){const S=rdX(M[sd>0?3:5],sd>0?J.sh:m(J.sh)),d=nrm(sub(L.tg,S)),k=Math.max(p[1],Z.fl)*(1-Z.up*.3),gd=add(add(S,mul(d,.24)),[-sd*.07,-.02,0]),st=add(S,mul(d,.70));huArm(M,sd,RDM3(gd,st,p[1]),k,[sd*1,-.35,.5],RDM3([-sd,-.2,0],[0,-1,-.2],p[1]),0)}
+ else{G.ftr=[];if(cb<=.01){huArm(M,1,[0,0,0],0,[0,0,0],[0,0,0],0);huArm(M,-1,[0,0,0],0,[0,0,0],[0,0,0],0);Z.fl2=[0,0]}else{const C=rdX(M[1],[0,1.44,0]),d=nrm(sub(L.tg,C)),up=huOr(d,[0,1,0]),rt=cross(d,up),at=(v,s)=>add(add(add(C,mul(d,v[0])),mul(rt,v[1]*s)),mul(up,v[2])),k=Math.min(1,cb*1.15);
+  for(const[sd,i]of[[1,0],[-1,1]]){const p=pa[i];if(p!==Z.po[i]){Z.po[i]=p;Z.fr[i]=Z.fl2[i]||0}const T=p?(now-p.t)/1e3:9,v=huFs(p,T,Z.fr[i]),hk=p&&!p.f&&T>=0?RDSM(0,.12,T)*(1-RDSM(.45,.72,T)):0,ex=p&&p.f&&T>=0&&T<.24?huEx(T):0;Z.fl2[i]=cb>.3?v:0;
+   huArm(M,sd,at(v,sd),k,RDM3([sd*.55,-1,.1],[sd*.8,.25,.75],hk),RDM3([-sd,-.25,0],[-sd*.1,-1,0],Math.max(hk,ex)),0);
+   /* 拳風：沿著剛剛掃過的路徑 */const t0=p&&p.f?.012:.165,t1=p&&p.f?.15:.40;if(p&&T>t0&&T<t1){const n=11,q0=[];for(let m=0;m<n;m++)q0.push(at(huFs(p,Math.max(t0,T-m*(p.f?.0065:.0105)),Z.fr[i]),sd));G.ftr.push({p:q0,a:(1-RDSM(p.f?.085:HUPT,t1,T))*(p.f?1.1:1),w:p.f?1.25:1})}}}
   /* 頭：看著目標；發射雷射時跟著光束轉 */const nk=rdX(M[2],J.nk),f0=huDr(M[2],[0,0,-1]),w=[L.look?1:0,Z.lz>.02||bsOf(pR,pL)>.05?.95:.6];Z.hw+=(w[0]*w[1]-Z.hw)*(1-Math.exp(-dt*(Z.lz>.05?24:5)));if(L.look){const d=nrm(sub(L.look,nk)),r=1-Math.exp(-dt*(Z.lz>.05?26:6));Z.hd=nrm(RDM3(Z.hd,d,r))}
   const k=Z.hw*(1-Z.up)*(1-Z.wp)*(1-Z.hu);if(k>.01){const f1=nrm(RDM3(f0,Z.hd,k));M[2]=huTn(M[2],f0,f1,J.nk,nk)}
   huArmH(M)}
@@ -4947,11 +4956,11 @@ function rdHuAct(q,A){const now=q.now,F=q.F,c=A.al&&A.rg&&A.c&&!A.c.lk&&A.cd<=0&
  if(c){A.t=0;A.g=0;A.x=0;A.st='ex';A.pt=f?.15:HUPT;if(f)P[i].t=now+(A.pt-HUPF)*1e3;A.ow=c.o;A.off=[dot(c.o,F[0]),dot(c.o,F[1]),-dot(c.o,F[2])];A.r=c.r;A.sd=c.sd;A.ax=c.ax;A.sk=1;A.k1=1.2/c.r;rdAsPut(q,A,c);rdSfx('lock')}
  else if(f&&now-(q.pnH||-1e9)<900)(A.pq||(A.pq=[])).push(now+HUPF*1e3)}
 /* 擊中：以石塊為中心炸開；連打時後面的拳頭繼續打在碎塊上 */
-function rdHuHit(q,A,r,w){const j=RDCALM?.3:1,o=A.hp||mul(q.F[2],3),k=r>1?1:.4;rdAsBm(A,{r,sd:A.sd+Math.random()*9},r>1?o:add(o,add(mul(q.F[0],(Math.random()-.5)*.9),mul(q.F[1],(Math.random()-.5)*.7))),w);const b=A.bm[A.bm.length-1];b.pn=1;b.mi=r<1?1:0;b.fg.forEach(z=>{z.v*=.42});rdSfx(k<1?'pnq':'pun');q.jt[1]+=.18*j*k;q.tr=Math.min(1,q.tr+.55*j*k);q.kv[2]+=2*j*k;q.rv[1]+=(q.pnS?-.5:.5)*j*k;rdBuz(.9*k,k<1?18:[60,20,40]);q.pnH=q.now}
+function rdHuHit(q,A,r,w){const j=RDCALM?.3:1,o=A.hp||mul(q.F[2],3),k=r>1?1:.4;rdAsBm(A,{r,sd:A.sd+Math.random()*9},r>1?o:add(o,add(mul(q.F[0],(Math.random()-.5)*.9),mul(q.F[1],(Math.random()-.5)*.7))),w);const b=A.bm[A.bm.length-1];b.pn=1;b.mi=r<1?1:0;b.fg.forEach(z=>{z.v*=.42});rdSfx(k<1?'pnq':'pun');q.jt[1]+=.18*j*k;q.tr=Math.min(1,q.tr+(q.pnN>1?.45:.75)*j*k);q.kv[2]+=(q.pnN>1?1.6:2.8)*j*k;q.rv[1]+=(q.pnS?-.5:.5)*j*k;rdBuz(.9*k,k<1?18:[60,20,40]);q.pnH=q.now}
 function rdHuTk(q,A,m){A.off=A.off||[0,0,-3];A.sk=RDMX(1,A.k1,RDSM(0,.8,RDCL(A.t/(A.pt-.02),0,1)**1.35));A.x=0;if(A.t<A.pt)return;rdHuHit(q,A,1.2,1);A.st='se';A.off=null;A.cd=.10;if(!A.fr)rdAsNx(q,A,m)}
 function rdHuPq(q,A){if(!A.pq||!A.pq.length)return;A.pq=A.pq.filter(t=>{if(q.now<t)return 1;if(A.st==='se')rdHuHit(q,A,.55,.7);return 0})}
 /* 角色在畫面裡的位置：身後視角放大成和飛車差不多的份量；面罩視角讓眼睛落在原點 */
-function huMV(MV,fp,t){const G=RDG,u=G.hus?G.hus.up:0,k=1.72;if(fp){const e=[0,.72,.02],s=Math.sin(.35),c=Math.cos(.35);return mm(MV,new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-(e[1]*c+e[2]*s)-.0,(e[1]*s-e[2]*c)*1+.02,1]))}return mm(MV,new Float32Array([k,0,0,0,0,k,0,0,0,0,k,0,G.hus?G.hus.lx:0,RDMX(W<H?.02:.10,.95*k-.1,u)+.03*Math.sin(t*1.3)*(1-u)+(G.hus?-G.hus.lu*(W<H?.22:.34):0),RDMX(.1,-.2,u)-(G.hus?G.hus.lu*.55:0),1]))}
+function huMV(MV,fp,t){const G=RDG,u=G.hus?G.hus.up:0,k=1.72;if(fp){const e=[0,.72,.02],s=Math.sin(.35),c=Math.cos(.35);return mm(MV,new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,-(e[1]*c+e[2]*s)-.0,(e[1]*s-e[2]*c)*1+.02,1]))}return mm(MV,new Float32Array([k,0,0,0,0,k,0,0,0,0,k,0,G.hus?G.hus.lx:0,RDMX(W<H?.02:.10,.95*k-.1,u)+.03*Math.sin(t*1.3)*(1-u)+(G.hus?-G.hus.lu*.10-G.hus.cb*(W<H?.36:.43)*(1-u):0),RDMX(.1,-.2,u)-(G.hus?G.hus.lu*.55:0),1]))}
 const P_HRO=lazy(`layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aC;layout(location=3) in vec3 aB;uniform mat4 uP,uMV;uniform mat4 uBn[15];out vec3 vN,vP,vL,vM;out vec4 vC;void main(){mat4 b=uBn[int(aB.x+.5)]*(1.-aB.z)+uBn[int(aB.y+.5)]*aB.z;vL=aP;vM=aN;vC=aC;vec4 p=uMV*(b*vec4(aP,1.));vN=mat3(uMV)*(mat3(b)*aN);vP=p.xyz;gl_Position=uP*p;}`,
 NOISE+CAR_H+`uniform float uEy;
 float ggx(float nh,float r){float a=r*r,d=nh*nh*(a*a-1.)+1.;return a*a/(3.1416*d*d);}
@@ -4981,12 +4990,13 @@ void main(){vec3 V=normalize(-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=vL;
 /* 畫角色（呼叫前 P_HRO 的共用參數已設定好），並記下眼睛、靴底、手的位置 */
 function rdHuD(MV,ch,ca,t,dr){const q=RIDE,G=RDG,g=rdHuW(),M=huMV(MV,!ch,t),A=q.as,hv=A&&A.hv,k2=M[0]*M[0]+M[1]*M[1]+M[2]*M[2],iv=p=>{const d=[p[0]-M[12],p[1]-M[13],p[2]-M[14]];return[0,1,2].map(i=>(M[i*4]*d[0]+M[i*4+1]*d[1]+M[i*4+2]*d[2])/k2)};
  let L;if(ch){const z=A&&A.bz,c=hv&&(z&&G.eyp||A.off&&huTg(q,MV)||hv.c);L={tg:iv(huTg(q,MV)),look:c?iv(c):hv?iv(hv.f):null}}else{const e=iv(MV===M?[0,0,0]:rdX(MV,[0,0,0])),f=XRV?[0,-.03,-1]:nrm(sub(iv(huTg(q,MV)),e));L={eye:e,f,x:XRV?.27:RDCL(Math.tan(q.fov/2)*W/H*.60*.66,.135,.30)}}
- const B=huPose(q,t,!ch,L),u=P_HRO.u;gl.uniformMatrix4fv(u.uMV,false,M);if(!P_HRO._b||P_HRO._bp!==P_HRO.p){P_HRO._bp=P_HRO.p;P_HRO._b=gl.getUniformLocation(P_HRO.p,'uBn[0]')}gl.uniformMatrix4fv(P_HRO._b,false,B);const f=q.eyT?(q.now-q.eyT)/1e3:9;gl.uniform1f(u.uEy,f<.62?RDSM(0,.05,f)*(1-RDSM(.48,.62,f)):0);
+ G.hum=M;const B=huPose(q,t,!ch,L),u=P_HRO.u;gl.uniformMatrix4fv(u.uMV,false,M);if(!P_HRO._b||P_HRO._bp!==P_HRO.p){P_HRO._bp=P_HRO.p;P_HRO._b=gl.getUniformLocation(P_HRO.p,'uBn[0]')}gl.uniformMatrix4fv(P_HRO._b,false,B);const f=q.eyT?(q.now-q.eyT)/1e3:9;gl.uniform1f(u.uEy,f<.62?RDSM(0,.05,f)*(1-RDSM(.48,.62,f)):0);
  const Hb=G.hub,at=(b,p)=>rdX(M,rdX(Hb[b],p));G.hey=ch?[-1,1].map(s=>at(2,[s*.031,1.712,-.112])):[-1,1].map(s=>rdX(MV,[s*.20,-.15,-.34]));G.hft=ch?[at(9,[.153,.0,-.02]),at(12,[-.153,.0,-.02])]:null;G.hbk=ch?[at(1,[.045,1.23,.15]),at(1,[-.045,1.23,.15])]:null;G.hdn=ch?[9,12].map(b=>{const a=at(b,[0,.3,0]),c=at(b,[0,0,0]);return nrm(sub(c,a))}):null;
  if(ca>.01&&g.n){gl.bindVertexArray(g.v);dr(0,ch?g.n:g.na)}}
 /* 離子靴的尾焰 */
 function rdHuT(k,t,Pc){const G=RDG,B=G.trl;let o=0;k*=1-(G.hus?G.hus.up:0);if(k>.02&&G.hft)G.hft.forEach((p,s)=>{const d=nrm(add(G.hdn[s],[0,0,.9])),l=2.6*k+.5,n=12;let pr=null;for(let i=0;i<=n;i++){const u=i/n,v=add(p,mul(d,l*u)),w=.085*(1-.75*u)*(1+.2*Math.sin(t*60+i*2+s)),a=k*(1-u)**1.5*1.25*(.85+.15*Math.sin(t*90-i));if(v[2]>-.3)break;const L=[[v[0]-w,v[1],v[2]],[v[0]+w,v[1],v[2]]],c=[RDMX(.45,.25,u),RDMX(1.25,.55,u),RDMX(2.6,1.8,u),a];if(pr&&o+6<=B.m){[[pr[0],-1,pr[2]],[pr[1],1,pr[2]],[L[1],1,c],[pr[0],-1,pr[2]],[L[1],1,c],[L[0],-1,c]].forEach(([x,y,h])=>{B.P.set([...x,y],o*4);B.C.set(h,o*4);o++})}pr=[...L,c]}});B.n=o;if(o){rdDyn(B);gl.useProgram(P_ARC.p);gl.uniformMatrix4fv(P_ARC.u.uP,false,Pc);gl.uniform1f(P_ARC.u.uSoft,1);gl.bindVertexArray(B.v);gl.drawArrays(gl.TRIANGLES,0,o)}
- const a=.12+.88*Math.min(1.4,k),Q=[];if(G.hft)G.hft.forEach(p=>Q.push([...p,.20,.10*a,.42*a,.95*a,-1],[...p,.55,.03*a,.11*a,.28*a,-1]));if(G.hbk)G.hbk.forEach(p=>Q.push([...p,.13,.05*a,.22*a,.5*a,-1]));if(Q.length)rdGlow(Q,Pc)}
+ const a=.12+.88*Math.min(1.4,k),Q=[];if(G.hft)G.hft.forEach(p=>Q.push([...p,.20,.10*a,.42*a,.95*a,-1],[...p,.55,.03*a,.11*a,.28*a,-1]));if(G.hbk)G.hbk.forEach(p=>Q.push([...p,.13,.05*a,.22*a,.5*a,-1]));if(Q.length)rdGlow(Q,Pc);
+ /* 拳風殘影 */if(G.ftr&&G.ftr.length&&G.hum){o=0;for(const f of G.ftr){const P=f.p.map(p=>rdX(G.hum,p)),n=P.length;let pr=null;for(let i=0;i<n;i++){const v=P[i],b=P[Math.min(n-1,i+1)],c=P[Math.max(0,i-1)],dx=c[0]-b[0],dy=c[1]-b[1],l=Math.hypot(dx,dy)||1,u=i/(n-1),w=.15*f.w*(1-.75*u),X=-dy/l*w,Y=dx/l*w,L=[[v[0]-X,v[1]-Y,v[2]],[v[0]+X,v[1]+Y,v[2]]],e=[2.6,RDMX(1.5,.35,u),RDMX(.8,.08,u),f.a*(1-u)**1.2*.75];if(pr&&o+6<=B.m)[[pr[0],-1,pr[2]],[pr[1],1,pr[2]],[L[1],1,e],[pr[0],-1,pr[2]],[L[1],1,e],[L[0],-1,e]].forEach(([x,y,h])=>{B.P.set([...x,y],o*4);B.C.set(h,o*4);o++});pr=[...L,e]}}if(o){B.n=o;rdDyn(B);gl.useProgram(P_ARC.p);gl.uniformMatrix4fv(P_ARC.u.uP,false,Pc);gl.uniform1f(P_ARC.u.uSoft,1);gl.bindVertexArray(B.v);gl.drawArrays(gl.TRIANGLES,0,o)}}}
 /* 雷射眼光束：兩道從眼睛出發、匯到目標的連續光束，打到的地方噴出火花 */
 /* 頭盔、英雄視角：沒有車子面板，資訊畫在胸前一片半透明的面板 */
 function rdHuP(MV,Pc){const q=RIDE,G=RDG;if(!q.hr||q.ch||q.mr||q.bh&&q.bh.in||q.wo>0)return;const x=0,y=-1.12,z=-2.5,p=[0,1,2].map(i=>MV[i]*x+MV[4+i]*y+MV[8+i]*z+MV[12+i]);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(P_GLB.p);const u=P_GLB.u;gl.uniformMatrix4fv(u.uP,false,Pc);gl.uniform1i(u.uK,9);gl.uniform1f(u.uA,.62);gl.uniform4f(u.uC,...p,.82);gl.uniform2f(u.uQ,1,.5);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.t);gl.uniform1i(u.uTex,0);gl.bindVertexArray(EMPTY);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.blendFunc(gl.ONE,gl.ONE)}
