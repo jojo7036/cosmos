@@ -2646,7 +2646,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='116',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='117',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -3785,7 +3785,7 @@ function flyTo(o,d,y1,p1,instant){if(y1===undefined){y1=yaw;p1=pitch}
  const a=fly?fly.cur:add(tgt.pos(),PAN),b=o.pos();panReset();const l1=Math.log10(d),dist=len(sub(a,b));const dy=((y1-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
  document.body.classList.add('flying');fly={t0:performance.now(),dur:2800,a,o,l0:logd,l1,lm:Math.max(logd,l1,Math.log10(Math.max(dist*1.6,1))),y0:yaw,dy,p0:pitch,p1,cur:a};tgt=o}
 /* v58 對準：點開天體的說明時，鏡頭留在原地、轉向它並改成以它為中心。HOLD 讓標題維持在這個天體，直到拉遠 */
-let HOLD=null;const minR=o=>o.ph!=null?PHO[o.ph].half*LY*(XRS?1.6:1.03):o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:Math.max(o.R*(o.mdl||XRS?1.6:1.03),2e4);
+let HOLD=null;const minR=o=>o.ph!=null?PHO[o.ph].half*LY*(XRS?1.6:1.03):o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:o.mdl?o.R*1.6:Math.max(o.R*(XRS?1.6:1.03),2e4);
 function aimAt(o){const p=o.pos(),v=sub(eye,p),l=len(v),mn=minR(o);lockO=o;
  if(tgt===o&&!(fly&&fly.o!==o)){if(!fly&&!PAS)PANT=[0,0,0];HOLD={o,l:logd+1.6};showLock(o);return}
  if(!(l>mn*1.02)){flyTo(o,mn*1.4,yaw,pitch);HOLD={o,l:fly.l1+1.6};showLock(o);return}
