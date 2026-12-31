@@ -987,12 +987,12 @@ html.en #ride #rdCon #rdMw button{font-size:10px;letter-spacing:-.02em}
 "已發現超過 3,000 個天體；估計直徑超過 100 公里的有 10 萬個以上":"More than 3,000 objects found so far; an estimated 100,000+ are wider than 100 km",
 "成員包括冥王星、妊神星、鳥神星；新視野號 2019 年飛掠了古柏帶天體阿羅科斯":"Members include Pluto, Haumea and Makemake; New Horizons flew past the Kuiper Belt object Arrokoth in 2019",
 "被認為是許多短週期彗星的來源；更外側還有散射盤（鬩神星）與歐特雲":"Thought to be the source of many short-period comets; farther out lie the scattered disc (Eris) and the Oort Cloud",
-"冰體之間平均相距上千萬公里，畫面中的大小為放大示意":"Icy bodies are on average more than ten million km apart; sizes shown here are enlarged for illustration",
+"依估計數量換算，直徑超過 100 公里的冰體彼此平均相距約 1 億公里；拉近看到的這顆以 100 公里繪製，遠看的光點只標示分布":"Going by the estimated numbers, bodies wider than 100 km are about 100 million km apart on average. The one you see up close is drawn 100 km wide; the distant dots only show where they lie",
 "歐特雲":"Oort Cloud",
 "太陽系最外圍的冰質彗核雲（示意）":"The outermost shell of icy comet nuclei (illustrative)",
 "內緣推估距太陽約 2,000–5,000 AU，外緣約 10 萬 AU":"Its inner edge is estimated at about 2,000–5,000 AU from the Sun, and its outer edge at about 100,000 AU",
 "尚未被直接觀測；估計有數千億到上兆顆冰質彗核":"Never observed directly; thought to hold hundreds of billions to over a trillion icy comet nuclei",
-"冰體之間平均相距數千萬公里，畫面中的大小為放大示意":"The icy bodies are typically tens of millions of kilometers apart; they are drawn far larger than life",
+"依估計數量換算，彗核彼此平均相距 10 億公里以上；拉近看到的這顆以 5 公里繪製，遠看的光點只標示分布":"Going by the estimated numbers, the nuclei are over a billion km apart on average. The one you see up close is drawn 5 km wide; the distant dots only show where they lie",
 "小行星帶":"Asteroid belt",
 "位於火星與木星軌道之間，距太陽約 2.2–3.3 AU":"Between the orbits of Mars and Jupiter, about 2.2–3.3 AU from the Sun",
 "已知超過 100 萬顆小行星，但全部加起來的質量只有月球的約 3%":"More than 1 million asteroids are known, yet together they have only about 3% of the Moon's mass",
@@ -2295,7 +2295,7 @@ html.en #ride #rdCon #rdMw button{font-size:10px;letter-spacing:-.02em}
 "直接墜入大氣":"Diving into the atmosphere",
 "直接飛向地表":"Flying to the surface",
 "墜入沒有地面的行星":"Falling into a planet with no ground",
-"冰體彼此相距數千萬公里，大小為放大示意":"Icy bodies tens of millions of km apart; sizes exaggerated",
+"冰體實際相距 10 億公里以上，大小與間距為示意":"Really over a billion km apart; size and spacing not to scale",
 "海王星軌道外的冰質天體，大小為放大示意":"Icy bodies beyond Neptune, drawn larger than life",
 "億光年／秒":"×100M ly/s",
 "萬光年／秒":"×10k ly/s",
@@ -2675,7 +2675,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='118',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='119',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'');
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -3650,8 +3650,8 @@ let sim=Date.now(),rate=1,paused=false,ST={};
 const OB=[];const ob=o=>(OB.push(o),o);let PTR=[-999,-999];
 const sunO=ob({n:_t('太陽'),kind:'c',pos:()=>[0,0,0],R:SUNR,rank:9,vis:[1e9,3e18],info:[_t('直徑約 139 萬公里'),_t('陽光到地球約 8 分 20 秒')]});
 PL.forEach(p=>p.o=ob({n:p.n,kind:'c',pos:()=>ST[p.k],R:p.R,rank:p.k==='ea'?10:p.k==='pl'?5:7,vis:[p.R*1.5,p.k==='pl'||p.k==='me'?5e13:2e14],info:p.info}));
-const KUIP=[44*AU*Math.cos(2.6),44*AU*Math.sin(2.6),.6*AU],kuiO=ob({n:_t('古柏帶'),kind:'c',rc:[0,0,0],pos:()=>KUIP,R:42*AU,fd:4e11,ring:[30,50],rank:5,vis:[5e11,3e15],info:[_t('海王星軌道外、距太陽約 30–50 AU 的冰質小天體帶，形狀像一個加厚的甜甜圈'),_t('已發現超過 3,000 個天體；估計直徑超過 100 公里的有 10 萬個以上'),_t('成員包括冥王星、妊神星、鳥神星；新視野號 2019 年飛掠了古柏帶天體阿羅科斯'),_t('被認為是許多短週期彗星的來源；更外側還有散射盤（鬩神星）與歐特雲'),_t('冰體之間平均相距上千萬公里，畫面中的大小為放大示意')]});
-const ORTP=(()=>{const d=nrm([-.62,.52,.42]);return mul(d,2.2e4*AU)})(),ortO=ob({n:_t('歐特雲'),kind:'c',pos:()=>ORTP,R:2.1e13,fd:1.2e14,rank:5,vis:[5e15,1e18],info:[_t('太陽系最外圍的冰質彗核雲（示意）'),_t('內緣推估距太陽約 2,000–5,000 AU，外緣約 10 萬 AU'),_t('尚未被直接觀測；估計有數千億到上兆顆冰質彗核'),_t('冰體之間平均相距數千萬公里，畫面中的大小為放大示意')]});
+const KUIP=[44*AU*Math.cos(2.6),44*AU*Math.sin(2.6),.6*AU],kuiO=ob({n:_t('古柏帶'),kind:'c',rc:[0,0,0],pos:()=>KUIP,R:42*AU,bR:7.2e4,fd:1.1e6,ring:[30,50],rank:5,vis:[5e11,3e15],info:[_t('海王星軌道外、距太陽約 30–50 AU 的冰質小天體帶，形狀像一個加厚的甜甜圈'),_t('依估計數量換算，直徑超過 100 公里的冰體彼此平均相距約 1 億公里；拉近看到的這顆以 100 公里繪製，遠看的光點只標示分布'),_t('已發現超過 3,000 個天體；估計直徑超過 100 公里的有 10 萬個以上'),_t('成員包括冥王星、妊神星、鳥神星；新視野號 2019 年飛掠了古柏帶天體阿羅科斯'),_t('被認為是許多短週期彗星的來源；更外側還有散射盤（鬩神星）與歐特雲')]});
+const ORTP=(()=>{const d=nrm([-.62,.52,.42]);return mul(d,2.2e4*AU)})(),ortO=ob({n:_t('歐特雲'),kind:'c',pos:()=>ORTP,R:2.1e13,bR:3.6e3,fd:5.5e4,rank:5,vis:[5e15,1e18],info:[_t('太陽系最外圍的冰質彗核雲（示意）'),_t('內緣推估距太陽約 2,000–5,000 AU，外緣約 10 萬 AU'),_t('依估計數量換算，彗核彼此平均相距 10 億公里以上；拉近看到的這顆以 5 公里繪製，遠看的光點只標示分布'),_t('尚未被直接觀測；估計有數千億到上兆顆冰質彗核')]});
 const astO=ob({n:_t('小行星帶'),kind:'c',rc:[0,0,0],pos:()=>[2.7*AU*Math.cos(.9),2.7*AU*Math.sin(.9),0],R:2.7*AU,fd:2.4e10,ring:[2.2,3.3],rank:5,vis:[3e10,4e13],info:[_t('位於火星與木星軌道之間，距太陽約 2.2–3.3 AU'),_t('已知超過 100 萬顆小行星，但全部加起來的質量只有月球的約 3%'),_t('最大的穀神星直徑約 940 公里，屬於矮行星；其次為灶神星、智神星'),_t('小行星之間平均相距上百萬公里，太空船可以安全穿越'),_t('畫面中的石塊把大小放大了，才看得出形狀')]});
 const earthO=PL[2].o;sunO.bk='sun';PL.forEach(p=>{p.o.bk=p.k});
 const moonO=ob({n:_t('月球'),kind:'c',pos:()=>ST.moon,R:MOON.R,rank:6,vis:[2e7,6e9],info:[_t('直徑 3,475 公里'),_t('平均距離 384,400 公里，光約 1.28 秒')]});
@@ -3847,7 +3847,7 @@ function flyTo(o,d,y1,p1,instant){if(y1===undefined){y1=yaw;p1=pitch}
  const a=fly?fly.cur:add(tgt.pos(),PAN),b=o.pos();panReset();const l1=Math.log10(d),dist=len(sub(a,b));const dy=((y1-yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
  document.body.classList.add('flying');fly={t0:performance.now(),dur:2800,a,o,l0:logd,l1,lm:Math.max(logd,l1,Math.log10(Math.max(dist*1.6,1))),y0:yaw,dy,p0:pitch,p1,cur:a};tgt=o}
 /* v58 對準：點開天體的說明時，鏡頭留在原地、轉向它並改成以它為中心。HOLD 讓標題維持在這個天體，直到拉遠 */
-let HOLD=null;const minR=o=>o.ph!=null?PHO[o.ph].half*LY*(XRS?1.6:1.03):o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:o.mdl?o.R*1.6:Math.max(o.R*(XRS?1.6:1.03),2e4);
+let HOLD=null;const minR=o=>o.bR?o.bR*1.6:o.ph!=null?PHO[o.ph].half*LY*(XRS?1.6:1.03):o.ring?SUNR*1.03:o===lgO||o===vsO||o===lanO?o.R*.02:o.mdl?o.R*1.6:Math.max(o.R*(XRS?1.6:1.03),2e4);
 function aimAt(o){const p=o.pos(),v=sub(eye,p),l=len(v),mn=minR(o);lockO=o;
  if(tgt===o&&!(fly&&fly.o!==o)){if(!fly&&!PAS)PANT=[0,0,0];HOLD={o,l:logd+1.6};showLock(o);return}
  if(!(l>mn*1.02)){flyTo(o,mn*1.4,yaw,pitch);HOLD={o,l:fly.l1+1.6};showLock(o);return}
@@ -3947,8 +3947,8 @@ function render(now){
  /* 立體的小行星與冰體 */rkMap(d,now);
  /* solar haze + particles */
  if(!SCH){spr(H_AST,AU,sunP,.2*fade(d,2e10,3e13),hzN);cloud(AST,ID,AU,sunP,(RIDE?.6:.6*(1-.72*RDSM(2e13,6e12,d)))*fade(d,RIDE?2e10:1.2e11,4e13)*(RIDE&&sel===astO||HOVO===astO||IMMSEL===astO?2.4:1));
- spr(H_KUI,AU,sunP,.28*fade(d,RIDE?3e10:6e11,1e16),hzN);cloud(KUI,ID,AU,sunP,(RIDE?.7:.7*(1-.6*RDSM(4e14,1e14,d)))*fade(d,RIDE?2e10:1e12,1e16)*(HOVO===kuiO||IMMSEL===kuiO||sel===kuiO?2.4:1))}
- spr(H_OORT,AU,sunP,.3*fade(d,2e14,5e17),hzN);cloud(OORT,ID,AU,sunP,(RIDE?.45:.45*(1-.72*RDSM(1.6e17,5e16,d)))*fade(d,3e14,5e17));
+ spr(H_KUI,AU,sunP,.28*fade(d,RIDE?3e10:6e11,1e16),hzN);cloud(KUI,ID,AU,sunP,.7*fade(d,RIDE?2e10:1e12,1e16)*(HOVO===kuiO||IMMSEL===kuiO||sel===kuiO?2.4:1),1.4,RIDE?40:2.2*DPR)}
+ spr(H_OORT,AU,sunP,.3*fade(d,2e14,5e17),hzN);cloud(OORT,ID,AU,sunP,.45*fade(d,3e14,5e17),1.4,RIDE?40:2.2*DPR);
  /* galaxies */
  if(DWON&&d>2e19&&d<2e22){const M=MVP(GR,KPC,GCP),tt=DWMyr();gl.useProgram(P_DW.p);gl.uniformMatrix4fv(P_DW.u.uMVP,false,M);gl.uniform1f(P_DW.u.uT,tt);gl.uniform1f(P_DW.u.uLine,1);gl.bindVertexArray(DWL.v);gl.drawArrays(gl.LINES,0,DWL.n);gl.uniform1f(P_DW.u.uLine,0);gl.uniform1f(P_DW.u.uPx,Math.max(1.5,Math.min(4,3e21/d)));gl.bindVertexArray(DWS.v);gl.drawArrays(gl.POINTS,0,DWS.n)}
  const gvOk=g=>g.gv&&g.gv.a.ok&&g.gv.d.ok;const EYE=eyeOf(V);
@@ -4864,7 +4864,7 @@ void main(){gl_Position=vec4(2.,2.,2.,1.);vN=vL=vW=vec3(0.);vF=0.;float h=fract(
 if(uSc>0.){c=(aI.xyz-uE)*uSc;float l=length(c);sz=min(uSz*l,uMx)*(.45+1.7*h*h*h);}
 else{vec3 q=fract(aI.xyz-uO)-.5;c=uB*q;sz=uSz*(.25+2.4*h5);float al=dot(c,uF),mn=.03+sz*1.9;vec3 of=c-uF*al;float ol=max(length(of),1e-5);if(ol<mn)c+=of/ol*(mn-ol)*uPu*(uNr>0.?smoothstep(.30,.10,abs(al)):1.);
 ed=1.-smoothstep(.36,.5,max(abs(q.x),max(abs(q.y),abs(q.z))));if(uMk>0){vec3 w=uE+c*uLU;float r=length(w),z=length(w.xy);ed*=uMk==1?smoothstep(2.05,2.25,z)*(1.-smoothstep(3.2,3.4,z))*(1.-smoothstep(.10,.28,abs(w.z))):uMk==3?smoothstep(28.,31.,z)*(1.-smoothstep(49.,53.,z))*(1.-smoothstep(4.,7.,abs(w.z))):smoothstep(1500.,3000.,r)*(1.-smoothstep(8e4,1.05e5,r));}c*=uL;sz*=uL*ed;}
-sz*=uA;float dl=length(c),px=sz/max(dl*uPx,1e-9),m=0.;if(uDt>0.){/* 太遠看不出形狀：畫成固定大小的光點，越遠越暗 */float d=dl/uL;m=dl*uPx*(1.5+1.5*h)*ed;vF=smoothstep(.75,.2,sz/max(m,1e-7))*(.30+.70*exp(-d*d*9.));vF=max(vF,step(sz,m*.5)*.05);}
+sz*=uA;float dl=length(c),px=sz/max(dl*uPx,1e-9),m=0.;if(uDt>0.){/* 太遠看不出形狀：畫成固定大小的光點，越遠越暗 */float d=dl/uL;m=dl*uPx*(1.5+1.5*h)*ed*uDt;vF=smoothstep(.75,.2,sz/max(m,1e-7))*(.30+.70*exp(-d*d*9.));vF=max(vF,step(sz,m*.5)*.05);}
 sz=max(sz,m);if(sz<=0.||(m<=0.&&px<.45))return;
 vec3 ax=normalize(vec3(sin(k*1.3),cos(k*.7),sin(k*2.1)+.2)),e=normalize(cross(ax,vec3(.3,.5,.8))),g=cross(ax,e);float an=k*3.+uT*(.10+.22*h),C=cos(an),S=sin(an);mat3 R=mat3(e*C+g*S,ax,g*C-e*S);
 vec3 n=normalize(aP),p=n*sh(n,k),N=n;if(px>3.){vec3 t=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))),b=cross(n,t);float s=.05;vec3 q=normalize(n+t*s),r=normalize(n+b*s);N=normalize(cross(q*sh(q,k)-p,r*sh(r,k)-p));if(dot(N,n)<0.)N=-N;}
@@ -4876,22 +4876,26 @@ void main(){vec3 N=normalize(vN);float h=.45;if(vS.y>5.){vec3 w=pow(abs(normaliz
 float l=max(dot(N,uSun),0.);vec3 E=normalize(-vW);float rim=pow(1.-max(dot(N,E),0.),3.);vec3 k=mix(uC1,uC2,clamp(.35+h*.75+.25*(vS.z-.5),0.,1.));vec3 c=k*(l*1.7+.07+uHd*(.25+.75*max(dot(N,normalize(E+vec3(0.,0.,.25))),0.)));
 if(uIce>.5){float s=pow(max(dot(N,normalize(uSun+E)),0.),40.);c+=vec3(.75,.9,1.)*(s*.9*l+rim*.22*(.35+l))+vec3(.02,.045,.075);}
 if(vF>0.)c=mix(c,mix(uC2,vec3(1.,.95,.88),.45)*(.35+2.6*vF),step(.02,vF));o=vec4(c,1.);}`);
-const RKC=[null,{a:[.20,.16,.13],b:[.62,.52,.42],ice:0},{a:[.26,.33,.42],b:[.86,.94,1],ice:1},{a:[.24,.30,.38],b:[.80,.90,1],ice:1}],RKQ=14.7;/* 古柏帶整圈＝小行星帶那一圈放大 14.7 倍 */
+const RKC=[null,{a:[.20,.16,.13],b:[.62,.52,.42],ice:0},{a:[.26,.33,.42],b:[.86,.94,1],ice:1},{a:[.24,.30,.38],b:[.80,.90,1],ice:1}];
 /* 細分八面體 */
 function rkTri(k){let t=[];for(const x of[1,-1])for(const y of[1,-1])for(const z of[1,-1]){const a=[x,0,0],b=[0,y,0],c=[0,0,z];t.push(x*y*z>0?[a,b,c]:[b,a,c])}for(;k--;)t=t.flatMap(([a,b,c])=>{const x=nrm(add(a,b)),y=nrm(add(b,c)),z=nrm(add(c,a));return[[a,x,z],[x,b,y],[z,y,c],[x,y,z]]});return new Float32Array(t.flat(2))}
 let RKG=null,RKT=-1e9,RKO=[0,0,0],RKP=0;
-function rkGeo(){if(RKG)return RKG;const hi=rkTri(LQ?2:3),lo=rkTri(LQ?1:2),V=(m,a)=>({v:vao([[0,m,3],[1,a,4,1]]),n:m.length/3,c:a.length/4}),r=()=>Math.random(),n1=LQ?380:900,n2=LQ?700:1700,ring=new Float32Array(n2*4),shl=new Float32Array(n2*4),cel=new Float32Array(n1*4).map(r);
- for(let i=0;i<n2;i++){const a=r()*2*Math.PI,q=2.12+1.16*r();ring.set([q*Math.cos(a),q*Math.sin(a),gs()*.05*q,r()],i*4);shl.set([...mul(nrm([gs(),gs(),gs()]),Math.exp(Math.log(3e3)+Math.log(32)*r()**.6)),r()],i*4)}
- return RKG={one:V(rkTri(LQ?3:4),new Float32Array([0,0,0,.09])),cel:V(hi,cel),ring:V(lo,ring),shl:V(lo,shl)}}
+function rkGeo(){if(RKG)return RKG;const hi=rkTri(LQ?2:3),lo=rkTri(LQ?1:2),V=(m,a)=>({v:vao([[0,m,3],[1,a,4,1]]),n:m.length/3,c:a.length/4}),r=()=>Math.random(),n1=LQ?380:900,n2=LQ?700:1700,ring=new Float32Array(n2*4),cel=new Float32Array(n1*4).map(r);
+ for(let i=0;i<n2;i++){const a=r()*2*Math.PI,q=2.12+1.16*r();ring.set([q*Math.cos(a),q*Math.sin(a),gs()*.05*q,r()],i*4)}
+ return RKG={one:V(rkTri(LQ?3:4),new Float32Array([0,0,0,.09])),cel:V(hi,cel),ring:V(lo,ring)}}
 function rkSet(u,c,PVm,sun,t){gl.uniformMatrix4fv(u.uPV,false,PVm);gl.uniform3fv(u.uSun,sun);gl.uniform3fv(u.uC1,c.a);gl.uniform3fv(u.uC2,c.b);gl.uniform1f(u.uIce,c.ice);gl.uniform1f(u.uHd,RIDE?.75:1.05);gl.uniform1f(u.uT,t);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,rdNzT().c);gl.uniform1i(u.uCr,0)}
-/* 星圖：不論拉多近都有一批石塊在鏡頭附近。兩種尺度的格子交替淡入淡出，縮放時一路從旁邊穿過 */
-function rkMap(d,now){if(RIDE||SCH||d>2e17||d<1e9)return;const re=len(eye)/AU,rt=len(sub(eye,[0,0,0]));let mk=0;if(d>3e13&&re>250||d>5e12&&re>1200)mk=2;else if(d<3e13)mk=1;if(mk)rkMap1(d,now,mk);if(d<8e14&&re<1200)rkMap1(d,now,3)}
-function rkMap1(d,now,mk){const e=mul(eye,1/AU),rz=Math.hypot(e[0],e[1]),near=mk===3?RDSM(9e12,2.4e12,d)*(rz+d/AU*2.5>28&&rz-d/AU*2.5<53&&Math.abs(e[2])<7+d/AU*2.5?1:0):mk===1?RDSM(6e11,1.6e11,d)*(Math.hypot(e[0],e[1])+d/AU*2.5>2&&Math.hypot(e[0],e[1])-d/AU*2.5<3.45&&Math.abs(e[2])<.3+d/AU*2.5?1:0):(sel===ortO?1:RDSM(2e13,6e13,d))*RDSM(1.2e17,5e16,d),far=mk===3?RDSM(7e14,2e14,d)*RDSM(4e11,1.8e12,d):mk===1?RDSM(2e13,8e12,d)*RDSM(3e10,1.2e11,d):RDSM(1.6e17,6e16,d)*RDSM(1e14,6e14,d);if(near<=.001&&far<=.001)return;
+/* 星圖：不論拉多近都有一批石塊在鏡頭附近（小行星帶）。古柏帶、歐特雲只有稀疏的小光點，間距不小於依估計數量換算的真實間距，再拉近就淡出。兩種尺度的格子交替淡入淡出，縮放時一路從旁邊穿過 */
+function rkMap(d,now){if(RIDE||SCH)return;for(const b of[kuiO,ortO])if(tgt===b||sel===b)rkOne(b,d,now);if(d>2e17||d<1e9)return;const re=len(eye)/AU;let mk=0;if(d>3e13&&re>250||re>1200)mk=2;else if(d<3e13)mk=1;if(mk)rkMap1(d,now,mk);if(d<8e14&&re<1200)rkMap1(d,now,3)}
+function rkGL(u,c,now){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.useProgram(P_BDY.p);rkSet(u,c,PV,nrm(mul(eye,-1)),now/1e3%1e4);gl.uniform1f(u.uPx,1/(focal||1));gl.uniform3fv(u.uF,CAM.f);gl.uniform1f(u.uPu,1);gl.uniform1f(u.uNr,1);gl.uniformMatrix3fv(u.uB,false,new Float32Array([1,0,0,0,1,0,0,0,1]))}
+/* 造訪古柏帶、歐特雲：一顆真實大小的冰體，四周是空的；太遠時只剩一個小光點 */
+function rkOne(b,d,now){const e=sub(eye,b.pos()),l=len(e);if(l>3e11)return;if(!P_BDY.rdy){if(P_BDY.warm)P_BDY.warm();P_BDY.rdy=1}const G=rkGeo(),u=P_BDY.u;rkGL(u,RKC[b===kuiO?3:2],now);gl.uniform1f(u.uDt,.5*DPR);gl.uniform1f(u.uL,1);gl.uniform1f(u.uSc,1/d);gl.uniform1i(u.uMk,0);gl.uniform3fv(u.uE,e);gl.uniform1f(u.uSz,1);gl.uniform1f(u.uMx,b.bR/d);gl.uniform1f(u.uA,1);gl.bindVertexArray(G.one.v);gl.drawArraysInstanced(gl.TRIANGLES,0,G.one.n,1);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false)}
+function rkMap1(d,now,mk){const e=mul(eye,1/AU),rz=Math.hypot(e[0],e[1]),ic=mk>1,near=mk===3?RDSM(9e12,2.4e12,d)*RDSM(3e10,1.5e11,d)*(rz+d/AU*2.5>28&&rz-d/AU*2.5<53&&Math.abs(e[2])<7+d/AU*2.5?1:0):mk===1?RDSM(6e11,1.6e11,d)*(Math.hypot(e[0],e[1])+d/AU*2.5>2&&Math.hypot(e[0],e[1])-d/AU*2.5<3.45&&Math.abs(e[2])<.3+d/AU*2.5?1:0):RDSM(1e12,5e12,d)*RDSM(1.2e17,5e16,d),far=ic?0:RDSM(2e13,8e12,d)*RDSM(3e10,1.2e11,d);if(near<=.001&&far<=.001)return;
  if(!P_BDY.rdy){if(P_BDY.warm)P_BDY.warm();P_BDY.rdy=1}const G=rkGeo(),u=P_BDY.u,c=RKC[mk],dt=RCLK(now,RKP,.1);if(dt>0){RKP=now;RKT=now;if(!RDCALM&&!paused)RKO=add(RKO,mul(CAM.f,d*.035*dt))}
- gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.useProgram(P_BDY.p);rkSet(u,c,PV,nrm(mul(eye,-1)),now/1e3%1e4);const px=1/(focal||1);gl.uniform1f(u.uPx,px);gl.uniform1f(u.uDt,0);gl.uniform3fv(u.uE,e);gl.uniform3fv(u.uF,CAM.f);gl.uniform1f(u.uPu,1);gl.uniform1f(u.uNr,1);gl.uniformMatrix3fv(u.uB,false,new Float32Array([1,0,0,0,1,0,0,0,1]));
- if(near>.001){const x=Math.log2(d*1.7),k0=Math.floor(x),f=x-k0;gl.uniform1f(u.uSc,0);gl.uniform1i(u.uMk,mk);gl.uniform1f(u.uSz,mk===1?.0125:mk===3?.0115:.0105);gl.bindVertexArray(G.cel.v);for(let j=0;j<2;j++){const L=2**(k0+j),A=near*RDSM(0,1,j?f:1-f);if(A<.01)continue;const o=add(eye,RKO);gl.uniform3fv(u.uO,o.map((v,i)=>{const w=v/L+j*.37+i*.11;return w-Math.floor(w)}));gl.uniform1f(u.uL,L/d);gl.uniform1f(u.uLU,L/AU);gl.uniform1f(u.uA,A);gl.drawArraysInstanced(gl.TRIANGLES,0,G.cel.n,LQ?G.cel.c*.8|0:G.cel.c)}}
- if(far>.001){const g=mk===2?G.shl:G.ring,m3=mk===3?RKQ:1;gl.uniform1f(u.uSc,AU*m3/d);if(m3>1)gl.uniform3fv(u.uE,mul(e,1/m3));gl.uniform1i(u.uMk,0);gl.uniform1f(u.uSz,4.6*DPR*px);gl.uniform1f(u.uMx,(mk===1?.030:mk===3?.44:1300)*AU/d);gl.uniform1f(u.uA,far);gl.bindVertexArray(g.v);gl.drawArraysInstanced(gl.TRIANGLES,0,g.n,g.c)}
-/* 造訪時：鏡頭繞著一顆看得清楚的小行星或冰體轉 */const to=mk===1?astO:mk===3?kuiO:ortO;if(sel===to){const R=Math.min(to.fd*.17,d*.3)*RDSM(to.fd*25,to.fd*5,d);if(R>0){gl.uniform1f(u.uSc,1/d);gl.uniform1i(u.uMk,0);gl.uniform3fv(u.uE,sub(eye,to.pos()));gl.uniform1f(u.uSz,1);gl.uniform1f(u.uMx,R/d);gl.uniform1f(u.uA,1);gl.bindVertexArray(G.one.v);gl.drawArraysInstanced(gl.TRIANGLES,0,G.one.n,1)}}
+ rkGL(u,c,now);const px=1/(focal||1);gl.uniform1f(u.uDt,ic?.4*DPR:0);gl.uniform3fv(u.uE,e);
+ if(near>.001){const x=Math.log2(d*1.7),k0=Math.floor(x),f=x-k0;gl.uniform1f(u.uSc,0);gl.uniform1i(u.uMk,mk);gl.uniform1f(u.uSz,ic?1e-5:.0125);gl.bindVertexArray(G.cel.v);for(let j=0;j<2;j++){const L=2**(k0+j),A=near*RDSM(0,1,j?f:1-f);if(A<.01)continue;const o=add(eye,RKO);gl.uniform3fv(u.uO,o.map((v,i)=>{const w=v/L+j*.37+i*.11;return w-Math.floor(w)}));gl.uniform1f(u.uL,L/d);gl.uniform1f(u.uLU,L/AU);gl.uniform1f(u.uA,A);gl.drawArraysInstanced(gl.TRIANGLES,0,G.cel.n,ic?48:LQ?G.cel.c*.8|0:G.cel.c)}}
+ if(far>.001){const g=G.ring;gl.uniform1f(u.uSc,AU/d);gl.uniform1i(u.uMk,0);gl.uniform1f(u.uSz,4.6*DPR*px);gl.uniform1f(u.uMx,.030*AU/d);gl.uniform1f(u.uA,far);gl.bindVertexArray(g.v);gl.drawArraysInstanced(gl.TRIANGLES,0,g.n,g.c)}
+/* 造訪時：鏡頭繞著一顆看得清楚的小行星轉 */const to=astO;if(mk===1&&sel===to){const R=Math.min(to.fd*.17,d*.3)*RDSM(to.fd*25,to.fd*5,d);if(R>0){gl.uniform1f(u.uSc,1/d);gl.uniform1i(u.uMk,0);gl.uniform3fv(u.uE,sub(eye,to.pos()));gl.uniform1f(u.uSz,1);gl.uniform1f(u.uMx,R/d);gl.uniform1f(u.uA,1);gl.bindVertexArray(G.one.v);gl.drawArraysInstanced(gl.TRIANGLES,0,G.one.n,1)}}
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false)}
 const RCLK=(now,p,m)=>now-p<4?0:Math.min(m,(now-p)/1e3);
 const P_FLS=lazy(FSV,`in vec2 vU;uniform vec4 uC;uniform float uV;out vec4 o;void main(){float r=dot(vU-.5,vU-.5);o=vec4(uC.rgb*uC.a*(1.+uV*r*2.),1.);}`);
@@ -5705,7 +5709,7 @@ function rdPick(k){rdWarpTo(RDS.findIndex(z=>RDXT[k]?z.id===k:z.pl===k||z.cl===k
 const RDN=12,rdNx=()=>{const q=RIDE;if(q.tgt!=null)return q.tgt;if(q.i===RDV)return((q.ret??0)+1)%RDN;if(q.i===4)return RDKI;if(q.i===RDKI)return RDOI;if(q.i===RDOI)return 5;if(q.i>=RDN)return q.i<RDS.length-1&&q.i+1<RDOI?q.i+1:((q.ret??0)+1)%RDN;return(q.i+1)%RDN};
 RDPK.forEach((k,j)=>{const P=rdPlo(k),sc={ea:'earth',me:'inner',ve:'inner',ma:'inner'}[k]||'solar';RDS.push({id:sc,pl:k,n:P.n,s:_t('直接墜入大氣').replace(/.*/,m=>k==='me'?_t('直接飛向地表'):RDPD[k].g?m:_t('墜入沒有地面的行星')),o:()=>P.k==='ea'?earthO:P.o,U:P.R,fu:RDSP[k]||k==='sa'?1:0,fr:RDSP[k]||k==='sa'?()=>rdFr(mul(RIDE.c,-1),P.B[2]):rdSunward,...(()=>{if(RDSP[k]){/* 一路看著風暴飛近，從它的邊緣落下 */const A=rdArc(3.2,1.072,46,19,.30,-.22,0,.9),z=RDSZ(k);A.L=A.L.map(()=>mul(z,.99));return A}const A=rdArc(3.4,1.09,78,34,.95,.30,-30,.9);A.P.forEach((p,i)=>{A.L[i]=RDM3([0,0,0],mul(rdArc(1,1,78-44*i/7-24,0,.2,.2,0,1,2).P[0],.55),i/7)});return A})(),dur:7,key:[1,.95,.86],amb:RDPD[k].mie.slice(0,3).map(x=>x*.22),tx:()=>{rdWarm(k)}});if(k==='ea')RDS[RDS.length-1].fr=()=>(rdNight(),rdEaFr())});
 
-const RDORT=ORTP,RDOI=RDS.length;{const b=RDS.find(z=>z.id==='inner');RDS.push({...b,id:'oort',n:_t('歐特雲'),s:_t('冰體彼此相距數千萬公里，大小為放大示意'),c:()=>RDORT,U:3e10,fr:()=>rdFr(mul(RDORT,-1),[0,0,1]),D:5e11,lit:1,rk:{L:4.8e11,s:.0085,n:1000,f:1,sp:1,m:250,ice:1,a:[.26,.33,.42],b:[.86,.94,1]},key:[.62,.78,1],amb:[.16,.20,.28]})}
+const RDORT=ORTP,RDOI=RDS.length;{const b=RDS.find(z=>z.id==='inner');RDS.push({...b,id:'oort',n:_t('歐特雲'),s:_t('冰體實際相距 10 億公里以上，大小與間距為示意'),c:()=>RDORT,U:3e10,fr:()=>rdFr(mul(RDORT,-1),[0,0,1]),D:5e11,lit:1,rk:{L:4.8e11,s:.0085,n:1000,f:1,sp:1,m:250,ice:1,a:[.26,.33,.42],b:[.86,.94,1]},key:[.62,.78,1],amb:[.16,.20,.28]})}
 const RDKP=KUIP,RDKI=RDS.length;{const b=RDS[RDOI];RDS.push({...b,id:'kuiper',n:_t('古柏帶'),s:_t('海王星軌道外的冰質天體，大小為放大示意'),c:()=>RDKP,U:4e9,D:6e10,rk:{...b.rk,L:6e10}})}
 const rdCR=(K,x)=>{const n=K.length-1,k=RDCL(x,0,1)*n,i=Math.min(n-1,k|0),t=k-i,a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(n,i+2)],o=[0,0,0];for(let j=0;j<3;j++)o[j]=.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);return o};
 function rdEnter(i){const S=rdStop(i),q=RIDE;q.go=q.go0=q.gf=null;q.hs=null;q.i=i;q.dv=null;q.gp=null;q.sa=0;q.tg=null;if(q.tgt===i)q.tgt=null;q.S=S;q.sv=S.sol?SOL.find(z=>z.k===S.sol):null;q.U=q.sv?q.sv.hw*LY:S.U;q.cf=q.sv?()=>q.sv.p:S.c||(()=>S.o().pos());q.c=q.cf();q.B=q.sv?q.sv.B:S.fr();rdSpin(S);q.T=0;q.man=0;q.ap=0;q.co=0;q.mo=!NAR&&!S.end&&(q.uw===2||q.uw&&!S.pl&&S.id!=='sgra')?1:0;q.up0=null;q.bh=null;q.capT=performance.now();rdPre(rdNx());rdCap(S);q.lfo=null;q.nd=NAR?q.ndn:0;ASEL=NAR&&S.arm!=null?S.arm:-1}
