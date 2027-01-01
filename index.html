@@ -2681,7 +2681,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='129',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='130',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'')+'<br><span style="font-size:11px;opacity:.7">'+(function(){try{var n=performance.getEntriesByType('navigation')[0]||{},st=window.__STAGE?'S':window.__PAST?'P':'-';return 'd'+Math.round(performance.now()/1e3)+' r'+document.readyState.charAt(0)+' m'+st+' b'+Math.round((n.encodedBodySize||0)/1024)+'k/'+Math.round((n.decodedBodySize||0)/1024)+'k t'+Math.round(n.responseEnd||0)+' '+(navigator.deviceMemory||'')+'/'+(navigator.hardwareConcurrency||'')+' '+screen.width+'x'+screen.height+' '+(location.host||'')}catch(x){return ''}})()+'</span>';
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -3204,27 +3204,27 @@ vec3 vq(vec3 P){vec3 q=(P-D0)/(D1-D0);return vec3(q.x,1.-q.y,1.-q.z);}
 float den(vec3 q){return textureLod(uV,q,1.).r;}
 void main(){vec3 rd=normalize(vP-uCam);vec3 iv=1./(rd+vec3(1e-7));vec3 t0=(-uBh-uCam)*iv,t1=(uBh-uCam)*iv;vec3 tn=min(t0,t1),tf=max(t0,t1);
 float a=max(max(max(tn.x,tn.y),tn.z),0.),b=min(min(tf.x,tf.y),tf.z);if(b<=a)discard;if(abs(length(vP-uCam)-b)>b*.002)discard;
-float k=130./float(uN),big=.05*k,sml=.0085*k,t=a+big*fract(h12(gl_FragCoord.xy)+uFr*.618),Tr=1.;vec3 acc=vec3(0.);float ff=smoothstep(.72,.97,rd.z<0.?-rd.z:0.);
+float k=130./float(uN),big=.05*k,sml=.0085*k,t=a+big*fract(h12(gl_FragCoord.xy)+uFr*.618),Tr=1.;vec3 acc=vec3(0.);float ff=smoothstep(.72,.97,rd.z<0.?-rd.z:0.),th=-9.;
 for(int i=0;i<200;i++){if(i>=uN||t>b||Tr<.012)break;vec3 P=uCam+rd*t;vec3 q=vq(P);vec3 e3=min(q,1.-q);float ins=min(e3.x,min(e3.y,e3.z));
  float hl=0.,d=0.,li=.62;if(ins>0.){hl=textureLod(uV,q,3.).r;}
  float ds=hl>.012?sml:big;
  vec3 nz=vec3(textureLod(uNz,P*.23+.13,0.).r,textureLod(uNz,P*.61,0.).r,textureLod(uNz,P*1.9+.4,0.).r);
  float nr=smoothstep(.015,.11,t);
- if(hl>.012){vec3 w=(vec3(nz.z,textureLod(uNz,P.yzx*1.6,0.).r,textureLod(uNz,P.zxy*1.6+.3,0.).r)-.5);float n2=textureLod(uNz,P*vec3(4.2,2.3,4.2),0.).r;vec2 v=textureLod(uV,q+w*vec3(.022,.011,.022),0.).rg;d=smoothstep(.22,.8,v.r+(n2-.5)*.62)*nr;li=v.g;
-  if(d>.01){vec2 uv=vec2(P.x*.5+.5,.5-P.y*.95880*.5);vec3 ax=textureLod(uAx,uv,0.).rgb;float xc=ax.r,zc=ax.g*.95833-.47917,hw=ax.b*.13281;
+ if(hl>.012){vec3 w=(vec3(nz.z,textureLod(uNz,P.yzx*1.6,0.).r,textureLod(uNz,P.zxy*1.6+.3,0.).r)-.5);float n2=textureLod(uNz,P*vec3(4.2,2.3,4.2),0.).r,n3=textureLod(uNz,P*vec3(13.,5.2,13.)+w*.5,0.).r,lg=fract(P.y*5.1+nz.y*2.3+w.x*.5),ld=(smoothstep(0.,.82,lg)*smoothstep(1.,.90,lg)-.45)*(1.-ff*.8)*smoothstep(-1.02,-.75,P.y);vec2 v=textureLod(uV,q+w*vec3(.022,.011,.022),0.).rg;d=smoothstep(.36,.66,v.r+(n2-.5)*.50*(1.-.55*ff)+(n3-.5)*.46*(1.-.5*ff)+ld*.13)*smoothstep(.14,.34,v.r)*nr;d=max(d,smoothstep(.16,.46,v.r+(n2-.5)*.22)*.42*nr);li=v.g;
+  if(d>.01){if(t-th>.16)th=t;vec3 Ps=uCam+rd*mix(t,th,.94);vec2 uv=vec2(Ps.x*.5+.5,.5-Ps.y*.95880*.5);vec3 ax=textureLod(uAx,uv,0.).rgb;float xc=ax.r,zc=ax.g*.95833-.47917,hw=ax.b*.13281;
    float gx=abs(den(q+vec3(.012,0,0))-den(q-vec3(.012,0,0))),gz=abs(den(q+vec3(0,0,.014))-den(q-vec3(0,0,.014))),gy=abs(den(q+vec3(0,.008,0))-den(q-vec3(0,.008,0)));
    float ws=smoothstep(.35,.75,(gx+gy*.6)/(gx+gz+gy*.6+.02))*(1.-ff);
-   vec2 us=vec2(xc+clamp((P.z-zc)*.42,-hw*.85,hw*.85),uv.y+(nz.y-.5)*.03);
+   vec2 us=vec2(xc+clamp((Ps.z-zc)*.42,-hw*.85,hw*.85),uv.y+(nz.y-.5)*.03);
    float lm=clamp(log2(uPx*t),0.,5.);vec3 c=mix(textureLod(uTex,uv,lm).rgb,textureLod(uTex,us,lm).rgb,ws);
-   c=pow(c,vec3(1.75))*vec3(1.75,1.5,1.35);float L=mix(.07+2.7*li*li*li+.45*li,.45+.95*li,ff*.85);c*=L*mix(.25+1.5*n2*(.4+1.2*w.x+.6),1.,ff*.55)*mix(.22,1.,smoothstep(-1.,-.45,P.y));
-   c+=vec3(1.,.60,.40)*smoothstep(.42,.95,li)*.34*(1.-ff*.6);
-   float al=1.-exp(-d*62.*ds);acc+=Tr*c*al;Tr*=1.-al;}
+   c=pow(c,vec3(1.72))*vec3(2.10,1.42,1.02);float L=mix(.07+2.7*li*li*li+.45*li,.45+.95*li,ff*.85);c*=L*mix((.30+1.4*n2*(1.+1.2*w.x))*(.12+1.75*n3),.25+1.5*n3,ff*.6)*(1.+ld*.9)*mix(.22,1.,smoothstep(-1.,-.45,P.y));
+   float rm=(1.-smoothstep(.15,.95,d))*smoothstep(.34,.80,li);c+=vec3(1.,.58,.14)*(rm*.85*(.5+n3)+smoothstep(.20,.45,ld)*smoothstep(.30,.75,li)*.55*(1.-ff))+vec3(1.,.56,.30)*smoothstep(.45,.95,li)*.16*(1.-ff*.6);
+   float al=1.-exp(-d*95.*ds);acc+=Tr*c*al;Tr*=1.-al;}
  }
  {vec2 r2=P.xy/uBh.xy;float zz=P.z/uBh.z;float rr=length(vec3(r2.x,r2.y,zz));float env=smoothstep(.98,.18,rr+(nz.x-.5)*1.5+(nz.y-.5)*.5)*smoothstep(1.,.72,rr);
   if(env>0.){float n=nz.x*.45+nz.y*.38+nz.z*.17;float g=env*pow(smoothstep(.30,.74,n),1.6)*1.35*(1.-d)*(1.-.75*min(1.,hl*2.2));
-   vec3 gc=textureLod(uGa,vec2(P.x*.5+.5,.5-P.y*.95880*.5),0.).rgb;gc=pow(gc,vec3(1.35));gc=gc*vec3(.8,1.12,1.25)*(.45+.95*li);
+   vec3 gc=textureLod(uGa,vec2(P.x*.5+.5,.5-P.y*.95880*.5),0.).rgb;gc=pow(gc,vec3(1.35));gc=gc*vec3(.55,1.10,1.38)*(.50+1.0*li);
    float gs=min(ds,.05*k);acc+=Tr*gc*g*mix(1.7,3.3,smoothstep(.0,-.35,dot(P,-rd)))*gs*nr;Tr*=exp(-g*.2*gs);}
-  if(hl>.012&&ins>0.){float ha=hl*(1.-d)*smoothstep(.30,.75,li);acc+=Tr*(vec3(.62,.95,1.)*ha*2.6+vec3(1.,.70,.48)*ha*ha*16.)*ds*nr;}}
+  if(hl>.012&&ins>0.){float ha=hl*(1.-d)*smoothstep(.30,.75,li);acc+=Tr*(vec3(.40,.85,1.)*ha*1.5+vec3(1.,.64,.20)*ha*ha*13.)*ds*nr;}}
  t+=ds;}
 Tr=max(0.,(Tr-.035)/.965);o=vec4(acc*uA,(1.-Tr)*uA);}`);
 /* 獵戶座大星雲：和創生之柱同一種做法，真正的立體資料（圖 sol_ori_d*＝氣體塵埃密度、sol_ori_i*＝四合星與 M43 的受光），顏色取自去星的哈伯照片 */
@@ -3281,7 +3281,7 @@ function oriNeed(){const T=ORI.t,K=['d0','d1','i0','i1'];if(ORI.v)return true;if
 function oriDraw(sv,M,cm,a,px,nr){const v=P_ORI.u;gl.useProgram(P_ORI.p);const b=(i,k,t,n)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(k,t);gl.uniform1i(n,i)};b(4,gl.TEXTURE_3D,ORI.nz,v.uNz);b(3,gl.TEXTURE_3D,ORI.v,v.uV);b(0,gl.TEXTURE_2D,sv.t,v.uTex);
  gl.uniform1i(v.uN,XRV?(LQ?50:70):LQ?(nr?56:68):WEAK?(nr?72:84):px>300?110:80);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1.04,1.04,.52]);gl.uniform1f(v.uA,a*Math.min(1,(performance.now()-ORI.t0)/700+.02));gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uPx,768/Math.max(1,sv.fpx))}
 function pilDraw(sv,M,cm,a,px,nr){const v=P_PIL.u;gl.useProgram(P_PIL.p);const b=(i,k,t,n)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(k,t);gl.uniform1i(n,i)};b(4,gl.TEXTURE_3D,PIL.nz,v.uNz);b(3,gl.TEXTURE_3D,PIL.v,v.uV);b(2,gl.TEXTURE_2D,PIL.t.ax,v.uAx);b(1,gl.TEXTURE_2D,PIL.t.g,v.uGa);b(0,gl.TEXTURE_2D,sv.t,v.uTex);
- gl.uniform1i(v.uN,XRV?(LQ?56:80):LQ?(nr?64:78):WEAK?(nr?84:100):px>300?130:90);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1.38,1.42,1.2]);gl.uniform1f(v.uA,a*Math.min(1,(performance.now()-PIL.t0)/700+.02));gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uPx,678/Math.max(1,sv.fpx))}
+ gl.uniform1i(v.uN,XRV?(LQ?56:80):LQ?(nr?64:78):WEAK?(nr?84:100):px>300?130:90);gl.uniformMatrix4fv(v.uMVP,false,M);gl.uniform3fv(v.uCam,cm);gl.uniform3fv(v.uBh,[1.38,1.42,1.2]);gl.uniform1f(v.uA,a*Math.min(1,(performance.now()-PIL.t0)/700+.02));gl.uniform1f(v.uFr,(VFR++)%64);gl.uniform1f(v.uPx,982/Math.max(1,sv.fpx))}
 /* 照片星雲的立體資料（nv）：nv_X_d＝濃度、nv_X_c＝顏色與受光，各 120 層，載入時在顯示卡上疊成 3D 貼圖；正面看時細節取自照片 nv_X */
 const P_NVB=lazy(FSV,`in vec2 vU;uniform sampler2D uD,uC;uniform vec2 uO;out vec4 o;void main(){vec2 q=uO+clamp(vU,.003,.997)/11.;o=vec4(textureLod(uC,q,0.).rgb,textureLod(uD,q,0.).r);}`);
 const P_NEV=lazy(`layout(location=0) in vec3 aP;uniform mat4 uMVP;uniform vec3 uBh;out vec3 vP;void main(){vP=aP*uBh;gl_Position=uMVP*vec4(vP,1.);}`,
@@ -4479,19 +4479,24 @@ function openStar(i,goFly){const st=STARS[i],x=SDET[st.n]||{rows:[],secs:[]};
 $('#pvS').addEventListener('click',e=>{if(e.target.closest('[data-demo]')&&VIEW&&VIEW.demo){VIEW.demo();return}const ab=e.target.closest('[data-arm]');if(ab){openArm(+ab.dataset.arm);return}const zb=e.target.closest('[data-zod]');if(zb){openZod(+zb.dataset.zod);return}const zt=e.target.closest('[data-zturn]');if(zt){zodTurn(+zt.dataset.zturn);return}const f=e.target.closest('[data-sfly]');if(f){flyStar(STARS[+f.dataset.sfly]);return}const b=e.target.closest('[data-si]');if(b)openStar(+b.dataset.si,true)});
 /* ---------- v72 賞析星圖：緩慢飛近、從中穿越，穿過後淡出回到正面再來一次 ----------
    視距 logd 固定，改移動 PAN：眼睛＝天體中心＋視線方向×z，z 由正到負就是從正面穿到背後；拖曳仍以天體為軸 */
+/* 創生之柱的開場鏡頭：[欄位,變化量,開始秒,歷時]，變化重疊相接，中途不停頓 */
+const PILK=[[0,-.34,1,6],[1,-.22,1,6],[2,-2.35,1,6],[3,.16,1,7],[1,.80,6,12],[3,-.42,7,12],[0,.34,16.5,8.5],[1,-.58,16.5,8.5],[2,2.35,16.5,8.5],[3,.26,16.5,9]],PILT=25.5;
+function pilCam(P,dt){if(P.i==null){P.i=0;P.v0=[0,0,0,0]}const a=P.i+=dt,v=[0,0,0,0];for(const[j,d,t,l]of PILK){const q=Math.max(0,Math.min(1,(a-t)/l));v[j]+=d*q*q*q*(q*(6*q-15)+10)}
+ const e=v.map((x,j)=>x-P.v0[j]);P.v0=v;P.off=add(P.off,add(mul(P.ph.B[0],e[0]*P.S),mul(P.ph.B[1],e[1]*P.S)));P.z+=e[2]*P.S;yaw+=e[3];yawT+=e[3]}
 function passTick(dt){const ph=tgt&&tgt.ph!=null?PHO[tgt.ph]:null;if(!ph||fly||TOUR||RIDE||DIVE||SCH){PAS=null;return}
  const S=ph.half*LY,d=10**logd;let P=PAS;
  if(!P){if(d>S*5.9)return;P=PAS={ph,S,z:d,z0:Math.max(2.5*S,Math.min(3.4*S,d)),y:yaw,p:pitch,off:[...PANT],last:[...PANT],q:0,w:1.2,k:0,f:1,s:0,sw:0,pause:0,end:0,sv:SOL.find(v=>v.ph===tgt.ph)}}
  {const g=sub(PANT,P.last);if(g[0]||g[1]||g[2])P.off=add(P.off,mul(g,Math.min(1,(Math.abs(P.z)+.3*S)/d)))}
  const dq=zt-logd;zt=logd;if(dq){P.q+=dq;if(dq>.002)PASA=0;else if(dq<-.002){PASA=1;if(P.pause){P.pause=0;toast(_t('繼續飛近'),1200)}}}
  const e=P.q*(1-Math.exp(-dt*5.5));P.q-=e;P.z+=e*2.3026*(Math.abs(P.z)+.45*S);
- const on=PASA&&!P.pause&&!NAR&&!P.end&&!$('#lb').classList.contains('open');if(on)P.w-=dt;
- P.k+=((on&&P.w<=0?1:0)-P.k)*Math.min(1,dt*1.1);if(P.k<1e-3&&!on)P.k=0;P.z-=P.k*.0325*(Math.abs(P.z)+.5*S)*dt*(P.sv&&P.sv.k==='pil'&&P.z<.45*S?2.4:1);
- if(P.k>.5&&!window.__pasT){window.__pasT=1;toast(_t('正緩慢飛近並穿越，點一下畫面可暫停'),4500)}
+ const on=PASA&&!P.pause&&!NAR&&!P.end&&!$('#lb').classList.contains('open');let ci=P.sv&&P.sv.k==='pil'&&!RDCALM&&!((P.i||0)>=PILT);
+ if(ci&&(Math.abs(dq)>.002||Math.abs(P.q)>.02)){P.i=PILT;ci=false;P.dc=1}if(ci&&on)pilCam(P,dt);if(P.dc&&P.k>.1)P.off=mul(P.off,Math.exp(-dt*.35));if(on&&!ci)P.w-=dt;
+ P.k+=((on&&!ci&&P.w<=0?1:0)-P.k)*Math.min(1,dt*1.1);if(P.k<1e-3&&!on)P.k=0;P.z-=P.k*.0325*(Math.abs(P.z)+.5*S)*dt*(P.sv&&P.sv.k==='pil'&&P.z<.45*S?2.4:1);
+ if((P.k>.5||P.i>1)&&!window.__pasT){window.__pasT=1;toast(_t('正緩慢飛近並穿越，點一下畫面可暫停'),4500)}
  if(!RDCALM){P.s+=dt*P.k;const w=.1*Math.sin(P.s*.085);yaw+=w-P.sw;yawT+=w-P.sw;P.sw=w}
  const c=add(P.off,mul(camDir(),P.z)),b=[0,1,2].map(i=>Math.abs(dot(ph.B[i],c))/S),pl=P.sv&&P.sv.k==='pil',out=Math.max(b[0]-1,b[1]-1/ph.asp,b[2]-(pl?.02:P.sv?P.sv.dz:1.2));
  if(P.z<0&&out>.06&&(on||P.q<-1e-3))P.end=1;
- if(P.end){P.f=Math.max(0,P.f-dt/1.4);if(!P.f){P.end=0;P.z=P.z0;P.off=[0,0,0];P.q=0;P.w=2;P.k=P.s=P.sw=0;yaw=yawT=P.y;pitch=pitchT=P.p;vel=[0,0];if(FBS)FBS.fresh=1}}else P.f=Math.min(1,P.f+dt/1.8);
+ if(P.end){P.f=Math.max(0,P.f-dt/1.4);if(!P.f){P.end=0;P.z=P.z0;P.off=[0,0,0];P.q=0;P.w=2;P.k=P.s=P.sw=0;P.i=null;P.dc=0;yaw=yawT=P.y;pitch=pitchT=P.p;vel=[0,0];if(FBS)FBS.fresh=1}}else P.f=Math.min(1,P.f+dt/1.8);
  if(P.z>6*S){logd=zt=Math.log10(P.z);PAN=PANT=P.off;PAS=null;return}
  PAN=PANT=P.last=add(P.off,mul(camDir(),P.z-d))}
 function passTap(){const P=PAS;if(!PASA||P.pause){PASA=1;P.pause=0;P.w=0;toast(_t('繼續飛近'),1500)}else{P.pause=1;toast(_t('已暫停，再點一下繼續'),2200)}}
