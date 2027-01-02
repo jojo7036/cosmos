@@ -4,6 +4,7 @@
 1. 行星、太陽、月球貼圖（img/t_*.jpg）
    來源：Solar System Scope（https://www.solarsystemscope.com/textures/）
    授權：CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），原圖檔未修改。
+   太陽表面（img/sun2.webp、img/sun4.webp）與地球雲層（img/clouds2.webp、img/clouds4.webp）為本專案以程式產生的示意圖，不含第三方素材。
 
 2. 銀河系示意圖（img/gal_mw.*）
    NASA/JPL-Caltech/R. Hurt (SSC/Caltech)，Spitzer ssc2008-10，公有領域（依 JPL Image Use Policy）。
