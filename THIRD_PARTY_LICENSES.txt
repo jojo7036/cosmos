@@ -50,6 +50,12 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
    授權：CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/）。
    這 163 筆距離資料依同一授權提供；原始量測來自 ESA 依巴谷（Hipparcos）衛星視差。
 
+5b. 恆星星表（img/stars_a.webp、img/stars_b.webp，以及 index.html 內亮星的位置、距離、星等）
+   依 HYG 星表 v4.1（David Nash / astronexus，https://github.com/astronexus/HYG-Database），約 10.9 萬顆，
+   只保留位置、距離、絕對星等與 B−V 顏色指數並壓縮成圖檔，屬改作；
+   授權：CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/），這兩個資料檔依同一授權提供。
+   HYG 彙整自依巴谷（Hipparcos，ESA 1997）、耶魯亮星星表第 5 版與格利澤近距恆星星表第 3 版。未使用 Gaia 資料（Gaia 為 CC BY-NC 3.0 IGO，商業使用須另外申請）。
+
 6. 字型 Noto Sans TC（fonts/NotoSansTC-VF.woff2，為原字型的子集）
    授權：SIL Open Font License 1.1，全文見 fonts/OFL.txt。
 
