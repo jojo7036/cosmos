@@ -2681,7 +2681,7 @@ if(EN){document.documentElement.lang='en';document.documentElement.classList.add
 while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'||!n.data.trim())continue;t=f(n.data);if(t!==null)n.data=t}else for(i=0;i<n.attributes.length;i++){a=n.attributes[i];t=f(a.value);if(t!==null)a.value=t}}})()}
 /* 切換語言：記住選擇，重新載入並留在目前的尺度 */
 function setLang(v){try{localStorage.setItem('czLang',v)}catch(e){}var q=new URLSearchParams(location.search);q.set('lang',v);location.href=location.pathname+'?'+q+(window.__lvHash?window.__lvHash():location.hash)}</script>
-<script>var APPV='130',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
+<script>var APPV='131',AVQ='?v='+APPV;(function(){var E=[];window.__BE=E;window.addEventListener('error',function(e){E.push(e.message||String(e))});
 setTimeout(function chk(){var b=document.getElementById('boot');if(!b)return;var g=_t('否');try{var c=document.createElement('canvas');g=c.getContext('webgl2')?_t('是'):_t('否')}catch(x){}
 var ua=navigator.userAgent.match(/(Edg|Chrome|Firefox|Version)\/[\d.]+/g);var t=_t('仍在載入。若超過 30 秒，請截圖此畫面給開發者。<br>')+(window.__STAGE?_t('目前步驟：')+window.__STAGE+'<br>':'')+_t('支援 3D（WebGL2）：')+g+_t('　瀏覽器：')+(ua?ua.join(' '):navigator.userAgent.slice(0,60))+(E.length?_t('<br>錯誤：')+E.slice(0,3).join(_t('；')):'')+'<br><span style="font-size:11px;opacity:.7">'+(function(){try{var n=performance.getEntriesByType('navigation')[0]||{},st=window.__STAGE?'S':window.__PAST?'P':'-';return 'd'+Math.round(performance.now()/1e3)+' r'+document.readyState.charAt(0)+' m'+st+' b'+Math.round((n.encodedBodySize||0)/1024)+'k/'+Math.round((n.decodedBodySize||0)/1024)+'k t'+Math.round(n.responseEnd||0)+' '+(navigator.deviceMemory||'')+'/'+(navigator.hardwareConcurrency||'')+' '+screen.width+'x'+screen.height+' '+(location.host||'')}catch(x){return ''}})()+'</span>';
 t+=_t('<br><br>若一般視窗卡住、無痕視窗卻正常，通常是瀏覽器擴充功能（廣告或隱私阻擋）擋住 3D 繪圖，或留著舊版快取。可先暫停擴充功能，或按下方按鈕重新載入最新版。<br><button id=bootR style="margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid #ffcf85;background:none;color:#ffcf85;font:inherit;cursor:pointer">重新載入最新版</button>');var s=document.getElementById('bootS');if(s){s.innerHTML=t;var r=document.getElementById('bootR');if(r)r.onclick=function(){location.replace(location.pathname+'?v='+APPV+'.'+Date.now())}}setTimeout(chk,8000)},10000)})();</script>
@@ -2759,12 +2759,49 @@ float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
 float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.1;a*=.5;}return s;}`;
 const SPH_VS=`layout(location=0) in vec3 aP;uniform mat4 uMVP;uniform mat4 uM;out vec3 vL;out vec3 vN;out vec3 vW;
 void main(){vL=aP;vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=mat3(uM)*aP;gl_Position=uMVP*vec4(aP,1.);}`;
-const PLITE0=(LQ||WEAK)&&!HQQ;const P_PL=(PLITE0?lazy:prog)(SPH_VS,NOISE+`in vec3 vL;in vec3 vN;in vec3 vW;out vec4 o;uniform int uT,uK,uHT;uniform vec3 uC1,uC2,uC3,uAtm,uSun;uniform float uTime,uSeed,uDay;uniform sampler2D uTex;
+/* 太陽表面：沿磁力線的細絲、活躍區的亮斑。近看壓暗成古銅金，遠看仍是一顆亮的太陽（px＝畫面上的半徑，連續變化） */
+const SUNH=`uniform float uDay;
+vec3 sunS(vec3 p,float mu,float rim){float fl=length(fwidth(p)),px=1.4/max(fl,1e-5),t=uTime;float lo=atan(p.y,p.x)-mod(uDay*14.713,360.)*.0174533;vec2 u=vec2(fract(lo/6.2831853+.5),.5-asin(clamp(p.z,-1.,1.))/3.1415927);
+ u+=vec2(sin(p.z*70.+t*.50)+sin(p.x*131.-t*.7)*.5,sin(p.x*80.-t*.42)+sin(p.y*117.+t*.6)*.5)*.00042;
+ float r=tx(u).r,b=textureLod(uTex,u+vec2(.0011,.0005),LODS).r,ac=smoothstep(.34,.62,textureLod(uTex,u,LODA).r);r=clamp(r+(r-b)*.55,0.,.985);float I=-log(1.-r)*1.05;
+ float nr=smoothstep(500.,1500.,px);if(nr>.01){float f=tx(fract(u*vec2(7.,5.)+vec2(t*.0004,0.))).r;I*=1.+nr*(f-.24)*1.5;}
+ I*=1.+ac*.22*sin(t*.9+p.x*9.+p.z*23.)*sin(t*.37+p.y*17.);
+ float fa=1.-smoothstep(40.,190.,px);I=I*(.92+.25*mu)+rim*(.34+.5*ac)+fa*(.38+.34*mu);
+ vec3 c=mix(vec3(.020,.006,.001),vec3(.34,.125,.022),smoothstep(0.,.42,I));c=mix(c,vec3(1.05,.50,.11),smoothstep(.30,.85,I));c=mix(c,vec3(1.75,1.12,.50),smoothstep(.75,1.45,I));c=mix(c,vec3(4.2,3.5,2.5),smoothstep(1.35,3.2,I));
+ return c*(1.+.55*fa)*1.18;}
+`;
+/* 地球：真正有厚度感的雲。沿太陽方向取樣，太陽越低影子越長；海面有金色反光；夜側的雲遮住城市燈光 */
+const EARH=`
+#define ELOW ${LQ||WEAK?1:0}
+uniform sampler2D uCl;uniform int uHC;uniform vec3 uSL;
+vec3 eaS(vec3 alb,float oc,vec3 city,vec3 p,vec3 n,vec3 v,vec3 L,float lat,float lon,vec2 uv){float nl=dot(n,L),mu=max(dot(n,v),0.),cl=cos(lat);vec2 bu=vec2(fract(uv.x+.5),uv.y),a=dFdx(uv),b=dFdx(bu),c=dFdy(uv),d=dFdy(bu),dx=vec2(abs(a.x)<abs(b.x)?a.x:b.x,a.y),dy=vec2(abs(c.x)<abs(d.x)?c.x:d.x,c.y);
+ float fl=length(fwidth(p)),e1=clamp(1.-fl*260.,0.,1.);uv.x+=uTime*6e-6;
+ vec3 T=uSL-p*dot(uSL,p);T/=max(length(T),1e-4);vec2 sd=vec2(dot(T,vec3(-sin(lon),cos(lon),0.))/max(cl,.12)/6.2831853,-T.z/max(cl,.12)/3.1415927);
+ float C=0.,sg=0.,sc=0.,rl=0.,lw=1.;if(uHC==1&&nl>-.17){vec2 m=max(abs(dx),abs(dy))*vec2(textureSize(uCl,0));float lv=log2(max(max(m.x,m.y)*.8,1e-4));
+#define CT(u,k) textureLod(uCl,u,lv+k).r
+  float q=min(.0030/max(nl+.03,.055),.040),lo=smoothstep(.55,.02,nl);C=CT(uv,0.);if(e1>.01){float f=CT(uv*vec2(7.,5.),2.6);C=clamp(C+(f-.33)*e1*.75*smoothstep(.02,.4,C)*(1.15-C),0.,1.);lw=.45+1.5*f;}
+#if ELOW
+  float c1=CT(uv+sd*q*.22,0.),c2=CT(uv+sd*q*.75,1.);sg=clamp(c1*.65+c2*.6,0.,1.);sc=clamp(max(c1-C-.05,c2-C-.24)*2.4,0.,1.)*(.35+.65*lo);rl=clamp((C-c1)*(1.1+2.2*lo),-.62,1.1);
+#else
+  float c1=CT(uv+sd*q*.25,0.),c2=CT(uv+sd*q*.6,.6),c3=CT(uv+sd*q,1.),c0=CT(uv+sd*.0016,0.);
+  sg=clamp(c1*.5+c2*.45+c3*.35,0.,1.);sc=clamp(max(max(c1-C-.05,c2-C-.18),c3-C-.34)*2.4,0.,1.)*(.35+.65*lo);rl=clamp((C-c0)*(1.3+3.4*lo),-.62,1.1);
+#endif
+ }else if(uHC==1)C=textureLod(uCl,uv,2.).r;
+ /* 陽光穿過越厚的大氣越偏金紅 */
+ vec3 sunc=mix(vec3(1.26,.60,.10),vec3(1.06,1.,.93),pow(smoothstep(-.08,.46,nl),.75));float day=smoothstep(-.07,.34,nl),dc=smoothstep(-.13,.26,nl);float bk=pow(max(dot(-v,L),0.),3.);
+ vec3 h=normalize(L+v);float nh=max(dot(n,h),0.),vh=max(dot(v,h),0.),F=.02+.98*pow(1.-vh,5.);float gl=pow(nh,700.)*1.5+pow(nh,90.)*.45+pow(nh,18.)*.10;gl*=lw;
+ vec3 g=alb*(.010+day*(1.-.72*sg)*sunc*(1.+.25*bk));g+=oc*min(gl*(.16+5.5*F),5.)*sunc*smoothstep(-.02,.16,nl)*(1.-.75*sg);
+ float nt=1.-smoothstep(-.12,.05,nl);g+=nt*city*(1.-.8*C);
+ vec3 k=vec3(1.16,1.17,1.18)*(.016*vec3(.5,.7,1.2)+dc*sunc*(1.-.78*sc)*(1.+rl)*(.86+.55*bk));
+ float op=clamp(C*1.18,0.,.97);op=mix(op,1.-pow(1.-op,1.+.7*(1.-mu)),.8);return mix(g,k,op);}
+`;
+const PLITE0=(LQ||WEAK)&&!HQQ;const P_PL=(PLITE0?lazy:prog)(SPH_VS,NOISE+`in vec3 vL;in vec3 vN;in vec3 vW;out vec4 o;uniform int uT,uK,uHT;uniform vec3 uC1,uC2,uC3,uAtm,uSun;uniform float uTime,uSeed;uniform sampler2D uTex;
 vec4 bic(vec2 u){vec2 s=vec2(textureSize(uTex,0)),p=u*s-.5,f=fract(p);p-=f;vec2 f2=f*f,f3=f2*f,w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,a=(p-.5+w1/g0)/s,b=(p+1.5+w3/g1)/s;return g0.y*(g0.x*textureLod(uTex,a,0.)+g1.x*textureLod(uTex,vec2(b.x,a.y),0.))+g1.y*(g0.x*textureLod(uTex,vec2(a.x,b.y),0.)+g1.x*textureLod(uTex,b,0.));}
 vec4 tx(vec2 u){vec2 b=vec2(fract(u.x+.5),u.y);vec2 xa=dFdx(u),ya=dFdy(u),xb=dFdx(b),yb=dFdy(b);vec2 dx=vec2(abs(xa.x)<abs(xb.x)?xa.x:xb.x,xa.y),dy=vec2(abs(ya.x)<abs(yb.x)?ya.x:yb.x,ya.y);vec2 mg=max(abs(dx),abs(dy))*vec2(textureSize(uTex,0));if(max(mg.x,mg.y)<.4)return bic(u);return textureGrad(uTex,u,dx,dy);}
-float cellD(vec3 p){vec3 i=floor(p),f=fract(p);float d=1.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(float(x),float(y),float(z));vec3 r=g+vec3(h3(i+g),h3(i+g+7.1),h3(i+g+3.3))-f;d=min(d,dot(r,r));}return sqrt(d);}
+`+SUNH.replace('LODA',LQ||WEAK?'4.5':'5.5').replace('LODS',LQ||WEAK?'1.6':'2.6')+EARH+`float cellD(vec3 p){vec3 i=floor(p),f=fract(p);float d=1.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(float(x),float(y),float(z));vec3 r=g+vec3(h3(i+g),h3(i+g+7.1),h3(i+g+3.3))-f;d=min(d,dot(r,r));}return sqrt(d);}
 void main(){vec3 n=normalize(vN),v=normalize(-vW),L=normalize(uSun),p=normalize(vL);float lam=max(dot(n,L),0.),mu=max(dot(n,v),0.);
 float lat=asin(clamp(p.z,-1.,1.)),lon=atan(p.y,p.x);vec3 col=vec3(0);float spec=0.,HG=0.,HK=0.;
+if(uT==3&&uK==9&&uHT==1){o=vec4(sunS(p,mu,pow(1.-mu,3.)),1.);return;}
 if(uT==3&&uK==9){
  float sl=sin(lat),aa=clamp(1.-length(fwidth(p))*45.,0.,1.),ab=clamp(1.-length(fwidth(p))*110.,0.,1.);
  float rig=mod(uDay*14.713,360.)*.0174533,dw=(-2.396*sl*sl-1.787*sl*sl*sl*sl)*.0174533*mod(uDay,30.);float lo=lon-rig-dw;
@@ -2783,8 +2820,6 @@ if(uT==3&&uK==9){
  float I=.22+.14*mot+.2*r1+.12*r2+act*(.05+1.1*r1+.7*r2)+core*(.05+.5*r2)+1.3*lp+.6*bp+3.*fl-.12*hole;
  I+=pow(1.-mu,3.)*.5*(1.+act);
  vec3 c=mix(vec3(.03,.006,0.),vec3(.42,.13,.01),smoothstep(.0,.4,I));c=mix(c,vec3(.95,.5,.08),smoothstep(.35,.85,I));c=mix(c,vec3(1.,.85,.5),smoothstep(.85,1.5,I));c=mix(c,vec3(1.,1.,.95),smoothstep(1.5,2.8,I));
- if(uHT==1){vec2 su=vec2(atan(q2.y,q2.x)/6.2831853+.5,.5-asin(clamp(q2.z/length(q2),-1.,1.))/3.1415927);vec3 st=pow(tx(su).rgb,vec3(1.35));
-  float fl2=.62+.3*r1+.22*r2+.25*mot;vec3 tcol=st*fl2*1.25+vec3(1.,.8,.45)*(1.1*lp+.5*bp+2.5*fl)+vec3(1.,.55,.15)*pow(1.-mu,3.)*.35;c=mix(c*.5,tcol,.78);}
  o=vec4(c*2.,1.);return;}
 if(uT==3){
  float sl=sin(lat),aa=clamp(1.-length(fwidth(p))*55.,0.,1.),ab=clamp(1.-length(fwidth(p))*140.,0.,1.);
@@ -2806,7 +2841,7 @@ if(uT==3){
 vec2 uv=vec2(lon/6.2831853+.5,.5-lat/3.1415927);
 if(uT==0){col=pow(tx(uv).rgb,vec3(1.1));float oc=smoothstep(.08,.22,col.b-col.r);float fwe=length(fwidth(p)),e1=clamp(1.-fwe*120.,0.,1.),e2=clamp(1.-fwe*450.,0.,1.);
  float tl=dot(col,vec3(.3,.5,.2));float md=fbm(p*60.+3.),md2=fbm(p*220.);col*=1.+(1.-oc)*((md-.5)*.25*e1+(md2-.5)*.16*e2);HG=(1.-oc)*(tl*1.4+(md-.5)*.5*e1+(md2-.5)*.25*e2);HK=.55;
- vec3 cw=p*5.+vec3(uTime*.0015,uSeed,0.);cw+=(vec3(fbm(cw*.8),fbm(cw*.8+5.),0.)-.5)*.6;float cl=smoothstep(.5,.8,fbm(cw)*.75+fbm(cw*4.)*.25+(fbm(p*48.)-.5)*.12*e1)*.92;vec3 h=normalize(L+v);spec=oc*pow(max(dot(n,h),0.),70.)*.7*(1.-cl);col=mix(col,vec3(.96),cl);}
+ vec3 cw=p*5.+vec3(uTime*.0015,uSeed,0.);cw+=(vec3(fbm(cw*.8),fbm(cw*.8+5.),0.)-.5)*.6;float cl=uHC==1?0.:smoothstep(.5,.8,fbm(cw)*.75+fbm(cw*4.)*.25+(fbm(p*48.)-.5)*.12*e1)*.92;vec3 h=normalize(L+v);if(uHC==1)HK*=.6;spec=oc*pow(max(dot(n,h),0.),70.)*.7*(1.-cl);col=mix(col,vec3(.96),cl);}
 else if(uT==1){vec3 pp=p;
  if(uK==5){float lo=lon+uTime*.03;pp=vec3(cos(lat)*cos(lo),cos(lat)*sin(lo),sin(lat));}
  float fwr=length(fwidth(p)),r1=clamp(1.-fwr*90.,0.,1.),r2=clamp(1.-fwr*320.,0.,1.);float f=fbm(pp*uC3.x+uSeed),g=fbm(pp*uC3.y+uSeed*1.7),g3=fbm(pp*uC3.y*4.+uSeed*2.3),g4=fbm(pp*uC3.y*14.+uSeed*.7);col=mix(uC1,uC2,smoothstep(.3,.72,f))*(.7+.6*g)*(.86+.28*mix(.5,g3,r1))*(.92+.16*mix(.5,g4,r2));HG=f*.6+g*.4+(g3-.5)*.3*r1+(g4-.5)*.12*r2;HK=uK==5?0.:1.;
@@ -2832,19 +2867,20 @@ else{float fwp=length(fwidth(p)),d1=clamp(1.-fwp*70.,0.,1.),d2=clamp(1.-fwp*260.
 if(HK>0.){vec3 dpx=dFdx(vW),dpy=dFdy(vW);float Rr=length(dpx)/max(length(dFdx(p)),1e-9);float hw=HG*.012*Rr*HK;float hx=dFdx(hw),hy=dFdy(hw);vec3 c1=cross(dpy,n),c2=cross(n,dpx);float det=dot(dpx,c1);if(abs(det)>1e-30){vec3 gr=sign(det)*(hx*c1+hy*c2);n=normalize(abs(det)*n-gr);}}
 if(uT==2)col*=.62+.38*pow(mu,.45);
 float rim=pow(1.-mu,3.);float wrap=smoothstep(-.08,.35,dot(n,L));vec3 wm=mix(vec3(1.),mix(vec3(1.,.50,.25),vec3(1.),smoothstep(-.04,.36,dot(n,L))),uT==0?.85:min(length(uAtm)*1.2,1.)*.35);vec3 c=col*(.035+wrap*wm)+spec*wm+uAtm*rim*lam*.55;
-if(uT==0){vec3 t=tx(uv).rgb;float land=1.-smoothstep(.08,.22,t.b-t.r);float city=smoothstep(.5,.72,fbm(p*160.))*smoothstep(.4,.55,fbm(p*18.+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));float night=1.-smoothstep(-.12,.05,dot(n,L));c+=night*(t*.22+vec3(1.,.72,.38)*city*1.6);}
+if(uT==0){vec3 t=tx(uv).rgb;float land=1.-smoothstep(.08,.22,t.b-t.r);float city=smoothstep(.5,.72,fbm(p*160.))*smoothstep(.4,.55,fbm(p*18.+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));float night=1.-smoothstep(-.12,.05,dot(n,L));if(uHC==1)c=eaS(col,1.-land,t*.03+vec3(1.,.72,.38)*city*1.6,p,normalize(vN),v,L,lat,lon,uv)+uAtm*rim*lam*.25;else c+=night*(t*.22+vec3(1.,.72,.38)*city*1.6);}
 o=vec4(c,1.);}`);
 PLITE0&&(P_PL.hv=1);const P_PLL=(PLITE0?prog:lazy)(SPH_VS,`in vec3 vL;in vec3 vN;in vec3 vW;out vec4 o;uniform int uT,uK,uHT;uniform vec3 uC1,uAtm,uSun;uniform float uTime;uniform sampler2D uTex;
 float hs(vec3 q){q=fract(q*.3183099+.1);q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}
 vec3 tx(vec2 u){vec2 b=vec2(fract(u.x+.5),u.y);vec2 xa=dFdx(u),ya=dFdy(u),xb=dFdx(b),yb=dFdy(b);vec2 dx=vec2(abs(xa.x)<abs(xb.x)?xa.x:xb.x,xa.y),dy=vec2(abs(ya.x)<abs(yb.x)?ya.x:yb.x,ya.y);return textureGrad(uTex,u,dx,dy).rgb;}
-void main(){vec3 n=normalize(vN),v=normalize(-vW),L=normalize(uSun),p=normalize(vL);float lam=max(dot(n,L),0.),mu=max(dot(n,v),0.);
+`+SUNH.replace('LODA',LQ||WEAK?'4.5':'5.5').replace('LODS',LQ||WEAK?'1.6':'2.6')+EARH+`void main(){vec3 n=normalize(vN),v=normalize(-vW),L=normalize(uSun),p=normalize(vL);float lam=max(dot(n,L),0.),mu=max(dot(n,v),0.);
 float lat=asin(clamp(p.z,-1.,1.)),lon=atan(p.y,p.x);vec2 uv=vec2(lon/6.2831853+.5,.5-lat/3.1415927);
-if(uT==3){vec3 b=uHT==1?pow(tx(uv),vec3(1.35))*1.5:vec3(1.,.72,.38);if(uK!=9&&uC1.r+uC1.g+uC1.b>0.)b=uC1*dot(b,vec3(.33))*1.3+uC1*.25;
+if(uT==3&&uK==9&&uHT==1){o=vec4(sunS(p,mu,pow(1.-mu,3.)),1.);return;}
+if(uT==3){vec3 b=uHT==1?pow(tx(uv),vec3(1.35))*1.5:(uK==9?vec3(.60,.27,.06):vec3(1.,.72,.38));if(uK!=9&&uC1.r+uC1.g+uC1.b>0.)b=uC1*dot(b,vec3(.33))*1.3+uC1*.25;
  o=vec4(b*(.38+.62*pow(mu,.55))*2.2+vec3(1.,.32,.22)*pow(1.-mu,7.)*.9,1.);return;}
 if(uK==5)uv.x=fract(uv.x+uTime*.0048);
 vec3 col=uHT==1?pow(tx(uv),vec3(1.15)):vec3(.55,.5,.45);if(uT==2)col*=.62+.38*pow(mu,.45);
 float rim=pow(1.-mu,3.);float wrap=smoothstep(-.08,.35,dot(n,L));vec3 wm=mix(vec3(1.),mix(vec3(1.,.50,.25),vec3(1.),smoothstep(-.04,.36,dot(n,L))),uT==0?.85:min(length(uAtm)*1.2,1.)*.35);vec3 c=col*(.035+wrap*wm)+uAtm*rim*lam*.55;
-if(uT==0&&uHT==1){float night=1.-smoothstep(-.12,.05,dot(n,L));float land=1.-smoothstep(.08,.22,col.b-col.r);float city=smoothstep(.84,.97,hs(floor(p*260.)))*smoothstep(.35,.65,hs(floor(p*20.)+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));c+=night*(col*.2*land+vec3(1.,.72,.38)*city*1.6);}
+if(uT==0&&uHT==1){float night=1.-smoothstep(-.12,.05,dot(n,L));float land=1.-smoothstep(.08,.22,col.b-col.r);float city=smoothstep(.84,.97,hs(floor(p*260.)))*smoothstep(.35,.65,hs(floor(p*20.)+3.))*land*(1.-smoothstep(55.,62.,abs(lat*57.3)));if(uHC==1)c=eaS(col,1.-land,col*.03*land+vec3(1.,.72,.38)*city*1.6,p,n,v,L,lat,lon,uv)+uAtm*rim*lam*.25;else c+=night*(col*.2*land+vec3(1.,.72,.38)*city*1.6);}
 o=vec4(c,1.);}`);
 const BHCORE=NOISE+`const float RIN=3.,ROUT=24.,RB=28.;uniform float uT,uLq;vec3 gN,gE1,gE2;
 void setN(vec3 n){gN=normalize(n);gE1=cross(gN,vec3(0.,0.,1.));gE1=length(gE1)<1e-3?vec3(1.,0.,0.):normalize(gE1);gE2=cross(gN,gE1);}
@@ -2905,8 +2941,8 @@ NOISE+`in vec2 vQ;uniform float uTime,uPA,uA;out vec4 o;void main(){float r=leng
 float glow=exp(-h/.035)*1.1+exp(-h/.14)*.3;float tex=.6+.8*fbm(vec3(cs*9.+vec2(0.,t*.05),h*6.-t*.35));
 float ar=fbm(vec3(cs*2.2,t*.003+3.));float act=smoothstep(.5,.66,ar);
 float L=0.;for(int k=0;k<4;k++){float fk=float(k);float c0=fbm(vec3(cs*1.3+fk*1.7,5.+fk))*12.566;float da=atan(sin(a-c0),cos(a-c0));float wd=.1+.06*fk;
- if(abs(da)<wd){float u=da/wd;float hh=h/max(1.-u*u,.02);float ln=fract(hh/(.028+.01*fk)+fk*.37);float rid=pow(1.-abs(ln*2.-1.),4.)*(.55+.45*fbm(vec3(u*3.,hh*20.,fk+t*.1)));
-  float flow=.5+.5*sin(u*14.-t*2.4+fk);L+=rid*flow*smoothstep(.15+.07*fk,.0,hh)*smoothstep(0.,.015,h)*(.4+act);}}
+ if(abs(da)<wd){float u=da/wd;float hh=h/max(1.-u*u,.02);float ln=fract(hh/(.028+.01*fk)+fk*.37);float rid=pow(1.-abs(ln*2.-1.),9.)*(.25+1.1*pow(fbm(vec3(floor(hh/(.028+.01*fk)+fk*.37)*3.7,u*1.5+fk,t*.05)),1.5));
+  float flow=.72+.28*sin(u*5.-t*1.4+fk);L+=rid*flow*smoothstep(.15+.07*fk,.0,hh)*smoothstep(0.,.015,h)*(.4+act);}}
 float sp=fbm(vec3(cs*40.,h*30.-t*.4));float spic=exp(-h/.01)*(.4+sp);
 vec3 c=vec3(1.,.55,.12)*(glow*tex*(.6+act)+spic*.5)+vec3(1.,.72,.28)*L*4.;o=vec4(c*2.2*smoothstep(.6,.25,h)*uA,1.);}`);
 const SPH_VSW=`layout(location=0) in vec3 aP;uniform mat4 uMVP;uniform mat4 uM;uniform float uWob;out vec3 vL;out vec3 vN;out vec3 vW;
@@ -2971,6 +3007,9 @@ for(int i=0;i<16;i++){if(i>=uN)break;float x=(float(i)+.5)/float(uN),t,w;if(hit)
  float am=ms>0.?1./(ms+.045):22.+ -ms*30.;vec3 e=bt*d*w/uHs;tv+=e*.5;A+=(uB*pr+uMi*uMc*pm)*d*w/uHs*v*exp(-tv-bt*am*d*.8);tv+=e*.5;}
  vec3 c=1.-exp(-A*(hit?1.35:2.3));float a=1.-exp(-dot(tv,vec3(.3333)));c+=uB*a*(hit?.10:.32);o=vec4(c*uA,a*uA*(hit?.35:.5));}`);
 const ATMD={ve:[.0070,[.02,.02,.018],[1,.9,.68],.30],ea:[.0058,[.045,.112,.262],[1,.97,.92],.014],ma:[.0065,[.010,.008,.007],[1,.72,.50],.085],ju:[.0030,[.020,.028,.042],[1,.92,.8],.03],sa:[.0042,[.022,.026,.030],[1,.9,.7],.045],ur:[.0060,[.018,.060,.074],[.75,1,1],.03],ne:[.0060,[.018,.058,.150],[.6,.8,1],.025],pl:[.0100,[.004,.008,.018],[.6,.8,1],.004]};
+/* 太陽被行星遮住多少（0＝全擋）與擦過大氣的程度，都依角度連續變化 */
+function sunVis(e){let k=1,w=0;const D=len(e),S=mul(e,-1/D);for(const p of [...PL,MOON]){const c=p===MOON?ST.moon:ST[p.k],r=sub(c,e),al=dot(r,S);if(al<=0||al>=D)continue;const pr=len(sub(r,mul(S,al)))/p.R,m=p===MOON?0:(ATMD[p.k]||[0])[0];k*=RDSM(.992,1.006+m*1.2,pr);if(m)w=Math.max(w,1-RDSM(1.004,1.03+m*3,pr))}return[k,w]}
+function sunGlr(rel,d){const r=rel([0,0,0]),D=len(r)*d,px=SUNR/D*focal,a=(1-RDSM(14,60,px))*(1-RDSM(1.5e9,6e9,d))*(1-RDSM(2e12,8e12,D));if(a<.01)return;if(!P_GLW.ready())return P_GLW.warm();const[k]=sunVis(eye);if(k<.005)return;const dt=gl.isEnabled(gl.DEPTH_TEST);gl.disable(gl.DEPTH_TEST);gl.useProgram(P_GLW.p);const u=P_GLW.u;gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform3fv(u.uC,nrm(r));gl.bindVertexArray(QUADV);for(const[s,b]of[[.20,2.4],[.8,.10]]){gl.uniform1f(u.uS,s);gl.uniform1f(u.uA,b*a*k);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(dt)gl.enable(gl.DEPTH_TEST)}
 function atmDraw(rel,d){gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);let on=0;for(const p of PL){const m=ATMD[p.k];if(!m)continue;const c=rel(ST[p.k]),R=p.R/d,D=len(c)/R,px=focal/D,tp=1+m[0]*6;if(px<5||D<tp*1.004)continue;if(!P_ATM.ready()){P_ATM.warm();break}const u=P_ATM.u;if(!on){gl.useProgram(P_ATM.p);gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform1i(u.uN,LQ?7:WEAK||XRV?9:14);gl.bindVertexArray(QUADV);on=1}
   gl.uniform3fv(u.uC,c);gl.uniform1f(u.uR,R);gl.uniform1f(u.uTp,tp);gl.uniform1f(u.uHs,m[0]);gl.uniform3fv(u.uB,m[1]);gl.uniform3fv(u.uMc,m[2]);gl.uniform1f(u.uMi,m[3]);gl.uniform3fv(u.uSun,nrm(mul(ST[p.k],-1)));gl.uniform1f(u.uA,Math.min(1,(px-5)/15)*Math.min(1,(D/tp-1.004)/.03));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
 /* 體積光：從星光的位置往外，沿途被雲氣擋住的地方變暗，沒擋住的縫隙透出光束。uM 0＝星雲，1＝行星地面看太陽 */
@@ -3385,7 +3424,7 @@ function tex(src,mip,rep,lazy,alt){src+=AVQ;if(alt)alt+=AVQ;const t=gl.createTex
  const BMP=window.createImageBitmap&&window.fetch&&self.origin!=='null';
  const load=front=>{const n=t.n=(t.n||0)+1,ph=(n-1)%3,s=ph===2&&alt?alt:src;tqAdd(rel=>{if(t.ok||gl.isContextLost()){rel();return}let end=0;const bad=()=>{rel();if(end||t.ok)return;end=1;clearTimeout(to);if(n>=2){t.bad=1;DBG.push('ERR:'+s)}if(n<9)setTimeout(()=>load(hi),n<3?300:Math.min(3e4,1500*2**(n-3)));else t.idle=1};const to=setTimeout(bad,6e4);(ph===0&&BMP?viaBmp(s):viaImg(s)).then(()=>{end=1;clearTimeout(to);rel()},bad)},front)};
  t.again=()=>{if(t.idle&&!t.ok){t.idle=0;t.n=0;load(hi)}};TEXALL.push(t);const hi=/\/(t_|earth|skyband|atlas)/.test(src);t.need=()=>{if(!t.rq){t.rq=1;load(hi)}};if(!lazy)t.need();return t}
-const PTX={};['sun','moon','me','ve','ea','ma','ju','sa','ur','ne'].forEach(k=>{PTX[k]=tex('img/t_'+k+'.jpg',1,1,1)});
+const PTX={};['sun','moon','me','ve','ea','ma','ju','sa','ur','ne'].forEach(k=>{PTX[k]=tex(k==='sun'?'img/sun'+(LQ||WEAK?2:4)+'.webp':'img/t_'+k+'.jpg',1,1,1)});const TXCL=tex('img/clouds'+(LQ||WEAK?2:4)+'.webp',1,1,1);
 const DBG=[];const DBGx=0;const wt=(n,lz)=>tex('img/'+n+'.webp',1,0,lz,'img/'+n+'.jpg');const TEX={earth:tex('img/earth.jpg'),atlas:wt('atlas',1),neb:wt('neb'),m31:wt('gal_m31',1),m51:wt('gal_m51',1),m33:wt('gal_m33',1),mw:wt('gal_mw',1),m64:wt('gal_m64',1),m104:wt('gal_m104',1),cart:wt('gal_cart',1),cena:wt('gal_cena',1),n2442:wt('gal_n2442',1),sky:tex('img/skyband.webp',1,1,0,'img/skyband.jpg'),ell:wt('gal_ell',1),m31d:wt('gal_m31d',1),gv_m31_a:tex('img/gv_m31_a.webp',1,0,1),gv_m31_d:tex('img/gv_m31_d.webp',1,0,1),gv_m33_a:tex('img/gv_m33_a.webp',1,0,1),gv_m33_d:tex('img/gv_m33_d.webp',1,0,1),gv_m51_a:tex('img/gv_m51_a.webp',1,0,1),gv_m51_d:tex('img/gv_m51_d.webp',1,0,1),gv_m64_a:tex('img/gv_m64_a.webp',1,0,1),gv_m64_d:tex('img/gv_m64_d.webp',1,0,1),gv_n2442_a:tex('img/gv_n2442_a.webp',1,0,1),gv_n2442_d:tex('img/gv_n2442_d.webp',1,0,1),gv_m104_a:tex('img/gv_m104_a.webp',1,0,1),gv_m104_d:tex('img/gv_m104_d.webp',1,0,1)};
 
 /* 恆星圖集還沒下載好時，先用程式畫的光點，恆星不會整片消失 */
@@ -3925,7 +3964,7 @@ function render(now){
  const sk=fade(d,1e-9,2e20);if(sk>0){gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.CULL_FACE);gl.useProgram(P_SB.p);gl.uniformMatrix4fv(P_SB.u.uPV,false,PV);gl.uniformMatrix3fv(P_SB.u.uG,false,new Float32Array([GR[0][0],GR[1][0],GR[2][0],GR[0][1],GR[1][1],GR[2][1],GR[0][2],GR[1][2],GR[2][2]]));gl.uniform1f(P_SB.u.uA,(RIDE&&len(RIDE.p)<3e13?.5:.9)*sk*(1-.88*SOLK)*(len(sub(Tg,GCP))<1e20?.04:1));gl.uniform1f(P_SB.u.uHB,SKYHB);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX.sky);gl.uniform1i(P_SB.u.uTex,0);gl.bindVertexArray(sphere.v);gl.drawElements(gl.TRIANGLES,sphere.n,gl.UNSIGNED_INT,0);gl.useProgram(P_PT.p);const u=P_PT.u;gl.uniformMatrix4fv(u.uMVP,false,PV);gl.uniform1f(u.uFix,DPR);gl.uniform1f(u.uMin,.5);gl.uniform1f(u.uMax,6);gl.uniform1f(u.uA,.55*sk);gl.uniform1f(u.uK,0);gl.uniform1f(u.uAp,0);gl.uniform1f(u.uFoc,focal);gl.bindVertexArray(SKY.v);gl.drawArrays(gl.POINTS,0,SKY.n)}
  gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
  const PLP=(PLITE0||(QS<.5&&!HQQ))?P_PLL:P_PL;gl.useProgram(PLP.p);const U=PLP.u;gl.uniform1f(U.uTime,now/1e3);gl.bindVertexArray(sphere.v);
- const body=(B,Rr,p,o)=>{const m=m4(B,Rr/d,rel(p));if(Rr/d*focal/len(rel(p))<.6)return;gl.uniformMatrix4fv(U.uMVP,false,mm(PV,m));gl.uniformMatrix4fv(U.uM,false,m);gl.uniform1i(U.uT,o.T);gl.uniform3fv(U.uC1,o.c1||[0,0,0]);gl.uniform3fv(U.uC2,o.c2||[0,0,0]);gl.uniform3fv(U.uC3,o.c3||[0,0,0]);gl.uniform3fv(U.uAtm,o.atm||[0,0,0]);gl.uniform3fv(U.uSun,len(p)<1?[0,0,1]:nrm(sub(sunP,p)));gl.uniform1i(U.uK,o.K||0);gl.uniform1f(U.uSeed,o.seed||1.3);{const tt=o.tk&&PTX[o.tk];if(tt&&Rr/d*focal/len(rel(p))>12)tt.need();const ok=tt&&tt.ok;gl.uniform1i(U.uHT,ok?1:0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ok?tt:TEX.earth);gl.uniform1i(U.uTex,0)}gl.drawElements(gl.TRIANGLES,sphere.n,gl.UNSIGNED_INT,0)};
+ const body=(B,Rr,p,o)=>{const m=m4(B,Rr/d,rel(p));if(Rr/d*focal/len(rel(p))<.6)return;gl.uniformMatrix4fv(U.uMVP,false,mm(PV,m));gl.uniformMatrix4fv(U.uM,false,m);gl.uniform1i(U.uT,o.T);gl.uniform3fv(U.uC1,o.c1||[0,0,0]);gl.uniform3fv(U.uC2,o.c2||[0,0,0]);gl.uniform3fv(U.uC3,o.c3||[0,0,0]);gl.uniform3fv(U.uAtm,o.atm||[0,0,0]);gl.uniform3fv(U.uSun,len(p)<1?[0,0,1]:nrm(sub(sunP,p)));gl.uniform1i(U.uK,o.K||0);gl.uniform1f(U.uSeed,o.seed||1.3);{const tt=o.tk&&PTX[o.tk];if(tt&&Rr/d*focal/len(rel(p))>12)tt.need();const ok=tt&&tt.ok;gl.uniform1i(U.uHT,ok?1:0);if(o.T===0){const S=nrm(mul(p,-1));if(Rr/d*focal/len(rel(p))>12)TXCL.need();gl.uniform1i(U.uHC,TXCL.ok?1:0);gl.uniform3fv(U.uSL,[dot(B[0],S),dot(B[1],S),dot(B[2],S)]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,TXCL)}gl.uniform1i(U.uCl,1);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ok?tt:TEX.earth);gl.uniform1i(U.uTex,0)}gl.drawElements(gl.TRIANGLES,sphere.n,gl.UNSIGNED_INT,0)};
  gl.uniform1f(U.uDay,dayN(sim));if(d<1e19)body(SUNB,SUNR,sunP,{T:3,K:9,seed:4.2,tk:'sun'});
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,TEX.earth);gl.uniform1i(U.uTex,0);
  const hrs=sim/36e5;
@@ -3997,6 +4036,7 @@ function render(now){
    const bk=XRV?(LQ?3:2):bhK(BHK),lo=!late&&(XRV||bk>1.01)?xrLo(bk):null;gl.useProgram(P_BH.p);const u=P_BH.u;gl.uniform1f(u.uLq,bhLq());BHON=now;gl.uniformMatrix4fv(u.uV,false,Vc);gl.uniformMatrix4fv(u.uP,false,Pc);gl.uniform3fv(u.uC,rp);gl.uniform1f(u.uS,RR*RS_BH*sc/d);gl.uniform1f(u.uR,RR);gl.uniform1f(u.uW,late?.28:0);gl.uniform3fv(u.uN,vn);gl.uniform1f(u.uT,now/1e3);gl.uniform1f(u.uA,Math.min(1,(px-1.5)/4)*(late?.75:1));gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(lo)xrLoPut(FBS.ms||FBS.s,0,0,FBS.w,FBS.h,1);gl.blendFunc(gl.ONE,gl.ONE);if(late)gl.disable(gl.BLEND);if(dt)gl.enable(gl.DEPTH_TEST)};
    if(sc>1.5)render.bhLate=()=>drawBH(1);else drawBH(0)}}}
  if(d<3e13&&!IMM||d<3e13){const sp=rel(sunP),dist=len(sp);if(SUNR/d*focal/dist>3){gl.useProgram(P_COR.p);const u=P_COR.u;const pv=[V[0]*SUNB[2][0]+V[4]*SUNB[2][1]+V[8]*SUNB[2][2],V[1]*SUNB[2][0]+V[5]*SUNB[2][1]+V[9]*SUNB[2][2]];gl.uniformMatrix4fv(u.uV,false,V);gl.uniformMatrix4fv(u.uP,false,P);gl.uniform3fv(u.uC,sp);gl.uniform1f(u.uS,SUNR*1.6/d);gl.uniform1f(u.uTime,now/1e3);gl.uniform1f(u.uPA,Math.atan2(pv[1],pv[0]));gl.uniform1f(u.uA,1);gl.bindVertexArray(QUADV);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}
+ if(!RIDE&&d<6e9)sunGlr(rel,d);
  spr(STS,1e15,sunP,fade(d,3e14,5e19),{mn:3,fl:.6});
  SOLK=0;SOL.forEach(sv=>{let fb=null;const rp=rel(sv.p),dist=len(rp)*d,S=sv.hw*LY,px=S/dist*focal;sv.px=px;SOLK=Math.max(SOLK,Math.min(1,Math.max(0,(px-20)/70)));if(px<1.2)return;const a=Math.min(1,(px-1.2)/6);sv.t.need();sv.m.need();
   const sc=S/d,M=mm(PV,m4(sv.B,[sc,sc,sc],rp)),er=sub(EYE,rp),cm=[dot(sv.B[0],er)/sc,dot(sv.B[1],er)/sc,dot(sv.B[2],er)/sc],dt=gl.isEnabled(gl.DEPTH_TEST);if(dt)gl.disable(gl.DEPTH_TEST);const nr=RIDE||PAS&&dist<2*S,ry=RAYL[sv.k]&&px>46&&(sv.nv||sv.vx),slo=nr&&px>200?xrLo(LQ||XRV?2:WEAK?1.8:1.4):ry?xrLo(LQ?1.25:1):null;
@@ -4780,7 +4820,10 @@ vec3 scr(vec3 d,float rg){if(uRf<.5)return vec3(0.);float z=max(abs(d.z),.06);ve
  if(LOW>.5){vec3 q=mix(texture(uE2,u).rgb,vec3(0.),step(1e4,0.));if(!(q.x+q.y+q.z<1e4))q=vec3(0.);return min(q,vec3(5.))*w*mix(1.,.5,smoothstep(-.15,.25,d.z));}
  vec3 b=(texture(uE2,u+vec2(r,r*.6)).rgb+texture(uE2,u+vec2(-r,r*.8)).rgb+texture(uE2,u+vec2(-r*.7,-r)).rgb+texture(uE2,u+vec2(r*.8,-r*.9)).rgb)*.25;float k=clamp(rg*3.5+1.-w,0.,1.)*1.;if(k<.99)b=mix(texture(uE1,u).rgb,b,k);if(!(b.x+b.y+b.z<1e4))b=vec3(0.);return min(b,vec3(5.))*mix(1.,.5,smoothstep(-.15,.25,d.z));}
 
-vec3 stf(){return vec3(.21,.225,.255)+uAmb*.55+uKey*.20;}
+/* 背對主光時：攝影棚補光變弱，邊緣被陽光勾成金色 */
+float bkl(){return smoothstep(.05,.95,-uL.z)*smoothstep(.30,.85,uKey.r)*step(uIn,.5);}
+vec3 stf(){return (vec3(.21,.225,.255)+uAmb*.55+uKey*.20)*(1.-.45*bkl());}
+vec3 rimL(vec3 N,float nv,float e){float b=bkl(),l=length(uL.xy),s=mix(1.,smoothstep(-.35,.6,dot(normalize(N.xy+1e-4),uL.xy/max(l,1e-3))),smoothstep(.05,.35,l));return uKey*vec3(1.35,.70,.25)*(pow(1.-nv,e)*smoothstep(-.05,.85,dot(N,uL))*(.20+8.*b)+pow(1.-nv,4.)*b*2.6*s);}
 const vec3 FD=vec3(-.424,.742,.519);
 
 vec3 stu(vec3 d,float rg){float e=.015+.30*rg;vec3 f=stf();float y=d.y-.05*d.x*d.x;
@@ -4851,6 +4894,7 @@ void main(){int m=int(vC.a+.5);vec3 V=normalize(-vP),N=normalize(vN);if(dot(N,V)
   if(uIn>.5){float st=smoothstep(.0016,.0006,abs(vC.a<2.5?L.y+.352+.02*L.x*L.x:1.))*step(.35,fract(L.x*70.))*step(-.72,L.z);c+=b*vec3(.55,.85,1.)*(.05+.12*exp(-max(-.30-L.y,0.)*9.)*step(-.75,L.z))*(.4+.6*g)+st*vec3(.10,.07,.04);}}
  if(uDu>.01&&(uIn<.5||m==0)&&m!=11){/* 沾上的塵沙：朝上、朝前的面較厚，縫隙與紋路間不均勻 */float up=vM.y*.5+.5,fr2=max(-vM.z,0.),q=clamp((vn(L*5.)*.5+vn(L*23.)*.3+vn(L*95.)*.2)*1.25+uDu*.55-.45,0.,1.);q*=uDu*clamp(.22+.75*up*up+.3*fr2,0.,1.);vec3 lt=uKey*(.10+.62*ld)+uAmb*(.35+.55*hf)+(uIn<.5?stf()*.32:vec3(.03));c=mix(c,uDc*lt+sp*.5*uDc,min(q,.86));}
  if(uHt>.01&&(uIn<.5||m==0)){/* 受熱：朝向熱源的面先發紅，再轉橘黃 */float q=uHt*smoothstep(-.35,.9,dot(N,uL))*(.55+.45*F+.35*vn(L*7.+uT*.4))*(m==1?.35:1.);c+=mix(vec3(1.2,.10,.01),vec3(2.2,.95,.22),q)*q*q*1.5;}
+ if(uIn<.5&&m!=11)c+=rimL(N,max(dot(N,V),0.),3.6)*(.35+.65*ao)*.42;
  o=vec4(c*mix(1.,.95,uIn),1.);}`);
 /* 速度線：在車子周圍往後飛的光塵 */
 const P_STK=lazy(`layout(location=0) in vec2 aQ;layout(location=1) in vec4 aI;uniform mat4 uP,uMV;uniform float uD,uLn,uW,uA;out float vA;out vec2 vQ;out float vH;
@@ -5186,7 +5230,7 @@ void main(){vec3 V=normalize(-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=vL;
  vec3 irr=scr(N,1.)*.75+uAmb*(.12+.46*hf*hf)+stu(N,1.)*.36;
  vec3 c=alb*(fl*(fd*1.25+.12)+uKey*(ld*.45+wr*.12)+irr*.75)*ao;
  float Fc=mix(.04+.90*F,.55+.45*F,mt);vec3 mc=mix(vec3(1.),clamp(alb*2.1,0.,1.),mt);vec3 e=env(Rf,rg*.75);c*=1.-.55*mt;c+=e*(Fc*mc*mix(.6,mix(1.5,1.15,AR),pl)+.10*pl*(1.-bk)*(1.-mt)*vec3(1.,.10,.08))*mix(.25,1.,ao)+uKey*min(ggx(max(dot(N,H),0.),max(rg,.12)),24.)*ld*.05*ao+fl*min(ggx(max(dot(N,normalize(FD+V)),0.),max(rg,.2)),12.)*fd*.09*ao;
- /* 輪廓光：背景很暗時也看得出身形 */c+=(uAmb*.55+uKey*.10+vec3(.035,.045,.065))*pow(1.-nv,2.6)*(.35+.65*hf)*ao;
+ /* 輪廓光：背景很暗時也看得出身形 */c+=(uAmb*.55+uKey*.10+vec3(.035,.045,.065))*pow(1.-nv,2.6)*(.35+.65*hf)*ao;c+=rimL(N,nv,2.3)*(.35+.65*ao);
  if(vz>.5){float s=smoothstep(.030,.004,abs(L.y-1.712+.10*abs(L.x)));c=c*.9+env(Rf,.03)*(.10+.9*F)*vec3(1.,.55,.42)*1.2+vec3(1.,.14,.03)*(.06+.55*s)*(1.-.5*F)+uEy*vec3(5.,2.4,.7)*s;}
  /* 發光線條：身上紅色、靴底離子藍，加速更亮 */float bt=max(step(2.6,vC.w)*step(vC.w,3.4)*step(L.y,.17),step(12.5,vC.w)*step(0.,L.z));vec3 gc=mix(vec3(2.3,.16,.06),vec3(.30,.95,1.9),bt);c=mix(c,gc*(.75+.55*uTh)*(.55+.45*nv),gw*(1.-.55*clamp(du,0.,1.)));
  if(vC.w>2.6&&vC.w<3.4&&L.y<.05)c+=gc*uTh*.35*smoothstep(.05,.0,L.y)*max(-vM.y,0.);
@@ -6177,7 +6221,7 @@ function rdEvG(){const F=FBS;if(!F.l1)return 0;gl.disable(gl.SCISSOR_TEST);const
 function rideDraw(now,rel){const q=RIDE,G=RDG,S=q.S,t=now/1e3%1000,tun=q.st==='tun',ch=!!q.ch;gl.bindFramebuffer(gl.FRAMEBUFFER,FBS.ms||FBS.s);gl.viewport(0,0,FBS.w,FBS.h);
  const Pc=XRV?XRV.p:rdOff(persp(q.fov,W/H,.05,600)),VC=XRV?XRV.m:null,Lw=S.lit&&S.id!=='sun'&&!q.dv?sub(add(q.c,mul(q.B[1],q.U*.4)),q.p):sub([0,0,0],q.p),Lv=nrm([V[0]*Lw[0]+V[4]*Lw[1]+V[8]*Lw[2],V[1]*Lw[0]+V[5]*Lw[1]+V[9]*Lw[2],V[2]*Lw[0]+V[6]*Lw[1]+V[10]*Lw[2]]);
  let kd=1;if(!tun&&!q.bh&&!q.dv&&S.o&&!S.lit){/* 進入天體影子時主光變暗 */const o=S.o(),r=sub(q.p,o.pos()),sd=nrm(mul(q.p,-1)),al=dot(r,sd),pr=len(sub(r,mul(sd,al)))/o.R;if(al<0)kd=RDSM(.985,1.02,pr)}
- const sunG=!tun&&!q.bh&&!q.dv&&len(q.p)<3e13&&S.id!=='sun'?kd:0;
+ let sunG=!tun&&!q.bh&&!q.dv&&len(q.p)<3e13&&S.id!=='sun'?kd:0,sunW=0;if(sunG>0||kd<1){const z=sunVis(q.p);sunG=sunG?z[0]*(1-RDSM(.02,.09,SUNR/len(q.p))):0;sunW=z[1]}
  /* 隕石／冰塊 */if(!tun&&!q.bh&&!q.dv&&S.rk&&len(sub(q.p,q.c))<q.U*(S.rk.m||40)){const k=S.rk,y=Math.abs(dot(sub(q.p,q.c),q.B[1]))/q.U,rr=len(sub(q.p,q.c))/q.U,a=(k.y?1-RDSM(k.y*.45,k.y,y):1)*(k.y?RDSM(1.35,1.6,rr)*(1-RDSM(2.3,2.45,rr)):1);if(a>.01){gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);const u=(k.sp?P_BDY:P_RCK).u,o=sub(q.p,q.c),W3=q.B,fr=x=>x-Math.floor(x);
    const off=[fr(dot(o,W3[0])/k.L),fr(dot(o,W3[1])/(k.L*(k.f<1?k.f:1))),fr(dot(o,W3[2])/k.L)];if(k.f<1){/* 薄層：高度以環面為準 */const yy=dot(o,W3[1])/(k.L*k.f);off[1]=yy}
    if(k.sp){gl.useProgram(P_BDY.p);rkSet(u,{a:k.a,b:k.b,ice:k.ice?1:0},PV,nrm(mul(q.p,-1)),t);gl.uniformMatrix3fv(u.uB,false,new Float32Array([...W3[0],...W3[1],...W3[2]]));gl.uniform3fv(u.uO,off);gl.uniform3fv(u.uF,q.F[2]);gl.uniform1f(u.uL,k.L/dd);gl.uniform1f(u.uSz,k.s);gl.uniform1f(u.uA,q.ra??1);gl.uniform1f(u.uSc,0);gl.uniform1i(u.uMk,0);gl.uniform1f(u.uNr,0);gl.uniform1f(u.uPu,q.pu);gl.uniform1f(u.uPx,2/(XRV?XRV.p[5]*XRV.vh:P[5]*FBS.h));gl.uniform1f(u.uDt,1);gl.bindVertexArray(G.rk.v);gl.drawArraysInstanced(gl.TRIANGLES,0,G.rk.n,LQ?k.n*.6|0:k.n);rdHeroD(q,k,t)}else{gl.useProgram(P_RCK.p);
@@ -6194,7 +6238,7 @@ function rideDraw(now,rel){const q=RIDE,G=RDG,S=q.S,t=now/1e3%1000,tun=q.st==='t
  if(!tun&&q.bh){rdBHDraw(Pc,t);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)}
  if(!tun&&!q.dv&&!q.bh)rdPass(Pc);
  if(tun){gl.useProgram(P_TUN.p);const u=P_TUN.u;gl.uniformMatrix4fv(u.uP,false,Pc);gl.uniformMatrix4fv(u.uMV,false,MS);gl.uniform1f(u.uT,t);gl.uniform1f(u.uA,.95);gl.bindVertexArray(G.tun.v);gl.drawArrays(gl.TRIANGLES,0,G.tun.n);rdGlow([[...rdX(MS,[0,0,-215]),62,1.1,1.4,2.2,-1],[...rdX(MS,[0,0,-215]),150,.16,.24,.6,-1]],Pc)}
- if(sunG>.01&&Lv[2]<-.05){const g=sunG,c=mul(Lv,200);rdGlow([[...c,16,3.2*g,2.9*g,2.4*g,-1],[...c,60,.55*g,.42*g,.28*g,-1],[...c,170,.10*g,.075*g,.055*g,-1]],Pc)}
+ if(sunG>.01&&Lv[2]<-.05){const g=sunG,c=mul(Lv,200);const w=1-.35*sunW,w2=1-.6*sunW;rdGlow([[...c,7,46*g,42*g*w,34*g*w2,-1],[...c,18,1.0*g,.68*g*w,.36*g*w2,-1],[...c,70,.62*g,.40*g*w,.19*g*w2,-1],[...c,230,.20*g,.118*g*w,.050*g*w2,-1]],Pc)}
  if(q.I>.03){gl.useProgram(P_STK.p);const u=P_STK.u;gl.uniformMatrix4fv(u.uP,false,Pc);gl.uniformMatrix4fv(u.uMV,false,MS);gl.uniform1f(u.uD,q.dist%9e4);gl.uniform1f(u.uLn,.25+q.I*q.I*(tun?26:17));gl.uniform1f(u.uW,.018);gl.uniform1f(u.uA,Math.min(1.6,.10+q.I*q.I*1.7)*(S.id==='sun'&&!tun?.5:1)*(q.dv&&!tun?q.dv.wt||q.dv.sk>0?0:.12+.5*(q.dv.P<1e-4?1:0):1));gl.bindVertexArray(G.stk.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,G.stk.n)}
  const ca=q.bh&&q.bh.in?q.bh.a:1;if(q.bh&&q.bh.in)rdWhite(q.bh.w);
  if(!tun&&q.sa>.004)rdSplD(q,Pc,t);
